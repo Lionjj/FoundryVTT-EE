@@ -1,0 +1,9 @@
+# Changelog · D&D FoundryVTT-EE · Core
+
+## 1.0.0 — Primo rilascio come modulo a sé
+Nasce dal modulo D&D FoundryVTT-EE (fino alla 0.86). Contiene la base comune della raccolta: accessibilità per giocatore, temi di classe, risparmio batteria, «Le mie preferenze», le regole di D&D 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), il tracker dei turni, il pulsante EE, la modalità telefono e il motore di ricerca. Lo storico precedente è nel CHANGELOG della raccolta.
+- **Copia automatica dal vecchio nome, senza cancellare:**
+  - le preferenze di ogni dispositivo e i tasti scelti si copiano all'avvio;
+  - le impostazioni del mondo e i segni sui documenti (attori, scene e token, combattimenti, utenti, oggetti) li copia il Master, una volta per mondo.
+- **Registro comune:** `game.modules.get("fvee-core").api` raccoglie le funzioni di tutti i moduli (apri la scheda, lo Schermo, la ricerca…). Il Core le usa solo se il modulo che le porta è attivo.
+- **Il pannello «Le mie preferenze» mostra solo le opzioni dei moduli attivi.**

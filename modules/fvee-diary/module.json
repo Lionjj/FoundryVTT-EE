@@ -2,7 +2,7 @@
   "id": "fvee-diary",
   "title": "D&D FoundryVTT-EE · Diario",
   "description": "Diario di gruppo «Riassunti» per il gioco di ruolo: pagina della sessione pronta, nota veloce, collegamenti con «@», pagine NPC, Luoghi e Linea del tempo che si aggiornano da sole, «La volta scorsa». Lettura comoda e accessibile. Funziona da solo o insieme a D&D FoundryVTT-EE. / Group «Summaries» journal: ready session page, quick note, «@» links, self-updating NPC, Places and Timeline pages, «Last time». Works alone or with D&D FoundryVTT-EE.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "authors": [
     {
       "name": "Ragnar.exe",
@@ -35,6 +35,6 @@
   ],
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.86.1/fvee-diary.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.87.0/fvee-diary.zip",
   "license": "LICENSE"
 }

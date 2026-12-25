@@ -3,6 +3,28 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.87.0 — La raccolta diventa otto moduli
+Il vecchio modulo unico è diviso in moduli che funzionano ciascuno col solo Core. Questo modulo ora li installa e li attiva tutti; da solo non contiene più codice.
+
+| Modulo | Cosa contiene |
+|---|---|
+| **Core** (`fvee-core` 1.0.0) | accessibilità, temi, preferenze, regole 5e, tracker dei turni, pulsante EE, telefono, motore di ricerca |
+| **Schermo del Master** (`fvee-gm-screen` 1.0.0) | Preparazione, Combattimento, gruppo, regole, ricerca, strumenti |
+| **Scheda** (`fvee-sheet` 1.0.0) | scheda accessibile, passaggio di livello |
+| **Tavolo** (`fvee-table` 1.0.0) | secondo schermo, miniature fisiche, zone da svelare, tracker a due lati, modalità «Tavolo» dello Schermo |
+| **Pedine e tiri** (`fvee-tokens` 1.0.0) | menu radiale e classico della pedina, finestra del tiro |
+| **Ricerca** (`fvee-search` 1.0.0) | ricerca veloce dei giocatori |
+| **Diario** (`fvee-diary` 1.0.2) | invariato, segue il nuovo Core |
+
+- **Niente si perde:** preferenze, tasti, impostazioni del mondo e segni sui documenti passano dal vecchio nome a `fvee-core`. Le preferenze sul dispositivo si copiano da sole all'avvio; il resto lo copia il Master una volta per mondo. I vecchi dati non vengono cancellati.
+- **Moduli spenti, interfaccia pulita:**
+  - senza la Scheda spariscono «La mia scheda» e il tasto Alt+S;
+  - senza il Tavolo lo Schermo del Master non mostra la modalità «Tavolo»;
+  - senza la Ricerca la lente non compare;
+  - il pannello delle preferenze mostra solo le opzioni dei moduli attivi.
+- **Dopo l'aggiornamento:** al primo avvio il Master vede «Moduli di FoundryVTT-EE da attivare». Con «Attiva e ricarica» si accendono tutti insieme.
+- Le regole 5e restano nel Core: le usano scheda, Schermo, tracker e Tavolo insieme.
+
 ## 0.86.1 — Moduli della raccolta da attivare, licenza
 - **Avviso al Master:** se un modulo della raccolta, per esempio il Diario, è installato ma spento nel mondo, all'apertura compare «Moduli di FoundryVTT-EE da attivare», con «Attiva e ricarica» o «Non ora». Senza il clic non cambia niente.
   - Serviva perché Foundry propone i moduli richiesti solo quando si accende il modulo principale: chi l'aveva già acceso non vedeva il Diario.

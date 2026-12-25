@@ -1,0 +1,47 @@
+{
+  "id": "fvee-tokens",
+  "title": "D&D FoundryVTT-EE · Pedine e tiri",
+  "description": "Tasto destro sulla pedina: menu radiale grande (o classico con nomi e condizioni leggibili), copertura, quota; finestra del tiro più semplice. / Token right-click radial menu, readable token HUD, simpler roll dialog.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Ragnar.exe",
+      "url": "https://github.com/Lionjj"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.360",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.3.0",
+          "verified": "5.3.3",
+          "maximum": "5.3.99"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "fvee-core",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/Lionjj/FoundryVTT-EE",
+  "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-tokens.json",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.87.0/fvee-tokens.zip",
+  "license": "LICENSE"
+}

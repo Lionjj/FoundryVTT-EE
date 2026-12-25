@@ -1,5 +1,8 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.0.2 — Segue il nuovo Core
+- Con il Core della raccolta (`fvee-core`) attivo, il diario segue di nuovo alto contrasto, font leggibile e ingrandimento del giocatore (prima li leggeva dal vecchio modulo unico).
+
 ## 1.0.1 — Nome e licenza
 - Il modulo si chiama «D&D FoundryVTT-EE · Diario», così nella lista dei moduli sta vicino al modulo principale.
 - Licenza MIT.

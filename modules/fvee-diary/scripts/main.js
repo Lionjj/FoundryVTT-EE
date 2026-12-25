@@ -2,7 +2,7 @@
  * FoundryVTT-EE · Diario — avvio del modulo.
  * Funziona da solo (anche senza il modulo principale): diario di gruppo «Riassunti», collegamenti con «@»,
  * pagine NPC · Luoghi · Linea del tempo, «La volta scorsa», nota veloce.
- * Con il modulo principale attivo, le preferenze compaiono anche in «Le mie preferenze» e il diario segue
+ * Con il Core della raccolta (fvee-core) attivo, le preferenze compaiono anche in «Le mie preferenze» e il diario segue
  * alto contrasto, font leggibile e ingrandimento del giocatore.
  */
 import { MODULE_ID, LEGACY_ID, flag } from "./constants.js";

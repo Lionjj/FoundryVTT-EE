@@ -1,0 +1,431 @@
+<section class="fvee-gm-col {{#if active}}is-active{{/if}}" data-col="combat" id="fvee-gm-col-combat" role="tabpanel">
+  {{!-- Testata: titolo, round e comandi del turno sulla stessa riga --}}
+  <header class="fvee-gm-cbhead">
+    <h3 class="fvee-gm-col__title"><span class="fvee-gm-col__name"><i class="fa-solid fa-swords" inert></i> {{localize "FVEE.GM.Col.combat"}}</span>
+      {{#if cb.started}}<span class="fvee-gm-round">{{cb.roundLabel}}</span>{{/if}}</h3>
+    {{#if cb.exists}}
+    <div class="fvee-gm-cbhead__bar" role="toolbar" aria-label="{{localize "FVEE.GM.Col.combat"}}">
+      {{#if cb.started}}
+        <button type="button" class="fvee-gm-cbbtn" data-action="combatPrev" data-tooltip="{{localize "FVEE.GM.PrevTurn"}}" aria-label="{{localize "FVEE.GM.PrevTurn"}}"><i class="fa-solid fa-backward-step" inert></i></button>
+        <button type="button" class="fvee-gm-cbbtn is-main" data-action="combatNext"><i class="fa-solid fa-forward-step" inert></i> {{localize "FVEE.GM.NextTurn"}}</button>
+        <button type="button" class="fvee-gm-cbbtn" data-action="combatEnd" data-tooltip="{{localize "FVEE.GM.EndCombat"}}" aria-label="{{localize "FVEE.GM.EndCombat"}}"><i class="fa-solid fa-flag-checkered" inert></i></button>
+      {{else}}
+        <button type="button" class="fvee-gm-cbbtn" data-action="combatRollNpc"><i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.GM.RollNpc"}}</button>
+        <button type="button" class="fvee-gm-cbbtn is-main" data-action="combatStart"><i class="fa-solid fa-play" inert></i> {{localize "FVEE.GM.StartCombat"}}</button>
+      {{/if}}
+    </div>
+    {{/if}}
+  </header>
+
+  {{!-- Avvisi per il Master: tutte le domande e notifiche in un posto solo (lo stesso modello compare in «Generale») --}}
+  {{#if cb.notices.count}}{{> "modules/fvee-gm-screen/templates/partials/gm-notices.hbs" notices=cb.notices}}{{/if}}
+
+  <div class="fvee-gm-combat {{#if (or cb.sel.kit cb.sel.isPC)}}has-kit{{/if}}">
+    {{!-- 1. Ordine di iniziativa --}}
+    <div class="fvee-gm-combat__list">
+      {{#unless cb.exists}}<p class="fvee-gm-empty">{{localize "FVEE.GM.NoCombat"}}</p>{{/unless}}
+      <ol class="fvee-gm-turns">
+        {{#each cb.turns}}
+        <li class="fvee-gm-turn is-{{side}} {{#if current}}is-current{{/if}} {{#if next}}is-next{{/if}} {{#if done}}is-done{{/if}} {{#if selected}}is-selected{{/if}} {{#if defeated}}is-defeated{{/if}} {{#if hidden}}is-hidden{{/if}}"
+            data-combatant-id="{{id}}" {{#if current}}aria-current="true"{{/if}}>
+          <button type="button" class="fvee-gm-turn__who" data-action="combatFocus" aria-pressed="{{#if selected}}true{{else}}false{{/if}}"
+                  aria-label="{{localize "FVEE.GM.FocusToken"}}: {{name}}">
+            <span class="fvee-gm-turn__pic">
+              <img src="{{img}}" alt="" width="30" height="30">
+              {{#if hasInit}}<span class="fvee-gm-turn__init" data-tooltip="{{localize "FVEE.GM.Initiative"}}">{{init}}</span>{{/if}}
+              {{#if next}}<span class="fvee-gm-turn__next">{{localize "FVEE.Tracker.NextTag"}}</span>{{/if}}
+            </span>
+            <span class="fvee-gm-turn__main">
+              <span class="fvee-gm-turn__top">
+                <span class="fvee-gm-turn__name">{{name}}{{#if hidden}} <i class="fa-solid fa-eye-slash" inert data-tooltip="{{localize "FVEE.GM.Hidden"}}"></i>{{/if}}</span>
+                {{#if eco}}{{> "modules/fvee-core/templates/partials/economy.hbs" eco=eco compact=true}}{{/if}}
+              </span>
+              {{#if hp}}
+              <span class="fvee-gm-turn__bottom">
+                <span class="fvee-gm-minihp is-{{hp.state}}"><span style="width: {{hp.pct}}%"></span></span>
+                <span class="fvee-gm-turn__hp">{{hp.value}}/{{hp.max}}</span>
+                <span class="fvee-gm-turn__ac" data-tooltip="{{localize "FVEE.GM.AC"}}"><i class="fa-solid fa-shield" inert></i> {{ac}}</span>
+              </span>
+              {{/if}}
+            </span>
+          </button>
+          {{#if @root.hasTable}}
+          <button type="button" class="fvee-gm-turn__table" data-action="combatTable" {{#unless hasToken}}disabled{{/unless}}
+                  aria-label="{{localize "FVEE.GM.ShowOnTable"}}: {{name}}" data-tooltip="{{localize "FVEE.GM.ShowOnTable"}}">
+            <i class="fa-solid fa-chess-board" inert></i></button>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ol>
+    </div>
+
+    {{#with cb.sel}}
+    {{!-- 2. Scheda del combattente --}}
+    <div class="fvee-gm-sel" data-sel-id="{{id}}">
+      <header class="fvee-gm-sel__head">
+        <img src="{{img}}" alt="" width="40" height="40">
+        <div class="fvee-gm-sel__who"><strong>{{name}}</strong>
+          {{#if player}}<small style="--pc-color: {{player.color}}" class="fvee-gm-pc__player">{{player.name}}</small>{{/if}}</div>
+        <span class="fvee-gm-sel__ac" data-tooltip="{{localize "FVEE.GM.AC"}}"><i class="fa-solid fa-shield" inert></i> {{ac}}</span>
+        <button type="button" class="fvee-gm-iconbtn" data-action="openSheet" aria-label="{{localize "FVEE.GM.OpenSheet"}}" data-tooltip="{{localize "FVEE.GM.OpenSheet"}}"><i class="fa-solid fa-id-card" inert></i></button>
+      </header>
+
+      {{!-- Comandi del token e copertura in UNA fila di icone (v0.77.0): il nome e lo stato sono nel suggerimento e nel lettore --}}
+      <div class="fvee-gm-tokrow">
+      {{#with tok}}
+      <div class="fvee-gm-tok" role="group" aria-label="{{localize "FVEE.Hud.Group"}}">
+        <button type="button" class="fvee-gm-tok__btn is-icon {{#if hidden}}is-warn{{/if}}" data-action="tokHide" aria-pressed="{{#if hidden}}true{{else}}false{{/if}}"
+                aria-label="{{#if hidden}}{{localize "FVEE.Hud.Hidden"}}{{else}}{{localize "FVEE.Hud.Visible"}}{{/if}}" data-tooltip="{{#if hidden}}{{localize "FVEE.Hud.Hidden"}}{{else}}{{localize "FVEE.Hud.Visible"}}{{/if}} — {{localize "FVEE.Hud.VisibilityHint"}}">
+          <i class="fa-solid {{#if hidden}}fa-eye-slash{{else}}fa-eye{{/if}}" inert></i></button>
+        {{#if onCanvas}}
+        <button type="button" class="fvee-gm-tok__btn is-icon {{#if targeted}}is-on{{/if}}" data-action="tokTarget" aria-pressed="{{#if targeted}}true{{else}}false{{/if}}"
+                aria-label="{{#if targeted}}{{localize "FVEE.Hud.Targeted"}}{{else}}{{localize "FVEE.Hud.Target"}}{{/if}}" data-tooltip="{{#if targeted}}{{localize "FVEE.Hud.Targeted"}}{{else}}{{localize "FVEE.Hud.Target"}}{{/if}} — {{localize "FVEE.Hud.TargetHint"}}">
+          <i class="fa-solid fa-bullseye" inert></i></button>
+        {{/if}}
+        <span class="fvee-gm-tok__elev" data-tooltip="{{localize "FVEE.Hud.ElevationHint"}}">
+          <button type="button" data-action="tokElev" data-step="-1" aria-label="{{localize "FVEE.Hud.ElevDown"}} ({{elevStep}})"><i class="fa-solid fa-angle-down" inert></i></button>
+          <span><i class="fa-solid fa-up-down" inert></i> {{elevation}}</span>
+          <button type="button" data-action="tokElev" data-step="1" aria-label="{{localize "FVEE.Hud.ElevUp"}} ({{elevStep}})"><i class="fa-solid fa-angle-up" inert></i></button>
+        </span>
+        <button type="button" class="fvee-gm-tok__btn is-icon {{#if physical}}is-on{{/if}}" data-action="tokPhysical" aria-pressed="{{#if physical}}true{{else}}false{{/if}}"
+                aria-label="{{localize "FVEE.Hud.Mini"}}" data-tooltip="{{localize "FVEE.Hud.Mini"}} — {{localize "FVEE.Table.PhysicalOff"}}">
+          <i class="fa-solid fa-chess-pawn" inert></i></button>
+        <button type="button" class="fvee-gm-tok__btn is-icon" data-action="tokConfig" aria-label="{{localize "FVEE.Hud.Config"}}" data-tooltip="{{localize "FVEE.Hud.Config"}}"><i class="fa-solid fa-gear" inert></i></button>
+      </div>
+      {{/with}}
+      {{#if cover}}
+      <div class="fvee-gm-cover" role="group" aria-label="{{localize "FVEE.Cover.Title"}}">
+        <span class="fvee-gm-cover__label" data-tooltip="{{localize "FVEE.Cover.Title"}}"><i class="fa-solid fa-shield-halved" inert></i></span>
+        {{#each cover}}<button type="button" class="fvee-gm-tok__btn {{#if on}}is-on{{/if}}" data-action="coverSet" data-cover="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"{{#if title}} data-tooltip="{{title}}" aria-label="{{aria}}"{{/if}}>{{label}}</button>{{/each}}
+      </div>
+      {{/if}}
+      </div>
+
+
+      {{!-- Registro del turno: ogni voce si annulla (azione, slot, usi e messaggi tornano come prima) --}}
+      {{#if log.length}}
+      <section class="fvee-gm-block">
+        <h4 class="fvee-gm-block__title">{{localize "FVEE.Economy.Log"}}</h4>
+        <ul class="fvee-gm-log">
+          {{#each log}}
+          <li>
+            {{#if shape}}<svg class="fvee-eco__dot is-{{key}}" viewBox="0 0 24 24" aria-hidden="true"><path d="{{shape}}"></path></svg>{{else}}<span class="fvee-gm-log__leg" aria-hidden="true">◆</span>{{/if}}
+            <span class="fvee-gm-log__name">{{name}}{{#if hasRefund}} <small>· {{localize "FVEE.Economy.WithResources"}}</small>{{/if}}
+              {{#if undoes}}<small class="fvee-gm-log__undoes">{{undoes}}</small>{{/if}}</span>
+            {{#if ../canEdit}}<button type="button" class="fvee-gm-log__undo" data-action="ecoUndo" data-entry="{{id}}" aria-label="{{localize "FVEE.Economy.Undo"}}: {{name}}" data-tooltip="{{localize "FVEE.Economy.UndoHint"}}">
+              <i class="fa-solid fa-rotate-left" inert></i> {{localize "FVEE.Economy.Undo"}}</button>{{/if}}
+          </li>
+          {{/each}}
+        </ul>
+      </section>
+      {{/if}}
+
+      {{#if conc}}{{> "modules/fvee-core/templates/partials/concentration.hbs" conc=conc id=id}}{{/if}}
+      <section class="fvee-gm-block">
+        <h4 class="fvee-gm-block__title">{{localize "FVEE.GM.HP"}}</h4>
+        <div class="fvee-gm-hp is-{{hp.state}}" role="meter" aria-valuemin="0" aria-valuemax="{{hp.max}}" aria-valuenow="{{hp.value}}" aria-label="{{localize "FVEE.GM.HP"}}">
+          <span class="fvee-gm-hp__fill" style="width: {{hp.pct}}%"></span>
+          <span class="fvee-gm-hp__text">{{hp.value}} / {{hp.max}}{{#if hp.temp}} <em>+{{hp.temp}}</em>{{/if}}</span>
+        </div>
+        {{#if canEdit}}
+        <div class="fvee-gm-hpedit">
+          <label class="fvee-visually-hidden" for="fvee-gm-hpamount-{{id}}">{{localize "FVEE.GM.Amount"}}</label>
+          <input id="fvee-gm-hpamount-{{id}}" type="number" name="hpAmount" min="0" placeholder="{{localize "FVEE.GM.Amount"}}" inputmode="numeric">
+          <button type="button" class="fvee-gm-hpbtn is-dmg" data-action="hpDamage"><i class="fa-solid fa-heart-crack" inert></i> {{localize "FVEE.GM.Damage"}}</button>
+          <button type="button" class="fvee-gm-hpbtn is-heal" data-action="hpHeal"><i class="fa-solid fa-heart-pulse" inert></i> {{localize "FVEE.GM.Heal"}}</button>
+          <button type="button" class="fvee-gm-hpbtn" data-action="hpTemp" data-tooltip="{{localize "FVEE.GM.TempHP"}}"><i class="fa-solid fa-shield-heart" inert></i> {{localize "FVEE.GM.TempShort"}}</button>
+          <button type="button" class="fvee-gm-hpbtn" data-action="hpSet" data-tooltip="{{localize "FVEE.GM.SetHint"}}"><i class="fa-solid fa-equals" inert></i> {{localize "FVEE.GM.Set"}}</button>
+        </div>
+        {{/if}}
+        {{#if death}}
+        <div class="fvee-gm-death" role="group" aria-label="{{localize "FVEE.GM.DeathSaves"}}">
+          <span>{{localize "FVEE.GM.DeathSaves"}}</span>
+          <span class="is-ok">✓ {{death.success}}/3</span>
+          <button type="button" class="fvee-eco__mini" data-action="deathMark" data-kind="success" data-step="1" aria-label="{{localize "FVEE.GM.DeathSuccess"}}">+✓</button>
+          <span class="is-ko">✗ {{death.failure}}/3</span>
+          <button type="button" class="fvee-eco__mini" data-action="deathMark" data-kind="failure" data-step="1" aria-label="{{localize "FVEE.GM.DeathFailure"}}">+✗</button>
+        </div>
+        {{/if}}
+      </section>
+
+      <section class="fvee-gm-block">
+        <h4 class="fvee-gm-block__title">{{localize "FVEE.GM.Conditions"}}</h4>
+        <div class="fvee-gm-conds">
+          {{#if concentrating}}
+            <button type="button" class="fvee-gm-chip is-conc" data-action="concEnd" data-tooltip="{{localize "FVEE.GM.EndConcentration"}}">
+              <i class="fa-solid fa-brain" inert></i> {{localize "FVEE.GM.Concentrating"}} <i class="fa-solid fa-xmark" inert></i></button>
+          {{/if}}
+          {{#each conditions}}
+            <button type="button" class="fvee-gm-chip" data-action="condRemove" data-cond="{{id}}" aria-label="{{localize "FVEE.GM.RemoveCondition"}}: {{label}}">
+              <img src="{{img}}" alt="" width="14" height="14"> {{label}} <i class="fa-solid fa-xmark" inert></i></button>
+          {{else}}{{#unless concentrating}}<span class="fvee-gm-muted">{{localize "FVEE.GM.NoConditions"}}</span>{{/unless}}
+          {{/each}}
+        </div>
+        {{#if timed.length}}
+        <ul class="fvee-gm-timed" aria-label="{{localize "FVEE.Durations.Title"}}">
+          {{#each timed}}<li class="fvee-gm-timed__item {{#if soon}}is-soon{{/if}}"><img src="{{img}}" alt="" width="16" height="16"> {{name}} <b><i class="fa-solid fa-hourglass-half" inert></i> {{left}}</b></li>{{/each}}
+        </ul>
+        {{/if}}
+        {{#if canEdit}}
+        <div class="fvee-gm-condadd">
+          <label class="fvee-visually-hidden" for="fvee-gm-condadd-{{id}}">{{localize "FVEE.GM.AddCondition"}}</label>
+          <select id="fvee-gm-condadd-{{id}}" name="condAdd">
+            {{#each choices}}<option value="{{id}}">{{label}}</option>{{/each}}
+          </select>
+          <button type="button" class="fvee-gm-hpbtn" data-action="condAdd" aria-label="{{localize "FVEE.GM.AddCondition"}}" data-tooltip="{{localize "FVEE.GM.AddCondition"}}"><i class="fa-solid fa-plus" inert></i></button>
+        </div>
+        {{/if}}
+      </section>
+
+      {{!-- Ultimi tiri: qui c'è spazio (prima stavano nella colonna stretta dei turni, con le barre di scorrimento) --}}
+      {{#if @root.cb.rolls.length}}
+      <section class="fvee-gm-rolls" aria-label="{{localize "FVEE.Rolls.Title"}}">
+        <h4 class="fvee-gm-block__title"><i class="fa-solid fa-dice" inert></i> {{localize "FVEE.Rolls.Title"}}</h4>
+        <ol class="fvee-gm-rolls__list {{#if @root.cb.rollsAll}}is-all{{/if}}">
+          {{#each @root.cb.rolls}}
+          <li class="fvee-gm-roll is-{{type}} {{#if crit}}is-crit{{/if}} {{#if fumble}}is-fumble{{/if}} {{#if outcome}}is-{{outcome}}{{/if}}" data-tooltip="{{formula}}">
+            <span class="fvee-gm-roll__total">{{total}}</span>
+            <span class="fvee-gm-roll__main">
+              <span class="fvee-gm-roll__who">{{#if byPlayer}}<i class="fvee-gm-roll__dot" style="background: {{color}}"></i>{{/if}}{{who}}{{#if secret}} <i class="fa-solid fa-eye-slash" inert data-tooltip="{{localize "FVEE.Rolls.Secret"}}"></i>{{/if}}</span>
+              <span class="fvee-gm-roll__what"><i class="fa-solid {{icon}}" inert></i> {{typeLabel}}{{#if damage}} + {{#if damage.healing}}{{localize "FVEE.Rolls.Type.healing"}}{{else}}{{localize "FVEE.Rolls.Type.damage"}}{{/if}}{{/if}} · {{what}}{{#if dmgType}} ({{dmgType}}){{/if}}</span>
+              {{#with vs}}<span class="fvee-gm-roll__vs">→ {{name}}{{#if ac}} ({{localize "FVEE.GM.AC"}} {{ac}}){{/if}}</span>{{/with}}
+              {{#if dc}}<span class="fvee-gm-roll__vs">{{localize "FVEE.LegRes.VsDC"}} {{dc}}</span>{{/if}}
+            </span>
+            {{#if damage}}<span class="fvee-gm-roll__dmg {{#if damage.healing}}is-heal{{/if}}" data-tooltip="{{damage.formula}}"><i class="fa-solid {{#if damage.healing}}fa-heart{{else}}fa-burst{{/if}}" inert></i> {{damage.total}}{{#if damage.dmgType}} <small>{{damage.dmgType}}</small>{{/if}}</span>{{/if}}
+            <span class="fvee-gm-roll__res">
+              {{#if crit}}<span class="fvee-gm-roll__tag is-crit"><i class="fa-solid fa-star" inert></i> {{localize "FVEE.Rolls.Crit"}}</span>{{/if}}
+              {{#if fumble}}<span class="fvee-gm-roll__tag is-fumble">{{localize "FVEE.Rolls.Fumble"}}</span>{{/if}}
+              {{#if outcome}}<span class="fvee-gm-roll__out is-{{outcome}}"><i class="fa-solid {{#if (eq outcome "ok")}}fa-check{{else}}fa-xmark{{/if}}" inert></i> {{outcomeLabel}}</span>{{/if}}
+            </span>
+          </li>
+          {{/each}}
+        </ol>
+        {{#if @root.cb.rollsMore}}
+        <button type="button" class="fvee-gm-rolls__more" data-action="rollsToggle" aria-expanded="{{#if @root.cb.rollsAll}}true{{else}}false{{/if}}">
+          {{#if @root.cb.rollsAll}}<i class="fa-solid fa-chevron-up" inert></i> {{localize "FVEE.Rolls.ShowLast"}}{{else}}<i class="fa-solid fa-chevron-down" inert></i> {{localize "FVEE.Rolls.ShowAll" n=@root.cb.rollsMore}}{{/if}}</button>
+        {{/if}}
+      </section>
+      {{/if}}
+    </div>
+
+    {{!-- 3. «Cosa posso fare» (solo mostri) --}}
+    {{#if kit}}
+    <div class="fvee-gm-kit" data-sel-id="{{id}}">
+      <header class="fvee-gm-kit__head">
+        <h4 class="fvee-gm-block__title"><i class="fa-solid fa-dragon" inert></i> {{localize "FVEE.Monster.WhatCanIDo"}}</h4>
+        {{#if eco}}{{> "modules/fvee-core/templates/partials/economy.hbs" eco=eco edit=canEdit open=true slots=slotTokens spellFilter=kit.spellFilter legFilter=kit.legFilter moveOpen=@root.cb.moveTools}}{{/if}}
+        {{#if legres}}
+        <div class="fvee-gm-legres" role="group" aria-label="{{localize "FVEE.LegRes.Title"}}: {{legres.value}}/{{legres.max}}">
+          <span class="fvee-gm-legres__name"><i class="fa-solid fa-shield-halved" inert></i> {{localize "FVEE.LegRes.Title"}}</span>
+          {{!-- v0.80.6: tocca uno scudo pieno per usare una resistenza, uno vuoto per rimetterla (niente «Usata» e ↺) --}}
+          <span class="fvee-gm-legres__pips fvee-pipbtns">{{#each legres.pips}}<button type="button" class="fvee-pipbtn {{#if used}}is-used{{/if}}" data-action="legresSpend" data-delta="{{#if used}}-1{{else}}1{{/if}}"
+              aria-label="{{#if used}}{{localize "FVEE.LegRes.BackHint"}}{{else}}{{localize "FVEE.LegRes.SpendHint"}}{{/if}}" data-tooltip="{{#if used}}{{localize "FVEE.LegRes.BackHint"}}{{else}}{{localize "FVEE.LegRes.SpendHint"}}{{/if}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"></path></svg></button>{{/each}}</span>
+          <b class="fvee-gm-legres__num">{{legres.value}}/{{legres.max}}</b>
+        </div>
+        {{/if}}
+        <div class="fvee-gm-kit__target">
+          <label for="fvee-gm-kittarget"><i class="fa-solid fa-crosshairs" inert></i> {{localize "FVEE.Monster.Target"}}</label>
+          <select id="fvee-gm-kittarget" name="kitTarget">
+            {{#each kit.targets}}<optgroup label="{{label}}">
+              {{#each options}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} · {{localize "FVEE.GM.AC"}} {{ac}}{{#if cover}} ({{cover}}){{/if}}{{#if dist}} · {{dist}}{{/if}}</option>{{/each}}
+            </optgroup>{{/each}}
+          </select>
+        </div>
+        {{!-- Copertura del bersaglio: solo da leggere (nel menu: «CA 15 (½)»); si cambia a sinistra, sul combattente (v0.49.2) --}}
+        {{#if kit.targetCover.total}}<p class="fvee-warn" role="status"><i class="fa-solid fa-ban" inert></i> {{localize "FVEE.Cover.TotalWarn"}}</p>{{/if}}
+        {{#if kit.readyPick}}
+        <p class="fvee-gm-kit__readybar" role="status"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.Pick"}}
+          <button type="button" class="fvee-eco__mini is-wide" data-action="readyPickCancel">{{localize "FVEE.Ready.Cancel"}}</button></p>
+        {{/if}}
+        {{#if kit.releasing}}
+        <p class="fvee-gm-kit__readybar is-release" role="status"><i class="fa-solid fa-bolt" inert></i> {{localize "FVEE.Ready.Releasing"}} <b>{{kit.releasing}}</b>
+          <button type="button" class="fvee-eco__mini is-wide" data-action="releaseCancel">{{localize "FVEE.Ready.NotNow"}}</button></p>
+        {{else if kit.ready}}
+        <p class="fvee-gm-kit__readybar"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.Title"}}: <b>{{kit.ready.name}}</b>
+          <button type="button" class="fvee-eco__mini is-wide" data-action="readyDrop">{{localize "FVEE.Ready.Drop"}}</button></p>
+        {{/if}}
+        {{#if kit.targetAlly}}<p class="fvee-warn" role="status"><i class="fa-solid fa-handshake" inert></i> {{localize "FVEE.Target.AllyWarn"}}</p>{{/if}}
+        {{#if kit.filtered}}<p class="fvee-gm-kit__filtered">{{localize "FVEE.Monster.OnlyShowing"}} <b>{{kit.filterLabel}}</b>
+          <button type="button" class="fvee-eco__mini is-wide" data-action="kitFilter" data-key="all">{{localize "FVEE.Monster.ShowAll"}}</button></p>{{/if}}
+      </header>
+
+      {{#with kit.last}}
+      <div class="fvee-gm-kit__result" role="status">
+        <div class="fvee-gm-kit__resulthead"><strong>{{name}}</strong>
+          {{#if entryId}}<button type="button" class="fvee-eco__mini is-wide" data-action="ecoUndo" data-entry="{{entryId}}"><i class="fa-solid fa-rotate-left" inert></i> {{localize "FVEE.Economy.Undo"}}</button>{{/if}}
+          <button type="button" class="fvee-eco__mini" data-action="kitClear" aria-label="{{localize "FVEE.Monster.ClearResult"}}"><i class="fa-solid fa-xmark" inert></i></button></div>
+        {{#if marked}}<p>{{localize "FVEE.Monster.Marked"}}</p>{{/if}}
+        {{#if attack}}
+          <p class="fvee-gm-kit__verdict {{#if attack.hit}}is-hit{{/if}} {{#if attack.crit}}is-crit{{/if}}">
+            {{localize "FVEE.Monster.AttackTotal"}} <b class="fvee-gm-kit__num">{{attack.total}}</b>
+            {{#if attack.ac}} {{localize "FVEE.Monster.VsAC"}} {{attack.ac}} ({{targetName}}) →
+              {{#if attack.crit}}<b>{{localize "FVEE.Monster.Crit"}}</b>{{else if attack.hit}}<b>{{localize "FVEE.Monster.Hit"}}</b>{{else}}<b>{{localize "FVEE.Monster.Miss"}}</b>{{/if}}
+            {{/if}}</p>
+        {{/if}}
+        {{#if save}}<p>{{localize "FVEE.Monster.SaveAsk"}} <b>{{save}}</b>{{#unless area}}{{#if targetName}} ({{targetName}}){{/if}}{{/unless}}</p>{{/if}}
+        {{#if area}}
+        <div class="fvee-gm-area">
+          <p class="fvee-gm-area__head"><i class="fa-solid fa-burst" inert></i> {{localize "FVEE.Area.Title"}}: <b>{{area}}</b>
+            <button type="button" class="fvee-gm-hpbtn" data-action="kitAreaPlace"><i class="fa-solid fa-draw-polygon" inert></i> {{localize "FVEE.Area.Place"}}</button></p>
+          <p class="fvee-hint">{{localize "FVEE.Area.PickHint"}}</p>
+          <div class="fvee-gm-area__pick">
+            {{#each areaPick}}<button type="button" class="fvee-gm-chip {{#if in}}is-on{{/if}} {{#if ally}}is-ally{{/if}}" data-action="kitAreaToggle" data-id="{{id}}" aria-pressed="{{#if in}}true{{else}}false{{/if}}">
+              {{#if in}}<i class="fa-solid fa-check" inert></i> {{/if}}{{name}}{{#if ally}} · {{localize "FVEE.Target.Ally"}}{{/if}}</button>{{/each}}
+          </div>
+        </div>
+        {{/if}}
+        {{#if hasDamage}}
+          {{#if damage}}
+            <p>{{localize "FVEE.GM.Damage"}}: <b class="fvee-gm-kit__num">{{damage.total}}</b></p>
+            {{#if area}}
+            <ul class="fvee-gm-area__list">
+              {{#each areaIn}}
+              <li><span class="fvee-gm-area__name">{{name}}{{#if ally}} <small class="fvee-warn-text">· {{localize "FVEE.Target.Ally"}}</small>{{/if}}</span>
+                {{#if done}}<span class="fvee-ok">{{localize (concat "FVEE.Area.Done." done)}}</span>{{else}}
+                <button type="button" class="fvee-gm-hpbtn is-dmg" data-action="kitAreaApply" data-id="{{id}}" data-how="full">{{localize "FVEE.Area.Full"}}</button>
+                <button type="button" class="fvee-gm-hpbtn" data-action="kitAreaApply" data-id="{{id}}" data-how="half">{{localize "FVEE.Area.Half"}}</button>
+                <button type="button" class="fvee-gm-hpbtn" data-action="kitAreaApply" data-id="{{id}}" data-how="none">{{localize "FVEE.Area.None"}}</button>{{/if}}
+              </li>
+              {{else}}<li class="fvee-hint">{{localize "FVEE.Area.NoneInside"}}</li>{{/each}}
+            </ul>
+            {{else if targetId}}{{#unless applied}}
+            <div class="fvee-gm-kit__apply">
+              <button type="button" class="fvee-gm-hpbtn is-dmg" data-action="kitApply" data-half="0">{{localize "FVEE.Monster.ApplyFull"}}</button>
+              <button type="button" class="fvee-gm-hpbtn" data-action="kitApply" data-half="1">{{localize "FVEE.Monster.ApplyHalf"}}</button>
+            </div>
+            {{else}}<p class="fvee-ok">{{localize "FVEE.Monster.Applied"}}</p>{{/unless}}{{/if}}
+          {{else}}
+            {{#unless marked}}{{#unless (eq attack.hit false)}}
+            <button type="button" class="fvee-gm-hpbtn is-dmg" data-action="kitDamage"><i class="fa-solid fa-burst" inert></i> {{localize "FVEE.Monster.RollDamage"}}</button>
+            {{/unless}}{{/unless}}
+          {{/if}}
+        {{/if}}
+      </div>
+      {{/with}}
+
+      <div class="fvee-gm-kit__list">
+      {{#each kit.groups}}{{#if shown}}
+      <section class="fvee-gm-kit__group is-{{key}} {{#if spent}}is-spent{{/if}}">
+        <h5 class="fvee-gm-kit__grouphead">
+          <span>{{label}}</span>
+          {{#if spent}}<span class="fvee-gm-kit__badge">{{localize "FVEE.Economy.Used"}}</span>{{/if}}
+        </h5>
+        {{#if (eq key "spell")}}{{#with ../kit.caster}}
+        <div class="fvee-gm-kit__caster">
+          <span class="fvee-gm-kit__stat" data-tooltip="{{localize "FVEE.Monster.CasterDCHint"}}">
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span><small>{{localize "FVEE.Monster.CasterDC"}}</small><b>{{dc}}</b></span>
+          </span>
+          {{#if attack}}
+          <span class="fvee-gm-kit__stat" data-tooltip="{{localize "FVEE.Monster.CasterAtkHint"}}">
+            <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>
+            <span><small>{{localize "FVEE.Monster.CasterAtk"}}</small><b>{{attack}}</b></span>
+          </span>
+          {{/if}}
+          {{#if ability}}<span class="fvee-gm-kit__casterab">{{localize "FVEE.Monster.CasterAbility"}} <b>{{ability}}</b></span>{{/if}}
+        </div>
+        {{/with}}{{/if}}
+        <ul>
+          {{#each entries}}
+          <li class="fvee-gm-kit__entry {{#if empty}}is-empty{{/if}} {{#if open}}is-open{{/if}} {{#if releasing}}is-releasing{{/if}} {{#if (and canPrepare ../../kit.readyPick)}}is-pickable{{/if}}" data-item-id="{{itemId}}" data-activity-id="{{activityId}}">
+            <button type="button" class="fvee-gm-kit__line" data-action="kitOpen" aria-expanded="{{#if open}}true{{else}}false{{/if}}">
+              <span class="fvee-gm-kit__cost is-{{cost}}" data-tooltip="{{costLabel}}">
+                {{#if costShape}}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{costShape}}"></path></svg>{{/if}}
+                {{#if level}}<b>{{level}}</b>{{/if}}{{#if legCost}}<b>{{legCost}}</b>{{/if}}
+              </span>
+              <img src="{{img}}" alt="" width="28" height="28">
+              <span class="fvee-gm-kit__name">{{name}}</span>
+              <span class="fvee-gm-kit__tags">
+                {{#if toHit}}<span class="fvee-gm-kit__tag" data-tooltip="{{localize "FVEE.Monster.ToHit"}}">{{toHit}}</span>{{/if}}
+                {{#if save}}<span class="fvee-gm-kit__tag">{{save}}</span>{{/if}}
+                {{#if damage}}<span class="fvee-gm-kit__tag is-dmg">{{damage}}</span>{{/if}}
+                {{#if recharge}}<span class="fvee-gm-kit__tag {{#if recharge.ready}}is-ready{{else}}is-wait{{/if}}" data-tooltip="{{localize "FVEE.Recharge.Hint"}}"><i class="fa-solid fa-rotate" inert></i> {{recharge.label}} · {{#if recharge.ready}}{{localize "FVEE.Recharge.Ready"}}{{else}}{{localize "FVEE.Recharge.Waiting"}}{{/if}}</span>
+                {{else if uses}}<span class="fvee-gm-kit__tag {{#if uses.empty}}is-off{{/if}}">{{uses.value}}/{{uses.max}}</span>{{/if}}
+                {{#if spell}}<span class="fvee-gm-kit__tag {{#if spell.empty}}is-off{{/if}}">{{spell.label}}</span>{{/if}}
+                {{#if concentration}}<span class="fvee-gm-kit__tag {{#if concWarn}}is-warn{{/if}}" data-tooltip="{{#if concWarn}}{{localize "FVEE.Monster.ConcWarn"}}{{else}}{{localize "FVEE.GM.Concentrating"}}{{/if}}"><i class="fa-solid fa-brain" inert></i></span>{{/if}}
+              </span>
+              <i class="fa-solid fa-chevron-down fvee-gm-kit__chev" inert></i>
+            </button>
+            {{#if open}}
+            <div class="fvee-gm-kit__body">
+              {{#if summary}}<p>{{summary}}</p>{{/if}}
+              {{#if hint}}<p class="fvee-gm-kit__hint"><i class="fa-solid fa-lightbulb" inert></i> {{hint}}</p>{{/if}}
+              {{#if concWarn}}<p class="fvee-warn"><i class="fa-solid fa-brain" inert></i> {{localize "FVEE.Monster.ConcWarn"}}</p>{{/if}}
+              {{#if legTooMuch}}<p class="fvee-warn">{{localize "FVEE.Monster.NoLegendary"}}</p>{{/if}}
+              {{#if recharge}}{{#unless recharge.ready}}
+              <div class="fvee-gm-kit__rcbox" data-recharge="{{rechargeUuid}}">
+                <p>{{localize "FVEE.Recharge.NotReady"}}{{#if recharge.last}} {{localize "FVEE.Recharge.LastRoll"}} <b>{{recharge.last.total}}</b>.{{/if}}</p>
+                <div class="fvee-gm-kit__btns">
+                  <button type="button" class="fvee-gm-hpbtn" data-action="kitRecharge"><i class="fa-solid fa-dice-d6" inert></i> {{localize "FVEE.Recharge.RollNow"}}</button>
+                  <button type="button" class="fvee-gm-hpbtn" data-action="kitRecharged" data-tooltip="{{localize "FVEE.Recharge.MarkHint"}}"><i class="fa-solid fa-check" inert></i> {{localize "FVEE.Recharge.Mark"}}</button>
+                </div>
+              </div>
+              {{/unless}}{{/if}}
+              <p class="fvee-gm-kit__ask">{{localize "FVEE.Monster.HowToUse"}}</p>
+              {{#if releasing}}<p class="fvee-gm-kit__hint"><i class="fa-solid fa-bolt" inert></i> {{localize "FVEE.Ready.RowHint"}}</p>{{/if}}
+              <div class="fvee-gm-kit__btns">
+                {{#if canPrepare}}<button type="button" class="fvee-gm-hpbtn {{#if ../../kit.readyPick}}is-main{{/if}}" data-action="kitPrepare" data-tooltip="{{localize "FVEE.Ready.PrepareHint"}}"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.Prepare"}}</button>{{/if}}
+                <button type="button" class="fvee-gm-hpbtn" data-action="kitMark" {{#if empty}}disabled{{/if}}><i class="fa-solid fa-check" inert></i> {{localize "FVEE.Monster.MarkOnly"}}</button>
+                {{#if canRoll}}
+                {{#if toHit}}<button type="button" class="fvee-gm-hpbtn is-dis" data-action="kitRoll" data-mode="disadvantage" {{#if ../../kit.busy}}disabled{{/if}} {{#if empty}}disabled{{/if}} data-tooltip="{{localize "FVEE.Roll.DisHint"}}"><i class="fa-solid fa-angles-down" inert></i> {{localize "FVEE.Monster.RollDis"}}</button>{{/if}}
+                <button type="button" class="fvee-gm-hpbtn is-main" data-action="kitRoll" data-mode="normal" {{#if ../../kit.busy}}disabled{{/if}} {{#if empty}}disabled{{/if}}><i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.Monster.Roll"}}</button>
+                {{#if toHit}}<button type="button" class="fvee-gm-hpbtn is-adv" data-action="kitRoll" data-mode="advantage" {{#if ../../kit.busy}}disabled{{/if}} {{#if empty}}disabled{{/if}} data-tooltip="{{localize "FVEE.Roll.AdvHint"}}"><i class="fa-solid fa-angles-up" inert></i> {{localize "FVEE.Monster.RollAdv"}}</button>{{/if}}
+                {{/if}}
+              </div>
+            </div>
+            {{/if}}
+          </li>
+          {{/each}}
+        </ul>
+        {{#if common.length}}
+        <div class="fvee-gm-kit__common">
+          <span>{{localize "FVEE.Monster.CommonTitle"}}</span>
+          {{#each common}}<button type="button" class="fvee-gm-chip {{#if (and (eq id "ready") ../../kit.readyPick)}}is-on{{/if}}" data-action="kitCommon" data-common="{{id}}" data-group="{{../key}}" data-label="{{label}}" {{#if (eq id "ready")}}aria-pressed="{{#if ../../kit.readyPick}}true{{else}}false{{/if}}"{{/if}}>{{label}}</button>{{/each}}
+        </div>
+        {{/if}}
+      </section>
+      {{/if}}{{/each}}
+      </div>
+
+      {{#if kit.tactics.length}}
+      {{!-- v0.76.0: da tendina a suggerimento (meno carico a vista) --}}
+      <p class="fvee-gm-kit__tactics">
+        <span class="fvee-tb__info fvee-gm-tip" tabindex="0" role="note" aria-label="{{localize "FVEE.Monster.Tactics"}}: {{#each kit.tactics}}{{text}}. {{/each}}"
+              data-tooltip="{{#each kit.tactics}}• {{text}}&#10;{{/each}}"><i class="fa-solid fa-chess-knight" inert></i> {{localize "FVEE.Monster.Tactics"}} <i class="fa-solid fa-circle-info" inert></i></span>
+      </p>
+      {{/if}}
+    </div>
+    {{else if isPC}}
+    {{!-- 3. Per i personaggi, stessa colonna a destra: azioni del turno e statistiche (stessa disposizione dei mostri) --}}
+    <div class="fvee-gm-kit is-pc" data-sel-id="{{id}}">
+      <header class="fvee-gm-kit__head">
+        <h4 class="fvee-gm-block__title"><i class="fa-solid fa-person-running" inert></i> {{localize "FVEE.Economy.Title"}}</h4>
+        {{#if eco}}{{> "modules/fvee-core/templates/partials/economy.hbs" eco=eco edit=canEdit slots=slotTokens moveOpen=@root.cb.moveTools}}{{/if}}
+      </header>
+      <section class="fvee-gm-block">
+        <h4 class="fvee-gm-block__title">{{localize "FVEE.GM.UsefulStats"}}</h4>
+        {{!-- Sempre in cima e a misura fissa: non si spostano con il resto (v0.49.1) --}}
+        <div class="fvee-gm-quick" role="group" aria-label="{{localize "FVEE.GM.QuickOps"}}">
+          <button type="button" class="fvee-gm-hpbtn {{#if inspiration}}is-on{{/if}}" data-action="toggleInspiration" aria-pressed="{{#if inspiration}}true{{else}}false{{/if}}">
+            <i class="fa-solid fa-star" inert></i> {{localize "FVEE.Sheet.Inspiration"}}</button>
+          <span class="fvee-gm-exh"><span id="fvee-gm-exh-{{id}}">{{localize "FVEE.GM.Exhaustion"}}</span> <b class="fvee-gm-exh__n" aria-describedby="fvee-gm-exh-{{id}}">{{exhaustion}}/6</b>
+            <button type="button" class="fvee-eco__mini" data-action="exhaustion" data-step="-1" {{#unless exhaustion}}disabled{{/unless}} aria-label="{{localize "FVEE.GM.Less"}}">−</button>
+            <button type="button" class="fvee-eco__mini" data-action="exhaustion" data-step="1" aria-label="{{localize "FVEE.GM.More"}}">+</button></span>
+        </div>
+        <dl class="fvee-gm-facts">
+          <dt>{{localize "FVEE.GM.Passives"}}</dt>
+          <dd><span data-tooltip="{{localize "FVEE.GM.PassivePerception"}}"><i class="fa-solid fa-eye" inert></i> {{passives.prc}}</span>
+            <span data-tooltip="{{localize "FVEE.GM.PassiveInsight"}}"><i class="fa-solid fa-lightbulb" inert></i> {{passives.ins}}</span>
+            <span data-tooltip="{{localize "FVEE.GM.PassiveInvestigation"}}"><i class="fa-solid fa-magnifying-glass" inert></i> {{passives.inv}}</span></dd>
+          <dt>{{localize "FVEE.GM.Saves"}}</dt>
+          <dd class="fvee-gm-saves">{{#each saves}}<span class="{{#if prof}}is-prof{{/if}}">{{abbr}} {{value}}</span>{{/each}}</dd>
+          {{#if spellDc}}<dt>{{localize "FVEE.GM.SpellDC"}}</dt><dd><b>{{spellDc}}</b></dd>{{/if}}
+          {{#if resources.length}}<dt>{{localize "FVEE.GM.Resources"}}</dt>
+          <dd>{{#each resources}}<span>{{name}} <b>{{value}}</b>/{{max}}</span>{{/each}}</dd>{{/if}}
+        </dl>
+      </section>
+    </div>
+    {{/if}}
+    {{/with}}
+  </div>
+</section>

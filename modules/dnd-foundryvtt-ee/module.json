@@ -1,8 +1,8 @@
 {
   "id": "dnd-foundryvtt-ee",
   "title": "D&D FoundryVTT-EE (Enhanced Edition)",
-  "description": "Interfaccia accessibile e guidata per D&D 5e: preferenze di accessibilità per singolo giocatore, scheda semplificata, assistente di turno, suggerimenti tattici e vista rapida per il Master. Pensato anche per il gioco dal vivo con schermo-mappa sul tavolo.",
-  "version": "0.86.1",
+  "description": "Raccolta FoundryVTT-EE: installa e attiva insieme tutti i moduli (Core, Diario e gli altri). Interfaccia accessibile e guidata per D&D 5e, pensata anche per il gioco dal vivo. / FoundryVTT-EE collection: installs and turns on every module together.",
+  "version": "0.87.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.360",
@@ -22,9 +22,57 @@
     ],
     "requires": [
       {
+        "id": "fvee-core",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      },
+      {
         "id": "fvee-diary",
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      },
+      {
+        "id": "fvee-gm-screen",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-gm-screen.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      },
+      {
+        "id": "fvee-sheet",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-sheet.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      },
+      {
+        "id": "fvee-table",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-table.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      },
+      {
+        "id": "fvee-tokens",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-tokens.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      },
+      {
+        "id": "fvee-search",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-search.json",
         "compatibility": {
           "minimum": "1.0.0"
         }
@@ -32,20 +80,7 @@
     ]
   },
   "esmodules": [
-    "scripts/main.js"
-  ],
-  "styles": [
-    "styles/tokens.css",
-    "styles/base.css",
-    "styles/sheet.css",
-    "styles/sheet-layout.css",
-    "styles/themes.css",
-    "styles/high-contrast.css",
-    "styles/readable-font.css",
-    "styles/gm-screen.css",
-    "styles/menus.css",
-    "styles/launcher.css",
-    "styles/table.css"
+    "scripts/collection.js"
   ],
   "languages": [
     {
@@ -59,7 +94,6 @@
       "path": "lang/en.json"
     }
   ],
-  "socket": true,
   "authors": [
     {
       "name": "Ragnar.exe",
@@ -68,6 +102,6 @@
   ],
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.86.1/dnd-foundryvtt-ee.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.87.0/dnd-foundryvtt-ee.zip",
   "license": "LICENSE"
 }

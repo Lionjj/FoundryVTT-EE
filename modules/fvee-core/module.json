@@ -1,0 +1,69 @@
+{
+  "id": "fvee-core",
+  "title": "D&D FoundryVTT-EE · Core",
+  "description": "Base della raccolta FoundryVTT-EE: accessibilità per giocatore (ingrandimento fino al 250%, alto contrasto, font leggibile), temi di classe, risparmio batteria, «Le mie preferenze». / Base of the FoundryVTT-EE collection: per-player accessibility, class themes, battery saver, preferences.",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.360",
+    "maximum": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.3.0",
+          "verified": "5.3.3",
+          "maximum": "5.3.99"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "fvee-diary",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json",
+        "reason": "Diario di gruppo con le stesse preferenze di accessibilità / group diary that follows the same accessibility preferences"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/tokens.css",
+    "styles/base.css",
+    "styles/sheet.css",
+    "styles/sheet-layout.css",
+    "styles/themes.css",
+    "styles/high-contrast.css",
+    "styles/readable-font.css",
+    "styles/menus.css",
+    "styles/launcher.css"
+  ],
+  "languages": [
+    {
+      "lang": "it",
+      "name": "Italiano",
+      "path": "lang/it.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "authors": [
+    {
+      "name": "Ragnar.exe",
+      "url": "https://github.com/Lionjj"
+    }
+  ],
+  "url": "https://github.com/Lionjj/FoundryVTT-EE",
+  "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.87.0/fvee-core.zip",
+  "license": "LICENSE"
+}

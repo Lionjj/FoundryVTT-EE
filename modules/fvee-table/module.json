@@ -1,0 +1,50 @@
+{
+  "id": "fvee-table",
+  "title": "D&D FoundryVTT-EE · Tavolo",
+  "description": "Secondo schermo steso sul tavolo: utente «Tavolo» che vede solo la mappa, scala in centimetri, miniature fisiche, zone da svelare, tracker a ritratti leggibile dai due lati. / Table-top second screen: map-only Table user, real-scale grid, physical minis, reveal zones, two-sided tracker.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Ragnar.exe",
+      "url": "https://github.com/Lionjj"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.360",
+    "maximum": "14"
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/table.css"
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.3.0",
+          "verified": "5.3.3",
+          "maximum": "5.3.99"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "fvee-core",
+        "type": "module",
+        "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      }
+    ]
+  },
+  "url": "https://github.com/Lionjj/FoundryVTT-EE",
+  "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-table.json",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.87.0/fvee-table.zip",
+  "license": "LICENSE"
+}

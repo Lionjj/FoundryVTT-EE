@@ -9,8 +9,10 @@ export function flag(doc, key) {
   return now !== undefined ? now : doc?.flags?.[LEGACY_ID]?.[key];
 }
 
-/** Preferenze di accessibilità del modulo principale, se è attivo (alto contrasto, font leggibile, ingrandimento). */
+/** Il Core della raccolta: se è attivo, il diario segue le sue preferenze di accessibilità. */
+export const HOST_ID = "fvee-core";
+/** Preferenze di accessibilità del Core, se è attivo (alto contrasto, font leggibile, ingrandimento). */
 export function hostPref(key) {
-  if (!game.modules?.get(LEGACY_ID)?.active) return null;
-  try { return game.settings.get(LEGACY_ID, key); } catch { return null; }
+  if (!game.modules?.get(HOST_ID)?.active) return null;
+  try { return game.settings.get(HOST_ID, key); } catch { return null; }
 }

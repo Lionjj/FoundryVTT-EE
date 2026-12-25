@@ -10,15 +10,14 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each part can be used on i
 
 | Module | ID | What it does | Status |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs every module below. It still contains the parts that are not split out yet. | 0.86.1 |
-| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.0.1 · separate |
-| Core | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver | in the collection, being split |
-| 5e Rules | `fvee-rules` | Action economy (action, bonus action, reaction, movement), concentration, cover, durations, recharge, legendary actions, readied actions | in the collection, being split |
-| Sheet | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration | in the collection, being split |
-| GM Screen | `fvee-gm-screen` | Slide-up screen for the GM: combat, party, rules, search, tools | in the collection, being split |
-| Table & Turn tracker | `fvee-table` | Map on a second monitor for in-person play, minis, fog reveal, portrait turn tracker | in the collection, being split |
-| Radial menu & rolls | `fvee-radial` | Right-click radial token menu, clearer roll dialog | in the collection, being split |
-| Search | `fvee-search` | Quick search for players, with filters chosen by the GM | in the collection, being split |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.87.0 |
+| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.0.0 |
+| **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.0 |
+| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.0.0 |
+| **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.0 |
+| **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.0 |
+| **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.0.0 |
+| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.0.2 |
 
 ## Principles
 
@@ -43,8 +42,8 @@ Italian (main) and English.
 ## Repository layout
 
 ```
-modules/dnd-foundryvtt-ee/   collection module (and the parts not split out yet)
-modules/fvee-diary/          Diary module
+modules/dnd-foundryvtt-ee/   collection module (installs the others)
+modules/fvee-*/               one folder per module (each needs only fvee-core; the Diary needs nothing)
 releases (GitHub)            one .zip and one manifest per module, for every version
 ```
 
@@ -52,4 +51,4 @@ Each module has its own `CHANGELOG.md`.
 
 ## License
 
-[MIT](LICENSE). The fonts in `modules/dnd-foundryvtt-ee/fonts/` keep their own SIL Open Font License (see the `OFL-*` files there).
+[MIT](LICENSE). The fonts in `modules/fvee-core/fonts/` keep their own SIL Open Font License (see the `OFL-*` files there).

@@ -1,9 +1,10 @@
 /**
+ * D&D FoundryVTT-EE (raccolta). Questo modulo non ha funzioni sue: richiede i moduli della raccolta.
  * v0.86.1 — Raccolta: i moduli della raccolta installati ma spenti in questo mondo.
  * Al Master (uno solo, quello attivo) un avviso propone di attivarli: un clic, poi si ricarica.
  * Niente cambia senza il clic. «Non ora» vale fino alla prossima apertura del mondo.
  */
-import { MODULE_ID } from "./constants.js";
+const MODULE_ID = "dnd-foundryvtt-ee";
 
 const L = k => game.i18n.localize(k);
 const esc = s => foundry.utils.escapeHTML(String(s ?? ""));
@@ -33,3 +34,5 @@ export async function offerActivation() {
   await game.settings.set("core", "moduleConfiguration", cfg);
   foundry.utils.debouncedReload?.() ?? window.location.reload();
 }
+
+Hooks.once("ready", () => { offerActivation().catch(err => console.warn(`${MODULE_ID} | raccolta`, err)); });

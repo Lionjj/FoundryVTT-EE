@@ -10,15 +10,14 @@ FoundryVTT-EE è una **raccolta di moduli Foundry**. Ogni parte si può usare da
 
 | Modulo | ID | Cosa fa | Stato |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa tutti i moduli qui sotto. Contiene ancora le parti non ancora separate. | 0.86.1 |
-| **Diario** | `fvee-diary` | Diario di gruppo «Riassunti»: pagina della sessione pronta, nota veloce, collegamenti con `@`, pagine NPC, Luoghi e Linea del tempo che si aggiornano da sole, «La volta scorsa». Funziona anche senza D&D. | 1.0.1 · separato |
-| Core | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria | nella raccolta, in separazione |
-| Regole 5e | `fvee-rules` | Economia delle azioni (azione, azione bonus, reazione, movimento), concentrazione, copertura, durate, ricarica, azioni leggendarie, azioni preparate | nella raccolta, in separazione |
-| Scheda | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione | nella raccolta, in separazione |
-| Schermo del Master | `fvee-gm-screen` | Schermo a scomparsa per il Master: combattimento, gruppo, regole, ricerca, strumenti | nella raccolta, in separazione |
-| Tavolo e tracker dei turni | `fvee-table` | Mappa sul secondo monitor per il gioco dal vivo, miniature, rivelazione della nebbia, tracker dei turni con i ritratti | nella raccolta, in separazione |
-| Menu radiale e tiri | `fvee-radial` | Menu ad anello sui token col tasto destro, finestra dei tiri più chiara | nella raccolta, in separazione |
-| Ricerca | `fvee-search` | Ricerca rapida per i giocatori, con i filtri scelti dal Master | nella raccolta, in separazione |
+| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.87.0 |
+| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.0.0 |
+| **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa per il Master: preparazione, combattimento con azioni e risorse dei mostri, gruppo, regole, ricerca, strumenti | 1.0.0 |
+| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.0.0 |
+| **Tavolo** | `fvee-table` | Mappa su un secondo schermo steso sul tavolo, scala reale, miniature fisiche, zone da svelare, tracker a due lati; aggiunge la modalità «Tavolo» allo Schermo del Master | 1.0.0 |
+| **Pedine e tiri** | `fvee-tokens` | Menu radiale della pedina col tasto destro, menu classico leggibile, finestra del tiro più semplice | 1.0.0 |
+| **Ricerca** | `fvee-search` | Ricerca veloce per i giocatori, con le categorie scelte dal Master | 1.0.0 |
+| **Diario** | `fvee-diary` | Diario di gruppo «Riassunti»: pagina della sessione pronta, nota veloce, collegamenti con `@`, pagine NPC, Luoghi e Linea del tempo che si aggiornano da sole, «La volta scorsa». Funziona anche senza D&D. | 1.0.2 |
 
 ## Principi
 
@@ -43,8 +42,8 @@ Italiano (principale) e inglese.
 ## Struttura del repository
 
 ```
-modules/dnd-foundryvtt-ee/   modulo raccolta (e le parti non ancora separate)
-modules/fvee-diary/          modulo Diario
+modules/dnd-foundryvtt-ee/   modulo raccolta (installa gli altri)
+modules/fvee-*/               una cartella per modulo (ognuno richiede solo fvee-core; il Diario niente)
 rilasci (GitHub)             uno .zip e un manifesto per ogni modulo, per ogni versione
 ```
 
@@ -52,4 +51,4 @@ Ogni modulo ha il suo `CHANGELOG.md`.
 
 ## Licenza
 
-[MIT](LICENSE). I font in `modules/dnd-foundryvtt-ee/fonts/` mantengono la loro licenza SIL Open Font License (vedi i file `OFL-*` in quella cartella).
+[MIT](LICENSE). I font in `modules/fvee-core/fonts/` mantengono la loro licenza SIL Open Font License (vedi i file `OFL-*` in quella cartella).

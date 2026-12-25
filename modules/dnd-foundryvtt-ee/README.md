@@ -3,7 +3,7 @@
 Modulo per Foundry VTT **v14** e sistema **dnd5e 5.3.x**. Offre un'interfaccia accessibile e guidata, pensata anche per il gioco dal vivo con lo schermo-mappa appoggiato sul tavolo.
 
 - **ID:** `dnd-foundryvtt-ee`
-- **Versione:** 0.86.1 (avviso per attivare i moduli della raccolta, licenza MIT) — storico in [CHANGELOG.md](CHANGELOG.md)
+- **Versione:** 0.87.0 (la raccolta diventa otto moduli autonomi) — storico in [CHANGELOG.md](CHANGELOG.md)
 
 ## Principi
 - **Le preferenze sono per singolo dispositivo** (`scope: "client"`). Accessibilità, ingrandimento, contrasto e semplificazione cambiano solo per chi le imposta.
@@ -27,26 +27,23 @@ Le scorciatoie si possono cambiare da *Configura comandi*, e il cambio vale solo
 ## Installazione per lo sviluppo (solo mondo di test)
 1. Chiudi Foundry.
 2. Crea il collegamento simbolico:
-   `ln -s "<progetto>/modules/dnd-foundryvtt-ee" "~/Library/Application Support/FoundryVTT/Data/modules/dnd-foundryvtt-ee"` (e lo stesso per `modules/fvee-diary`)
+   `ln -s "<progetto>/modules/dnd-foundryvtt-ee" "~/Library/Application Support/FoundryVTT/Data/modules/dnd-foundryvtt-ee"`, e lo stesso per ogni cartella `modules/fvee-*`
 3. Avvia Foundry e apri **solo** il mondo `ee-lab`. Attiva il modulo da *Gestisci moduli*.
 
 ## Disinstallazione pulita
-Disattiva il modulo e rimuovi il collegamento. Nel mondo non restano dati: le preferenze stanno nel `localStorage` del browser, con chiavi `dnd-foundryvtt-ee.*`.
+Disattiva i moduli e rimuovi i collegamenti. Le preferenze stanno nel `localStorage` del browser, con chiavi `fvee-core.*` e `fvee-diary.*` (dalla 0.87; prima `dnd-foundryvtt-ee.*`). I segni sui documenti sono innocui a modulo spento.
 
 ## Struttura
+Dalla 0.87 questo modulo è solo la **raccolta**: richiede gli altri e propone al Master di attivarli.
 ```
-scripts/main.js              entry point (init / ready)
-scripts/constants.js         ID, prefissi, limiti
-scripts/settings.js          impostazioni (client) + 1 impostazione di mondo per il GM
-scripts/keybindings.js       scorciatoie
-scripts/client-profile.js    preferenze → classi CSS e scala sugli elementi del modulo
-scripts/compat/              adapter dnd5e (unico punto che conosce lo schema del sistema)
-scripts/apps/                finestre ApplicationV2
-scripts/ui/launcher.js       pulsante EE
-scripts/dev/lab-tools.js     preparazione del mondo di test (bloccata fuori da ee-lab)
-scripts/rules/, hooks/       Fase 4: action economy, suggerimenti, combattimento
-scripts/themes.js            catalogo temi di classe + applicazione per-client
-styles/                      token, layout, temi, alto contrasto, font leggibile
-fonts/                       Atkinson Hyperlegible, Cinzel, Fraunces (licenza SIL OFL, vedi file OFL-*)
-lang/                        it (principale), en
+modules/dnd-foundryvtt-ee/   raccolta (scripts/collection.js: «Moduli da attivare»)
+modules/fvee-core/           Core: accessibilità, temi, preferenze, regole 5e, tracker, pulsante EE, telefono,
+                             motore di ricerca, registro comune api.js, copia dei dati dal vecchio nome (migrate.js)
+modules/fvee-gm-screen/      Schermo del Master
+modules/fvee-sheet/          Scheda accessibile e passaggio di livello
+modules/fvee-table/          Tavolo (secondo schermo, miniature, zone, tracker a due lati)
+modules/fvee-tokens/         Menu della pedina e finestra del tiro
+modules/fvee-search/         Ricerca dei giocatori
+modules/fvee-diary/          Diario (funziona anche da solo)
 ```
+Ogni modulo richiede solo il Core. Si parlano col registro comune `game.modules.get("fvee-core").api`: il Core chiama una funzione solo se il modulo che la porta è attivo. I dati restano sotto il nome `fvee-core` (il Diario sotto `fvee-diary`).
