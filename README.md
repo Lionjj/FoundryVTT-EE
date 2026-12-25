@@ -4,13 +4,13 @@
 
 An accessible, guided interface for **Dungeons & Dragons 5e** in **Foundry Virtual Tabletop v14** (dnd5e system 5.3.x). It is built for players with low vision, for game masters running combat, and for in-person play with the map on a screen lying on the table.
 
-FoundryVTT-EE is a **collection of Foundry modules**. Each part can be used on its own. The collection module installs and turns on all of them together.
+FoundryVTT-EE is a **collection of Foundry modules**. Each module works with the Core alone. The collection module installs and turns on all of them together.
 
 ## Modules
 
-| Module | ID | What it does | Status |
+| Module | ID | What it does | Version |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.87.0 |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.87.1 |
 | **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.0.0 |
 | **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.0 |
 | **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.0.0 |
@@ -18,6 +18,27 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each part can be used on i
 | **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.0 |
 | **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.0.0 |
 | **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.0.2 |
+
+## What's new in 0.87.0
+
+The single module is now split into the modules above. Each one works with the Core alone, and turning one off also hides its buttons, shortcuts and preferences. Full history: [CHANGELOG](modules/dnd-foundryvtt-ee/CHANGELOG.md) (Italian).
+
+## Quick guide
+
+| What | Module | How to open it |
+|---|---|---|
+| My preferences (zoom, contrast, font, theme, battery) | Core | **EE** button → «My preferences», or `Alt+P` |
+| Accessible mode on/off · zoom ±10% (100–250%) | Core | `Alt+A` · `Alt+=` / `Alt+-` |
+| Turn tracker with portraits | Core | Appears by itself during combat (each player can turn it off) |
+| Phone: sheet only, full screen | Core | My preferences → «Character sheet only» |
+| My sheet | Sheet | **EE** button → «My sheet», `Alt+S`, or ⋮ menu of the standard sheet → «Accessible view» |
+| GM Screen | GM Screen | «Screen» tab at the bottom of the page, or `Alt+M` (GM only) |
+| Table screen setup | Table | *Configure Settings* → «D&D FoundryVTT-EE · Core» → «Table screen» → «Set up the table» (GM) |
+| Token menu | Tokens & rolls | Right click on a token |
+| Quick search | Search | Magnifier in the sheet or in the left menu |
+| Group diary | Diary | Journal «Summaries» |
+
+Every shortcut can be changed in *Configure Controls*, and the change is only for your device.
 
 ## Principles
 
@@ -28,12 +49,24 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each part can be used on i
 
 ## Installation
 
-In Foundry: *Add-on Modules → Install Module*, then paste one of these manifest URLs.
+In Foundry: *Add-on Modules → Install Module*, then paste a manifest URL.
 
-- Whole collection: `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json`
-- Diary only: `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json`
+- **Whole collection (recommended):** `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json`. Foundry installs every module; when you open a world, the GM is asked to turn them all on with «Activate and reload».
+- **Single modules:** each one needs only the Core (the Diary needs nothing).
 
-**Requirements:** Foundry VTT v14. The collection also needs the dnd5e system 5.3.x; the Diary works with any system.
+| Module | Manifest |
+|---|---|
+| Core | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json` |
+| GM Screen | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-gm-screen.json` |
+| Sheet | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-sheet.json` |
+| Table | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-table.json` |
+| Tokens & rolls | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-tokens.json` |
+| Search | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-search.json` |
+| Diary | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json` |
+
+**Requirements:** Foundry VTT v14 and the dnd5e system 5.3.x. The Diary works with any system.
+
+**Upgrading from 0.86 or earlier:** nothing is lost. Device preferences and key bindings are copied at start-up; world settings and data saved on documents are copied once by the GM. The old data is never deleted.
 
 ## Languages
 

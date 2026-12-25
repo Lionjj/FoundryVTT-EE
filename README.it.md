@@ -4,13 +4,13 @@
 
 Un'interfaccia accessibile e guidata per **Dungeons & Dragons 5e** su **Foundry Virtual Tabletop v14** (sistema dnd5e 5.3.x). È pensata per i giocatori ipovedenti, per il Master durante il combattimento e per il gioco dal vivo, con la mappa su uno schermo appoggiato sul tavolo.
 
-FoundryVTT-EE è una **raccolta di moduli Foundry**. Ogni parte si può usare da sola. Il modulo raccolta li installa e li attiva tutti insieme.
+FoundryVTT-EE è una **raccolta di moduli Foundry**. Ogni modulo funziona col solo Core. Il modulo raccolta li installa e li attiva tutti insieme.
 
 ## Moduli
 
-| Modulo | ID | Cosa fa | Stato |
+| Modulo | ID | Cosa fa | Versione |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.87.0 |
+| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.87.1 |
 | **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.0.0 |
 | **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa per il Master: preparazione, combattimento con azioni e risorse dei mostri, gruppo, regole, ricerca, strumenti | 1.0.0 |
 | **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.0.0 |
@@ -18,6 +18,27 @@ FoundryVTT-EE è una **raccolta di moduli Foundry**. Ogni parte si può usare da
 | **Pedine e tiri** | `fvee-tokens` | Menu radiale della pedina col tasto destro, menu classico leggibile, finestra del tiro più semplice | 1.0.0 |
 | **Ricerca** | `fvee-search` | Ricerca veloce per i giocatori, con le categorie scelte dal Master | 1.0.0 |
 | **Diario** | `fvee-diary` | Diario di gruppo «Riassunti»: pagina della sessione pronta, nota veloce, collegamenti con `@`, pagine NPC, Luoghi e Linea del tempo che si aggiornano da sole, «La volta scorsa». Funziona anche senza D&D. | 1.0.2 |
+
+## Novità della 0.87.0
+
+Il modulo unico ora è diviso nei moduli qui sopra. Ognuno funziona col solo Core, e spegnendone uno spariscono anche i suoi pulsanti, tasti e preferenze. Storico completo nel [CHANGELOG](modules/dnd-foundryvtt-ee/CHANGELOG.md).
+
+## Guida rapida
+
+| Cosa | Modulo | Come si apre |
+|---|---|---|
+| Le mie preferenze (ingrandimento, contrasto, font, tema, batteria) | Core | Pulsante **EE** → «Le mie preferenze», oppure `Alt+P` |
+| Modalità accessibile sì/no · ingrandimento ±10% (100–250%) | Core | `Alt+A` · `Alt+=` / `Alt+-` |
+| Tracker dei turni a ritratti | Core | Compare da solo in combattimento (ogni giocatore può spegnerlo) |
+| Telefono: solo la scheda, a tutto schermo | Core | Le mie preferenze → «Solo la scheda del personaggio» |
+| La mia scheda | Scheda | Pulsante **EE** → «La mia scheda», `Alt+S`, oppure menu ⋮ della scheda standard → «Vista accessibile» |
+| Schermo del Master | Schermo del Master | Linguetta «Schermo» in basso, oppure `Alt+M` (solo Master) |
+| Preparare lo schermo del tavolo | Tavolo | *Configura impostazioni* → «D&D FoundryVTT-EE · Core» → «Schermo del tavolo» → «Configura il tavolo» (Master) |
+| Menu della pedina | Pedine e tiri | Tasto destro sulla pedina |
+| Ricerca veloce | Ricerca | Lente nella scheda o nel menu a sinistra |
+| Diario di gruppo | Diario | Diario «Riassunti» |
+
+Ogni scorciatoia si può cambiare in *Configura comandi*, e il cambio vale solo per il tuo dispositivo.
 
 ## Principi
 
@@ -28,12 +49,24 @@ FoundryVTT-EE è una **raccolta di moduli Foundry**. Ogni parte si può usare da
 
 ## Installazione
 
-In Foundry: *Moduli aggiuntivi → Installa modulo*, poi incolla uno di questi indirizzi del manifesto.
+In Foundry: *Moduli aggiuntivi → Installa modulo*, poi incolla l'indirizzo di un manifesto.
 
-- Tutta la raccolta: `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json`
-- Solo il Diario: `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json`
+- **Tutta la raccolta (consigliato):** `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json`. Foundry installa tutti i moduli; aprendo il mondo, al Master viene chiesto di accenderli con «Attiva e ricarica».
+- **Moduli singoli:** ognuno richiede solo il Core (il Diario niente).
 
-**Requisiti:** Foundry VTT v14. La raccolta richiede anche il sistema dnd5e 5.3.x; il Diario funziona con qualsiasi sistema.
+| Modulo | Manifesto |
+|---|---|
+| Core | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json` |
+| Schermo del Master | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-gm-screen.json` |
+| Scheda | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-sheet.json` |
+| Tavolo | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-table.json` |
+| Pedine e tiri | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-tokens.json` |
+| Ricerca | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-search.json` |
+| Diario | `https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json` |
+
+**Requisiti:** Foundry VTT v14 e il sistema dnd5e 5.3.x. Il Diario funziona con qualsiasi sistema.
+
+**Aggiornare dalla 0.86 o precedenti:** non si perde niente. Le preferenze del dispositivo e i tasti si copiano all'avvio; le impostazioni del mondo e i dati salvati sui documenti li copia il Master una volta. I dati vecchi non vengono mai cancellati.
 
 ## Lingue
 

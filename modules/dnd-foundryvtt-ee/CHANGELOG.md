@@ -3,6 +3,10 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.87.1 — README aggiornati
+- README nuovi per la raccolta e per ogni modulo: cosa fa, come si apre, cosa richiede.
+- README del repository (inglese e italiano): novità, guida rapida e manifesto di ogni modulo.
+
 ## 0.87.0 — La raccolta diventa otto moduli
 Il vecchio modulo unico è diviso in moduli che funzionano ciascuno col solo Core. Questo modulo ora li installa e li attiva tutti; da solo non contiene più codice.
 
