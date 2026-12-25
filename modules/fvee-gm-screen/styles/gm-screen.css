@@ -54,7 +54,7 @@
   display: flex;
   align-items: center;
   gap: 0.75em;
-  padding: 0.35em 0 0.5em;
+  padding: 1.4em 0 0.5em;   /* v0.88: la maniglia dell'altezza (1,4em) non copre le schede */
   position: relative;
 }
 .fvee-gmscreen .fvee-gm-head__grip {
@@ -487,7 +487,7 @@ body.fvee-compact .fvee-gm-tab { display: none; }
 .fvee-gmscreen .fvee-gm-tok__elev > span { padding: 0 0.3em; font-variant-numeric: tabular-nums; }
 .fvee-gmscreen .fvee-gm-tok__elev > button { margin: 0; width: 1.7em; height: 1.7em; padding: 0; border-radius: 50%; border: none; background: rgba(255,255,255,0.08); color: inherit; display: inline-grid; place-items: center; }
 /* ---------- Tavolo: stato in alto, schede a griglia, calibrazione chiusa ---------- */
-.fvee-gmscreen .fvee-tb { --tb: var(--gm-accent); display: grid; gap: 0.7em; align-content: start; }
+.fvee-gmscreen .fvee-tb { --tb: var(--gm-accent); display: grid; gap: 0.7em; align-content: start; grid-auto-rows: max-content; }   /* v0.88: ogni riga alta quanto il suo contenuto (al 250% le schede si schiacciavano) */
 .fvee-gmscreen .fvee-tb__status {
   display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.9em; padding: 0.55em 0.8em; border-radius: 0.8em;
   background: var(--gm-card); border: 1px solid var(--gm-line);
@@ -1292,7 +1292,7 @@ body.fvee-compact .fvee-gm-tab { display: none; }
 }
 .fvee-gmscreen .fvee-tb__grid[hidden] { display: none; }
 .fvee-gmscreen .fvee-tb__grid > .fvee-tb__card { align-content: start; min-width: 0; }
-.fvee-gmscreen .fvee-tb__tabs { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.fvee-gmscreen .fvee-tb__tabs { display: flex; flex-wrap: wrap; gap: 0.35em; overflow: visible; }   /* v0.88: vanno a capo, niente scorrimento: così la riga non si schiaccia a 0 */
 .fvee-gmscreen .fvee-tb__tab {
   flex: 0 0 auto; width: auto; height: auto; min-height: calc(2.5em / 0.88); margin: 0; padding: 0.2em 0.9em; border-radius: 999px;
   display: inline-flex; align-items: center; gap: 0.4em; font-weight: 700; white-space: nowrap;

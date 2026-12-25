@@ -445,128 +445,7 @@ body.fvee-compact .application.dialog .form-footer button { min-height: 2.75rem;
 /* v0.63.0 — Nota veloce: ora e round in alto, campo grande, Invio per salvare */
 .application.fvee-quicknote .fvee-quicknote__label { display: block; font-weight: 800; margin-bottom: 0.4em; }
 .application.fvee-quicknote input[name="note"] { width: 100%; min-height: 2.75rem; font-size: 1.05rem; padding: 0.4em 0.6em; }
-
-/* v0.67.0 — Ricerca dei giocatori: campo grande, filtri a pillola, risultati da 44 px, dettaglio leggibile */
-.fvee-psearch .window-content { padding: 0; }
-.fvee-psearch__wrap { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.fvee-psearch__top { padding: 0.75rem 0.9rem 0.5rem; border-bottom: 1px solid var(--fvee-border, #555); display: grid; gap: 0.45rem; }
-.fvee-psearch__field { display: flex; align-items: center; gap: 0.5rem; }
-.fvee-psearch__field input { flex: 1; min-height: 2.75rem; font-size: 1.1rem; padding: 0.3em 0.6em; }
-.fvee-psearch__top .fvee-hint { margin: 0; }
-.fvee-psearch__kinds { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.fvee-psearch__kind { min-height: 2.5rem; padding: 0 0.85em; border-radius: 999px; width: auto; flex: 0 0 auto; }
-.fvee-psearch__kind[aria-checked="true"] { background: var(--fvee-accent, #e3a94b); color: var(--fvee-accent-text, #111); font-weight: 700; }
-.fvee-psearch__body { min-height: 0; overflow-y: auto; padding: 0.6rem 0.9rem 1rem; }
-.fvee-psearch__status { margin: 0 0 0.5rem; color: var(--fvee-text-muted, #ccc); }
-.fvee-psearch__results { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
-.fvee-psearch__result { display: flex; align-items: center; justify-content: flex-start; gap: 0.6rem; width: 100%; min-height: 2.75rem; text-align: start; padding: 0.35rem 0.6rem; }
-.fvee-psearch__result img { width: 2.25rem; height: 2.25rem; border: none; border-radius: 0.3rem; flex: none; object-fit: cover; }
-.fvee-psearch__txt { display: grid; min-width: 0; }
-.fvee-psearch__txt strong { font-size: 1.05em; overflow-wrap: anywhere; }
-.fvee-psearch__txt small { opacity: 0.85; }
-.fvee-psearch__bar { margin-bottom: 0.5rem; }
-.fvee-psearch__head { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.6rem; }
-.fvee-psearch__head img { border: none; border-radius: 0.4rem; flex: none; }
-.fvee-psearch__head h3 { margin: 0; font-size: 1.4em; border: none; }
-.fvee-psearch__head p { margin: 0.15rem 0 0; opacity: 0.85; }
-.fvee-psearch__actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
-.fvee-psearch__actions .fvee-btn { min-height: 2.75rem; flex: 1 1 12rem; justify-content: center; }
-.fvee-psearch__facts { display: grid; gap: 0.25rem; margin: 0 0 0.75rem; }
-.fvee-psearch__facts div { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.fvee-psearch__facts dt { font-weight: 700; } .fvee-psearch__facts dd { margin: 0; }
-.fvee-psearch__abil { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; padding: 0; text-align: center; }
-.fvee-psearch__abil li { display: grid; }
-.fvee-psearch__text { line-height: 1.6; font-size: 1.02rem; max-width: 70ch; }
-.fvee-psearch__feats details { margin-bottom: 0.35rem; } .fvee-psearch__feats summary { min-height: 2.5rem; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
-.fvee-psearch :focus-visible { outline: 3px solid var(--fvee-accent, #e3a94b); outline-offset: 2px; }
-body.fvee-compact .fvee-psearch { width: calc(100vw - 0.5rem) !important; left: 0.25rem !important; top: 0.25rem !important; height: calc(100dvh - 0.5rem) !important; }
-
-/* v0.68.0 — Ricerca approfondita: filtri a lato (colonna), lista a destra; finestra stretta = pannello «Filtri» */
-.fvee-psearch .window-content { container: fvee-ps / inline-size; }
-.fvee-psearch__tools { display: flex; gap: 0.4rem; flex-wrap: wrap; }
-.fvee-psearch__tools .fvee-btn { min-height: 2.5rem; width: auto; flex: 0 0 auto; }
-.fvee-psearch__main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); }
-.fvee-psearch__side { min-height: 0; overflow-y: auto; padding: 0.6rem 0.6rem 1rem 0.9rem; border-right: 1px solid var(--fvee-border, #555); }
-.fvee-psearch__how { margin: 0 0 0.5rem; }
-.fvee-psearch__done { display: none; }
-.fvee-psearch__filtersbtn { display: none; }
-.fvee-psearch__group { margin-bottom: 0.4rem; }
-.fvee-psearch__group > summary { min-height: 2.5rem; display: flex; align-items: center; gap: 0.4rem; font-weight: 700; cursor: pointer; }
-.fvee-psearch__vals { list-style: none; margin: 0 0 0.3rem; padding: 0; display: grid; gap: 0.2rem; }
-.fvee-psearch__val { display: flex; align-items: center; gap: 0.45rem; width: 100%; min-height: 2.5rem; justify-content: flex-start; text-align: start; padding: 0.2rem 0.5rem; }
-.fvee-psearch__val .fvee-psearch__vlabel { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.fvee-psearch__val .fvee-psearch__vn { font-variant-numeric: tabular-nums; opacity: 0.8; font-size: 0.9em; }
-.fvee-psearch__val i { width: 1.1em; text-align: center; opacity: 0.6; }
-.fvee-psearch__val.is-inc { background: color-mix(in srgb, var(--fvee-ok, #3fae6a) 30%, transparent); border-color: var(--fvee-ok, #3fae6a); font-weight: 700; }
-.fvee-psearch__val.is-inc i { opacity: 1; color: var(--fvee-ok, #3fae6a); }
-.fvee-psearch__val.is-exc { background: color-mix(in srgb, var(--fvee-danger, #d0473f) 25%, transparent); border-color: var(--fvee-danger, #d0473f); }
-.fvee-psearch__val.is-exc .fvee-psearch__vlabel { text-decoration: line-through; }
-.fvee-psearch__val.is-exc i { opacity: 1; color: var(--fvee-danger, #d0473f); }
-.fvee-psearch__val:disabled { opacity: 0.45; }
-.fvee-psearch__cr { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.fvee-psearch__cr label { display: grid; gap: 0.15rem; flex: 1 1 5rem; }
-.fvee-psearch__cr input { min-height: 2.5rem; }
-.fvee-psearch__orig { font-size: 0.85em; font-style: italic; opacity: 0.85; }
-.fvee-psearch__snip { font-style: italic; opacity: 0.85; overflow-wrap: anywhere; }
-.fvee-psearch__more { width: 100%; min-height: 2.75rem; margin-top: 0.5rem; justify-content: center; }
-@container fvee-ps (max-width: 40rem) {
-  .fvee-psearch__main { grid-template-columns: minmax(0, 1fr); position: relative; }
-  .fvee-psearch__side { display: none; }
-  .fvee-psearch__filtersbtn { display: inline-flex; }
-  .fvee-psearch__wrap.is-filters-open .fvee-psearch__side {
-    display: block; position: absolute; inset: 0; z-index: 2; border-right: none; background: var(--fvee-t-base, #1d1e24); padding: 0.75rem 0.9rem 4.5rem;
-  }
-  .fvee-psearch__wrap.is-filters-open .fvee-psearch__done { display: flex; position: sticky; bottom: 0; width: 100%; min-height: 2.75rem; justify-content: center; margin-top: 0.75rem; }
-}
-/* v0.68.0 ritocchi: righe che crescono con il testo trovato, valori dei filtri da 44 px, finestra opaca (testo lungo) */
-.fvee-psearch__result { height: auto; }
-.fvee-psearch__val { min-height: 2.75rem; height: auto; }
-.application.fvee-psearch, .application.fvee-psearch .window-content { background: var(--fvee-t-base, #1d1e24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-/* v0.69.0 — Ricerca, passo 2: righe con stella e «Confronta», preferiti e recenti, ordinamento, confronto */
-.fvee-psearch__row { display: flex; gap: 0.3rem; align-items: stretch; }
-.fvee-psearch__row .fvee-psearch__result { flex: 1; min-width: 0; cursor: grab; }
-.fvee-psearch__row .fvee-psearch__result:active { cursor: grabbing; }
-.fvee-psearch__icon { flex: 0 0 2.75rem; width: 2.75rem; min-height: 2.75rem; padding: 0; justify-content: center; }
-.fvee-psearch__icon.is-fav[aria-pressed="true"] i { color: var(--fvee-accent, #e3a94b); }
-.fvee-psearch__icon.is-cmp[aria-pressed="true"], .fvee-psearch__actions [data-action="psCompare"][aria-pressed="true"] { background: color-mix(in srgb, var(--fvee-accent, #e3a94b) 28%, transparent); border-color: var(--fvee-accent, #e3a94b); }
-.fvee-psearch__actions [data-action="psFav"][aria-pressed="true"] i { color: var(--fvee-accent, #e3a94b); }
-.fvee-psearch__sect { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: 0.4rem; }
-.fvee-psearch__sect h3 { margin: 0; font-size: 1.1em; border: none; }
-.fvee-psearch__sectbtn { width: auto; flex: 0 0 auto; min-height: 2.5rem; }
-.fvee-psearch__sort { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; }
-.fvee-psearch__sort select { min-height: 2.5rem; width: auto; }
-.fvee-psearch__tray { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.5rem 0.6rem; margin-bottom: 0.6rem; border-radius: 0.5rem; border: 2px solid var(--fvee-accent, #e3a94b); }
-.fvee-psearch__tray[hidden] { display: none; }
-.fvee-psearch__traynames { flex: 1 1 10rem; font-weight: 700; overflow-wrap: anywhere; }
-.fvee-psearch__tray .fvee-btn { width: auto; flex: 0 0 auto; min-height: 2.5rem; }
-.fvee-psearch__bar { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.fvee-psearch__bar .fvee-btn { width: auto; flex: 0 0 auto; min-height: 2.75rem; }
-.fvee-psearch__cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.fvee-psearch__cmpcol { min-width: 0; padding: 0.6rem 0.75rem; border-radius: 0.5rem; border: 1px solid var(--fvee-border, #555); }
-.fvee-psearch__cmpcol .fvee-psearch__abil { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-@container fvee-ps (max-width: 40rem) {
-  .fvee-psearch__cmp { grid-template-columns: minmax(0, 1fr); }
-  .fvee-psearch__sort { margin-left: 0; }
-}
 .fvee-sheet.fvee-drop-over { outline: 3px dashed var(--fvee-accent, #e3a94b); outline-offset: -6px; }
-/* v0.70.0 — Il Master sceglie i compendi della ricerca dei giocatori */
-.fvee-psearch-packs .window-content { padding: 0; }
-.fvee-pp { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.fvee-pp > .fvee-hint { margin: 0; padding: 0.75rem 0.9rem 0.5rem; }
-.fvee-pp__list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0.9rem 0.75rem; }
-.fvee-pp__group { margin: 0 0 0.75rem; border: 1px solid var(--fvee-border, #555); border-radius: 0.5rem; padding: 0.4rem 0.7rem 0.6rem; }
-.fvee-pp__group legend { font-weight: 700; padding: 0 0.3rem; }
-.fvee-pp__bulk { display: flex; gap: 0.4rem; margin-bottom: 0.3rem; }
-.fvee-pp__bulk .fvee-btn { width: auto; flex: 0 0 auto; min-height: 2.5rem; }
-.fvee-pp__pack { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.2rem 0; cursor: pointer; }
-.fvee-pp__pack input { width: 1.4rem; height: 1.4rem; flex: none; margin: 0; }
-.fvee-pp__txt { display: grid; min-width: 0; }
-.fvee-pp__txt strong { overflow-wrap: anywhere; }
-.fvee-pp__txt small { opacity: 0.85; }
-.fvee-pp__warn { color: var(--fvee-warn, #e3a94b); opacity: 1 !important; }
-.fvee-pp__foot { padding: 0.6rem 0.9rem; border-top: 1px solid var(--fvee-border, #555); }
-.fvee-pp__foot .fvee-btn { width: 100%; min-height: 2.75rem; justify-content: center; }
-.application.fvee-psearch-packs, .application.fvee-psearch-packs .window-content { background: var(--fvee-t-base, #1d1e24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 
 /* v0.75.0 — Configura tavolo: calibrazione e aspetto dell'ordine di iniziativa */
 .fvee-app .fvee-tsetup { display: grid; gap: 0.55em; }
@@ -603,6 +482,7 @@ body.fvee-compact .fvee-psearch { width: calc(100vw - 0.5rem) !important; left: 
 /* v0.80.3 — Tutte le barre di schede hanno lo stesso aspetto della barra della scheda del personaggio:
    barra a pillola, scheda aperta piena col colore d'accento, nome sottolineato (stato visibile anche senza colore). */
 .fvee-app .fvee-pillbar {
+  flex-shrink: 0; min-height: max-content;   /* v0.88: in griglie e colonne strette non si schiaccia (Tavolo al 250%) */
   gap: 0.3em; padding: 0.35em; margin: 0 0 0.6em; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
   background: color-mix(in srgb, var(--fvee-t-base, #262833) 94%, white);
   border: var(--fvee-border-w, 1px) solid var(--fvee-border, rgba(255,255,255,0.18)); border-radius: 999em;
@@ -648,7 +528,7 @@ body.fvee-compact .fvee-psearch { width: calc(100vw - 0.5rem) !important; left: 
 /* v0.80.6 — slot, azioni e resistenze leggendarie: ogni icona è un pulsante (pieno = usa, vuoto = rimetti) */
 .fvee-app .fvee-pipbtns { display: inline-flex; align-items: center; gap: 0.05em; }
 .fvee-app .fvee-pipbtn {
-  display: inline-grid; place-items: center; width: auto; height: auto; min-width: 1.75em; min-height: 1.9em; margin: 0; padding: 0.2em;
+  display: inline-grid; place-items: center; width: auto; height: auto; min-width: max(1.5rem, 1.75em); min-height: max(1.5rem, 1.9em); margin: 0; padding: 0.2em;   /* v0.88: almeno 24 px anche al 100% */
   background: transparent; border: none; border-radius: 0.4em; box-shadow: none; color: inherit; cursor: pointer; line-height: 1;
 }
 .fvee-app .fvee-pipbtn svg { width: 1.15em; height: 1.15em; fill: currentColor; stroke: currentColor; stroke-width: 2; }

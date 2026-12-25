@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.0.1 — Stile diviso e ingrandimento
+- Lo stile della Scheda e della Ricerca è passato ai loro moduli; nel Core resta quello comune.
+- A 250% la barra delle schede non si schiaccia e i pallini restano di almeno 24 px.
+- Tolti 35 testi non più usati (italiano e inglese).
+
 ## 1.0.0 — Primo rilascio come modulo a sé
 Nasce dal modulo D&D FoundryVTT-EE (fino alla 0.86). Contiene la base comune della raccolta: accessibilità per giocatore, temi di classe, risparmio batteria, «Le mie preferenze», le regole di D&D 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), il tracker dei turni, il pulsante EE, la modalità telefono e il motore di ricerca. Lo storico precedente è nel CHANGELOG della raccolta.
 - **Copia automatica dal vecchio nome, senza cancellare:**

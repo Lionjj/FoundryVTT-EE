@@ -1,0 +1,807 @@
+/* Stile del modulo fvee-sheet, spostato dal Core (sheet-layout.css) in v0.88.0. */
+/* ==========================================================================
+   Scheda accessibile — layout a schede (tab) e modalità telefono.
+   Container query in em: le soglie crescono con l'ingrandimento del giocatore,
+   quindi a 200% la scheda passa a una colonna da sola invece di rompersi.
+   ========================================================================== */
+
+/* --- Struttura e scorrimento --- */
+.application.fvee-sheet .window-content { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.fvee-app .fvee-sheet__body { container: fvee-sheet / inline-size; flex: 1 1 auto; min-height: 0; height: 100%; }
+.fvee-app .fvee-sheet__layout {
+  position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: var(--fvee-gap); padding: var(--fvee-gap);
+}
+.fvee-app .fvee-sheet__side, .fvee-app .fvee-sheet__main { display: flex; flex-direction: column; gap: var(--fvee-gap); min-width: 0; }
+
+/* Schermi larghi: colonna identità a sinistra + contenuto a destra, ognuna con il suo scorrimento */
+@container fvee-sheet (min-width: 50em) {
+  .fvee-app .fvee-sheet__layout {
+    display: grid; grid-template-columns: minmax(17em, 21em) minmax(0, 1fr);
+    align-items: stretch; overflow: hidden; padding: 0; gap: 0;
+  }
+  .fvee-app .fvee-sheet__side {
+    overflow-y: auto; padding: var(--fvee-gap);
+    border-right: var(--fvee-border-w) solid color-mix(in srgb, var(--fvee-border) 60%, transparent);
+    background: color-mix(in srgb, var(--fvee-surface) 40%, transparent);
+  }
+  .fvee-app .fvee-sheet__main { overflow-y: auto; padding: 0 var(--fvee-gap) var(--fvee-gap); }
+  .fvee-app .fvee-sheet__side .fvee-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* --- Intestazione --- */
+.fvee-app .fvee-hero__portrait-wrap { position: relative; flex: 0 0 auto; }
+.fvee-app .fvee-hero__portrait {
+  width: 5em; height: 5em; border-radius: 50%; object-fit: cover; object-position: top;
+  border: 0.18em solid var(--fvee-accent);
+  box-shadow: 0 0 0 0.3em color-mix(in srgb, var(--fvee-accent) 22%, transparent), 0 0.4em 1.2em rgba(0, 0, 0, 0.45);
+}
+.fvee-app .fvee-hero__level {
+  position: absolute; right: -0.25em; bottom: -0.25em; min-width: 1.9em; height: 1.9em; padding: 0 0.35em;
+  display: grid; place-items: center; border-radius: 999em; font-weight: 800; font-size: 0.9em;
+  background: var(--fvee-accent); color: var(--fvee-accent-text); border: 0.15em solid var(--fvee-surface);
+}
+.fvee-app .fvee-hero__name { letter-spacing: 0.01em; }
+.fvee-app .fvee-tab {
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 0.45em;
+  min-height: var(--fvee-target); padding: 0.3em 0.9em; width: auto;
+  font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer;
+  color: var(--fvee-text-muted); background: transparent; border: none; border-radius: 999em;
+  transition: background-color 0.15s, color 0.15s;
+}
+.fvee-app .fvee-tab i { font-size: 1.1em; }
+.fvee-app .fvee-tab:hover { color: var(--fvee-text); background: var(--fvee-surface-3); }
+.fvee-app .fvee-tab.is-active {
+  color: var(--fvee-accent-text); background: var(--fvee-accent);
+  box-shadow: 0 0.2em 0.8em color-mix(in srgb, var(--fvee-accent) 40%, transparent);
+}
+/* Stato attivo anche senza colore: sottolineatura spessa */
+.fvee-app .fvee-tab.is-active .fvee-tab__label { text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.25em; }
+
+.fvee-app .fvee-tabpanel[hidden] { display: none !important; }
+
+/* --- Pannelli dentro le schede --- */
+.fvee-app .fvee-panels { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--fvee-gap); align-items: start; }
+@container fvee-sheet (min-width: 72em) {
+  .fvee-app .fvee-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fvee-app .fvee-panel--wide { grid-column: 1 / -1; }
+}
+@container fvee-sheet (min-width: 60em) {
+  .fvee-app .fvee-grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19em, 100%), 1fr)); gap: 0.5em; }
+}
+.fvee-app .fvee-panel {
+  display: flex; flex-direction: column; gap: 0.5em; padding: var(--fvee-gap);
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border);
+  border-radius: var(--fvee-radius);
+}
+.fvee-app .fvee-panel__title {
+  display: flex; align-items: center; gap: 0.5em; font-size: 1.2em; font-weight: 700;
+  font-family: var(--fvee-font-head, inherit); padding-bottom: 0.35em;
+  border-bottom: var(--fvee-border-w) solid transparent;
+  border-image: linear-gradient(90deg, var(--fvee-accent), transparent) 1;
+}
+.fvee-app .fvee-panel__title i { color: var(--fvee-accent); }
+.fvee-app .fvee-panel > .fvee-group:first-of-type { margin-top: 0.2em; }
+.fvee-app .fvee-empty { margin: 0; color: var(--fvee-text-muted); font-style: italic; }
+.fvee-app .fvee-panel .fvee-resources, .fvee-app .fvee-panel .fvee-slots,
+.fvee-app .fvee-panel .fvee-abilities, .fvee-app .fvee-panel .fvee-skills { margin-top: 0; }
+
+/* Numeri grandi (CD, attacco incantesimi) */
+.fvee-app .fvee-bigstats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5em; }
+.fvee-app .fvee-bigstats li {
+  display: flex; flex-direction: column; align-items: center; padding: 0.5em 0.3em;
+  background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8); text-align: center;
+}
+.fvee-app .fvee-bigstats__value { font-size: 1.8em; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-bigstats__label { font-size: 0.85em; color: var(--fvee-text-muted); font-weight: 600; }
+
+/* --- Riquadro Stato --- */
+.fvee-app .fvee-status, .fvee-app .fvee-vital__status { display: flex; flex-direction: column; gap: 0.7em; }
+
+/* Indebolimento: tracciato a 6 segmenti numerati */
+.fvee-app .fvee-exh { display: flex; flex-direction: column; gap: 0.45em; }
+.fvee-app .fvee-exh__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2em 0.6em; }
+.fvee-app .fvee-exh__label { font-weight: 700; display: inline-flex; align-items: center; gap: 0.4em; }
+.fvee-app .fvee-exh__label i { color: var(--fvee-accent); }
+.fvee-app .fvee-exh__value { color: var(--fvee-text-muted); font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-exh__value strong { color: var(--fvee-text); font-size: 1.15em; }
+.fvee-app .fvee-exh__track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.25em; }
+.fvee-app .fvee-exh__seg {
+  min-height: calc(var(--fvee-target) * 0.9); width: 100%; padding: 0; margin: 0;
+  font: inherit; font-weight: 800; font-variant-numeric: tabular-nums; cursor: pointer;
+  color: var(--fvee-text-muted); background: var(--fvee-surface-3);
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: 0.35em;
+  transition: background-color 0.15s, transform 0.1s;
+}
+.fvee-app .fvee-exh__seg:first-child { border-radius: 999em 0.35em 0.35em 999em; }
+.fvee-app .fvee-exh__seg:last-child { border-radius: 0.35em 999em 999em 0.35em; }
+.fvee-app .fvee-exh__seg:hover:not(:disabled) { border-color: var(--fvee-text); transform: translateY(-0.06em); }
+.fvee-app .fvee-exh--warn .fvee-exh__seg.is-on { background: var(--fvee-warn); border-color: var(--fvee-warn); color: #1d1404; }
+.fvee-app .fvee-exh--danger .fvee-exh__seg.is-on { background: var(--fvee-danger); border-color: var(--fvee-danger); color: #1f0606; }
+.fvee-app .fvee-exh__seg.is-current { box-shadow: 0 0 0 0.15em var(--fvee-text); }
+.fvee-app .fvee-exh__seg:disabled { cursor: default; opacity: 1; }
+.fvee-app .fvee-exh__effect {
+  margin: 0; padding: 0.4em 0.6em; font-size: 0.95em; line-height: 1.35;
+  background: var(--fvee-surface-3); border-radius: 0.4em; border-left: 0.3em solid var(--fvee-warn);
+}
+.fvee-app .fvee-exh--danger .fvee-exh__effect { border-left-color: var(--fvee-danger); }
+
+/* Valori passivi */
+.fvee-app .fvee-passives { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4em; }
+.fvee-app .fvee-passives li {
+  display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0.4em 0.2em;
+  background: var(--fvee-surface-3); border-radius: 0.5em;
+}
+.fvee-app .fvee-passives__value { font-size: 1.5em; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-passives__label { font-size: 0.8em; color: var(--fvee-text-muted); line-height: 1.2; }
+
+/* Monete */
+.fvee-app .fvee-coin { flex-direction: column; align-items: center; min-width: 3.6em; border-radius: 0.8em; padding: 0.3em 0.6em; }
+.fvee-app .fvee-coin__value { font-size: 1.4em; font-weight: 800; line-height: 1.1; }
+.fvee-app .fvee-coin--cp { border-color: #c98652; }
+.fvee-app .fvee-coin--sp { border-color: #c9ced6; }
+.fvee-app .fvee-coin--ep { border-color: #9fc7c9; }
+
+/* Pie' di pagina */
+.fvee-app .fvee-sheet__footer { padding-top: var(--fvee-gap); }
+
+.application.fvee-sheet.fvee-fullscreen {
+  position: fixed !important; inset: 0 !important; left: 0 !important; top: 0 !important;
+  width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  max-width: none !important; max-height: none !important; min-width: 0 !important;
+  margin: 0 !important; border-radius: 0 !important; border: none !important; transform: none !important;
+}
+.application.fvee-sheet.fvee-fullscreen .window-resize-handle,
+.application.fvee-sheet.fvee-fullscreen .window-header [data-action="close"] { display: none !important; }
+.application.fvee-sheet.fvee-fullscreen .window-header { padding-top: env(safe-area-inset-top); }
+
+/* Barra delle sezioni fissa in basso, come un'app */
+.fvee-app.fvee-fullscreen .fvee-tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; top: auto; margin: 0; z-index: 5;
+  border-radius: 1.2em 1.2em 0 0; border-bottom: none; justify-content: space-around; gap: 0.15em;
+  padding: 0.35em 0.35em calc(0.35em + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--fvee-surface) 94%, transparent);
+  box-shadow: 0 -0.4em 1.2em rgba(0, 0, 0, 0.35);
+}
+.fvee-app.fvee-fullscreen .fvee-tab {
+  flex: 1 1 0; min-width: 0; flex-direction: column; gap: 0.15em; padding: 0.3em 0.1em;
+  border-radius: 0.8em; font-size: 0.8em; white-space: normal; line-height: 1.1;
+}
+.fvee-app.fvee-fullscreen .fvee-tab i { font-size: 1.5em; }
+.fvee-app.fvee-fullscreen .fvee-sheet__layout { padding-bottom: calc(6em + env(safe-area-inset-bottom)); }
+
+/* Intestazione più compatta sul telefono */
+.fvee-app.fvee-fullscreen .fvee-hero__portrait { width: 4em; height: 4em; }
+.fvee-app.fvee-fullscreen .fvee-sheet__side .fvee-stats { grid-template-columns: repeat(auto-fit, minmax(min(4.6em, 100%), 1fr)); }
+.fvee-app.fvee-fullscreen .fvee-stat, .fvee-app.fvee-fullscreen .fvee-stat__btn { min-height: 4.2em; padding: 0.35em 0.2em; }
+/* Il riquadro che contiene un pulsante (Iniziativa) non aggiunge margini: stessa misura degli altri */
+.fvee-app.fvee-fullscreen .fvee-stat:has(> .fvee-stat__btn) { padding: 0; min-height: 0; }
+.fvee-app.fvee-fullscreen .fvee-stat__value { font-size: 1.5em; }
+.fvee-app.fvee-fullscreen .fvee-stat__label { font-size: 0.78em; }
+
+/* Finestre di dialogo dei tiri: sempre dentro lo schermo del telefono */
+body.fvee-compact .application:not(.fvee-sheet) { max-width: 100vw; }
+
+/* FIX v0.6.1 — Nelle colonne che scorrono, i blocchi non devono MAI essere schiacciati:
+   un elemento flex con overflow (es. la barra delle tab) può ridursi a 0 e apparire "tagliato". */
+.fvee-app .fvee-sheet__side > *,
+.fvee-app .fvee-sheet__main > *,
+.fvee-app .fvee-status > *, .fvee-app .fvee-vital__status > *,
+.fvee-app .fvee-panel > * { flex-shrink: 0; }
+
+/* ==========================================================================
+   Nomi cliccabili + riquadro "Cosa fa?" (v0.6.2)
+   ========================================================================== */
+.fvee-app .fvee-open {
+  flex: 1 1 10em; min-width: 0; width: auto; display: flex; align-items: center; gap: 0.6em;
+  min-height: var(--fvee-target); padding: 0.15em 0.4em 0.15em 0.15em; margin: 0;
+  font: inherit; text-align: left; color: var(--fvee-text); cursor: pointer;
+  background: transparent; border: var(--fvee-border-w) solid transparent; border-radius: 0.5em;
+}
+.fvee-app .fvee-open:hover { border-color: var(--fvee-accent); background: color-mix(in srgb, var(--fvee-accent) 10%, transparent); }
+.fvee-app .fvee-open .fvee-action__name { flex: 1 1 auto; }
+.fvee-app .fvee-open__info { flex: 0 0 auto; color: var(--fvee-accent); font-size: 1.05em; opacity: 0.85; }
+
+.fvee-app .fvee-sheet__body { position: relative; }
+.fvee-app .fvee-detail {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; flex-direction: column;
+  background: var(--fvee-surface); color: var(--fvee-text);
+  animation: fvee-pop 0.18s ease-out;
+}
+.fvee-app.fvee-themed:not(.fvee-glass-off) .fvee-detail { background: color-mix(in srgb, var(--fvee-t-base) 96%, black); }
+.fvee-app .fvee-detail[hidden] { display: none; }
+.fvee-app.fvee-reduce-motion .fvee-detail { animation: none; }
+.fvee-app .fvee-detail > * { flex-shrink: 0; }
+
+.fvee-app .fvee-detail__bar {
+  display: flex; padding: var(--fvee-gap);
+  border-bottom: var(--fvee-border-w) solid var(--fvee-border);
+}
+.fvee-app .fvee-detail__back { flex: 0 0 auto; font-weight: 700; font-size: 1.05em; }
+.fvee-app .fvee-detail__scroll {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--fvee-gap-lg);
+  display: flex; flex-direction: column; gap: var(--fvee-gap-lg);
+  max-width: 48em; width: 100%; margin: 0 auto;
+}
+.fvee-app .fvee-detail__head { display: flex; align-items: center; gap: var(--fvee-gap); }
+.fvee-app .fvee-detail__img {
+  width: 4.5em; height: 4.5em; flex: 0 0 auto; object-fit: cover; border-radius: 0.8em;
+  border: 0.15em solid var(--fvee-accent); box-shadow: 0 0.3em 1em rgba(0, 0, 0, 0.4);
+}
+.fvee-app .fvee-detail__titles { flex: 1 1 auto; min-width: 0; }
+.fvee-app .fvee-detail__name { font-size: 1.7em; font-weight: 700; line-height: 1.15; font-family: var(--fvee-font-head, inherit); overflow-wrap: anywhere; }
+.fvee-app .fvee-detail__subtitle { margin: 0.2em 0 0; color: var(--fvee-text-muted); }
+
+.fvee-app .fvee-detail__facts {
+  margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(10em, 100%), 1fr)); gap: 0.5em;
+}
+.fvee-app .fvee-detail__fact { padding: 0.5em 0.7em; background: var(--fvee-surface-2); border-radius: 0.6em; border: var(--fvee-border-w) solid var(--fvee-border); }
+.fvee-app .fvee-detail__fact dt { font-size: 0.85em; color: var(--fvee-text-muted); font-weight: 600; }
+.fvee-app .fvee-detail__fact dt i { color: var(--fvee-accent); width: 1.2em; }
+.fvee-app .fvee-detail__fact dd { margin: 0.15em 0 0; font-size: 1.15em; font-weight: 700; overflow-wrap: anywhere; }
+
+.fvee-app .fvee-detail__desc .fvee-richtext { font-size: 1.1em; line-height: 1.6; }
+.fvee-app .fvee-detail__desc .fvee-richtext p { margin: 0 0 0.8em; }
+.fvee-app .fvee-detail__desc .fvee-richtext h1,
+.fvee-app .fvee-detail__desc .fvee-richtext h2,
+.fvee-app .fvee-detail__desc .fvee-richtext h3,
+.fvee-app .fvee-detail__desc .fvee-richtext h4 { font-size: 1.1em; margin: 1em 0 0.4em; border: none; }
+.fvee-app .fvee-detail__desc .fvee-richtext a { color: var(--fvee-accent); }
+
+.fvee-app .fvee-detail__actions {
+  display: flex; flex-wrap: wrap; gap: 0.5em; padding: var(--fvee-gap);
+  border-top: var(--fvee-border-w) solid var(--fvee-border);
+  background: color-mix(in srgb, var(--fvee-surface-2) 80%, transparent);
+}
+.fvee-app .fvee-detail__actions:not(:has(*)) { display: none; }
+.fvee-app.fvee-fullscreen .fvee-detail__actions { padding-bottom: calc(var(--fvee-gap) + env(safe-area-inset-bottom)); }
+/* A tutto schermo il dettaglio copre anche la barra delle sezioni */
+.fvee-app.fvee-fullscreen.fvee-detail-open .fvee-tabs { display: none; }
+
+/* FIX v0.6.4 — Foundry dà ai <button> un'altezza fissa (--button-size): i nostri pulsanti
+   "ricchi" (più righe, icone grandi) devono crescere con il contenuto. */
+.fvee-app .fvee-btn,
+.fvee-app .fvee-insp,
+.fvee-app .fvee-toggle,
+.fvee-app .fvee-open,
+.fvee-app .fvee-tab,
+.fvee-app .fvee-exh__seg,
+.fvee-app .fvee-stat__btn,
+.fvee-app .fvee-skill__btn {
+  height: auto;
+  line-height: 1.25;
+}
+.fvee-app .fvee-hero { padding-right: 0; }
+.fvee-app .fvee-hero__text { padding-right: 5.5em; }
+
+/* Quantità */
+.fvee-app .fvee-qtybox {
+  display: flex; align-items: center; gap: 0.5em; flex-wrap: wrap; padding: 0.5em 0.7em;
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border); border-radius: 0.8em;
+}
+.fvee-app .fvee-qtybox__label { flex: 1 1 8em; font-weight: 700; display: inline-flex; gap: 0.4em; align-items: center; }
+.fvee-app .fvee-qtybox__label i { color: var(--fvee-accent); }
+.fvee-app .fvee-qtybox .fvee-btn--icon { flex: 0 0 var(--fvee-target); width: var(--fvee-target); padding: 0; font-size: 1.4em; }
+.fvee-app .fvee-qtybox__value { min-width: 2.5em; text-align: center; font-size: 1.8em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fvee-app input.fvee-qtybox__input { width: 4.5em; flex: 0 0 4.5em; text-align: center; font-size: 1.4em; font-weight: 800; min-height: var(--fvee-target); }
+
+/* Ricerca e risultati */
+.fvee-app input.fvee-bigsearch { width: 100%; min-height: calc(var(--fvee-target) * 1.15); font-size: 1.25em; padding: 0.3em 0.7em; border-radius: 0.6em; }
+.fvee-app .fvee-addstatus:empty { display: none; }
+.fvee-app .fvee-addstatus { margin: 0; padding: 0.4em 0.7em; border-radius: 0.5em; font-weight: 700; border-left: 0.3em solid var(--fvee-ok); background: var(--fvee-surface-2); }
+.fvee-app .fvee-results { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.4em; }
+.fvee-app .fvee-result {
+  display: flex; align-items: center; gap: 0.7em; width: 100%; height: auto; min-height: var(--fvee-target);
+  padding: 0.4em 0.7em; font: inherit; text-align: left; color: var(--fvee-text); cursor: pointer;
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border); border-radius: 0.7em;
+}
+.fvee-app .fvee-result:hover, .fvee-app .fvee-result:focus-visible { border-color: var(--fvee-accent); background: color-mix(in srgb, var(--fvee-accent) 12%, var(--fvee-surface-2)); }
+.fvee-app .fvee-result img { width: 2.4em; height: 2.4em; border: none; border-radius: 0.35em; object-fit: cover; flex: 0 0 auto; }
+.fvee-app .fvee-result__text { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.fvee-app .fvee-result__name { font-weight: 700; font-size: 1.05em; overflow-wrap: anywhere; }
+.fvee-app .fvee-result__meta { font-size: 0.85em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-result__add {
+  flex: 0 0 auto; width: 2em; height: 2em; display: grid; place-items: center; border-radius: 50%;
+  background: var(--fvee-accent); color: var(--fvee-accent-text);
+}
+.fvee-app .fvee-addcustom { width: 100%; }
+.fvee-app .fvee-addcustom[hidden] { display: none; }
+.fvee-app .fvee-addbar { padding: 0.5em; }
+.fvee-app .fvee-addbar .fvee-btn { width: 100%; font-size: 1.1em; }
+.fvee-app .fvee-addbar { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; }
+.fvee-app .fvee-addbar .fvee-hint { margin: 0; }
+.fvee-app .fvee-prepcount { font-size: 1em; }
+.fvee-app .fvee-prepcount.is-full strong { color: var(--fvee-ok, #3cb371); }
+/* Filtri del pannello «Aggiungi incantesimo» */
+.fvee-app .fvee-addfilters { display: flex; flex-wrap: wrap; gap: 0.35em; margin-block: 0.4em; }
+.fvee-app .fvee-addfilter {
+  min-height: 2.4em; min-width: 2.6em; padding: 0 0.7em; border-radius: 1.2em; border: 1px solid var(--fvee-border, rgba(127,127,127,0.5));
+  background: transparent; color: inherit; font-weight: 600; width: auto; flex: 0 0 auto;
+}
+.fvee-app .fvee-addfilter.is-wide { width: 100%; margin-bottom: 0.4em; }
+.fvee-app .fvee-addfilter.is-on { background: var(--fvee-accent); border-color: transparent; color: var(--fvee-accent-text, #111); }
+.fvee-app .fvee-result__mine { padding: 0 0.5em; border-radius: 1em; font-size: 0.78em; font-weight: 700; background: var(--fvee-accent); color: var(--fvee-accent-text, #111); vertical-align: middle; }
+.fvee-app .fvee-result.is-owned { opacity: 0.6; }
+
+/* Monete come pulsanti */
+.fvee-app .fvee-currency > li { display: contents; }
+.fvee-app button.fvee-coin { height: auto; font: inherit; color: var(--fvee-text); cursor: pointer; min-height: var(--fvee-target); }
+.fvee-app button.fvee-coin:hover:not(:disabled) { background: color-mix(in srgb, var(--fvee-accent) 14%, var(--fvee-surface-2)); }
+.fvee-app .fvee-coinhead { display: flex; align-items: center; gap: var(--fvee-gap); }
+.fvee-app .fvee-coinhead__abbr {
+  width: 3.4em; height: 3.4em; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%;
+  font-weight: 800; font-size: 1.2em; background: var(--fvee-surface-2);
+  border: 0.2em solid var(--fvee-border);
+}
+.fvee-app .fvee-coinhead.fvee-coin--gp .fvee-coinhead__abbr { border-color: #e6c35c; }
+.fvee-app .fvee-coinhead.fvee-coin--sp .fvee-coinhead__abbr { border-color: #c9ced6; }
+.fvee-app .fvee-coinhead.fvee-coin--cp .fvee-coinhead__abbr { border-color: #c98652; }
+.fvee-app .fvee-coinhead.fvee-coin--pp .fvee-coinhead__abbr { border-color: #d8e2ec; }
+.fvee-app .fvee-coinhead.fvee-coin--ep .fvee-coinhead__abbr { border-color: #9fc7c9; }
+.fvee-app .fvee-coinhead__now { margin: 0.2em 0 0; font-size: 1.1em; }
+.fvee-app .fvee-coinhead__now strong { font-size: 1.4em; }
+.fvee-app .fvee-presets { display: flex; flex-wrap: wrap; gap: 0.4em; }
+.fvee-app .fvee-presets .fvee-toggle { flex: 1 1 3.5em; justify-content: center; font-weight: 800; border-style: solid; }
+.fvee-app .fvee-detail__actions .fvee-btn { flex: 1 1 10em; font-size: 1.1em; }
+
+/* Modifica valori */
+.fvee-app .fvee-editgroup {
+  margin: 0; padding: 0.6em var(--fvee-gap) var(--fvee-gap); border-radius: var(--fvee-radius);
+  border: var(--fvee-border-w) solid var(--fvee-border); background: var(--fvee-surface-2);
+}
+.fvee-app .fvee-editgroup legend { padding: 0 0.4em; font-weight: 700; font-size: 1.1em; }
+.fvee-app .fvee-editgroup legend i { color: var(--fvee-accent); }
+.fvee-app .fvee-editgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr)); gap: 0.6em; }
+.fvee-app .fvee-editgrid--abilities { grid-template-columns: repeat(auto-fit, minmax(min(7.5em, 100%), 1fr)); }
+.fvee-app input.fvee-editinput {
+  width: 100%; min-height: calc(var(--fvee-target) * 1.1); text-align: center;
+  font-size: 1.5em; font-weight: 800; font-variant-numeric: tabular-nums; border-radius: 0.5em;
+}
+.fvee-app input.fvee-editinput::placeholder { color: var(--fvee-text-muted); opacity: 0.8; font-weight: 600; }
+
+/* Finestra di conferma eliminazione */
+.fvee-confirm { font-size: 1.1em; line-height: 1.5; }
+
+/* ==========================================================================
+   v0.39.0 — Rapporto del Doppelganger (P1, P2, P3)
+   ========================================================================== */
+/* P3 — Computer: le schede vanno a capo invece di uscire dal bordo */
+.fvee-app:not(.fvee-fullscreen) .fvee-tabs { flex-wrap: wrap; overflow-x: visible; border-radius: 1.4em; }
+
+/* P1 — Telefono: la struttura cresce al massimo fino al 125%; oltre, crescono solo i testi
+   dei contenuti (--fvee-boost lo calcola ClientProfile), in una colonna sola. */
+.fvee-app.fvee-fullscreen { font-size: calc(1rem * min(var(--fvee-scale), 1.25)); }
+.fvee-app.fvee-fullscreen .fvee-tabpanel { font-size: calc(1em * var(--fvee-boost, 1)); }
+.fvee-app.fvee-fullscreen .fvee-panels { grid-template-columns: minmax(0, 1fr); }
+/* Intestazione stretta: ritratto in alto, nome a tutta larghezza sotto (mai una lettera per riga) */
+@container fvee-sheet (max-width: 23em) {
+  .fvee-app .fvee-hero { flex-wrap: wrap; }
+  .fvee-app .fvee-hero__text { flex: 1 1 100%; padding-right: 0; }
+  .fvee-app .fvee-hero__name { overflow-wrap: break-word; hyphens: auto; }
+}
+
+/* P2 — Telefono: solo icone; il nome si legge sotto la sezione aperta (resta per i lettori di schermo) */
+.fvee-app.fvee-fullscreen .fvee-tab { flex: 1 1 0; }
+.fvee-app.fvee-fullscreen .fvee-tab.is-active { flex: 0 0 auto; padding-inline: 0.6em; }
+.fvee-app.fvee-fullscreen .fvee-tab .fvee-tab__label { white-space: nowrap; }
+.fvee-app.fvee-fullscreen .fvee-tab:not(.is-active) .fvee-tab__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.fvee-app.fvee-fullscreen .fvee-tab:not(.is-active) i { font-size: 1.7em; }
+
+/* v0.46.0: sezioni a tendina e indice «Vai a» (L'Illusionista, L'Aasimar Oracolo; niente animazioni: Il Golem di Ferro) */
+.fvee-app .fvee-panel__title:has(> .fvee-panel__toggle) { padding-bottom: 0; }
+.fvee-app .fvee-panel__toggle {
+  display: flex; align-items: center; gap: 0.5em; width: 100%; min-height: var(--fvee-target, 2.75em); margin: 0; padding: 0 0.2em 0.35em;
+  background: none; border: 0; border-radius: calc(var(--fvee-radius) * 0.6); color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.fvee-app .fvee-panel__toggle:hover { background: var(--fvee-surface-3); }
+.fvee-app .fvee-panel__toggle:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+.fvee-app .fvee-panel__toggle .fvee-count { margin-left: auto; }
+.fvee-app .fvee-panel__chev { margin-left: auto; font-size: 0.8em; color: var(--fvee-text-muted) !important; }
+.fvee-app .fvee-panel__toggle .fvee-count ~ .fvee-panel__chev { margin-left: 0.4em; }
+/* Anteprima della sezione chiusa: su una riga sua sotto il titolo, va a capo (mai tagliata) */
+.fvee-app .fvee-panel__toggle { flex-wrap: wrap; }
+.fvee-app .fvee-panel__peek { display: none; order: 9; flex: 1 0 100%; min-width: 0; overflow-wrap: anywhere;
+  font-family: var(--fvee-font, inherit); font-size: 0.72em; font-weight: 600; color: var(--fvee-text-muted); line-height: 1.35; padding-left: 0.1em; }
+.fvee-app .fvee-panel.is-collapsed { gap: 0; padding-block: calc(var(--fvee-gap) * 0.5); }
+.fvee-app .fvee-panel.is-collapsed > :not(.fvee-panel__title) { display: none !important; }
+.fvee-app .fvee-panel.is-collapsed > .fvee-panel__title { border-bottom-color: transparent; border-image: none; }
+.fvee-app .fvee-panel.is-collapsed .fvee-panel__toggle { padding-bottom: 0; }
+.fvee-app .fvee-panel.is-collapsed .fvee-panel__peek { display: block; }
+.fvee-app .fvee-panel.is-collapsed .fvee-panel__chev { transform: rotate(-90deg); }
+
+.fvee-app .fvee-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em; margin: 0 0 0.6em; }
+.fvee-app .fvee-jump__chip, .fvee-app .fvee-jump__all {
+  width: auto; min-height: 2.4em; padding: 0 0.8em; border-radius: 999em; font-size: 0.9em; font-weight: 600; cursor: pointer;
+  background: var(--fvee-surface-2); color: var(--fvee-text); border: var(--fvee-border-w) solid var(--fvee-border);
+}
+.fvee-app .fvee-jump__all { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4em; background: transparent; }
+.fvee-app .fvee-jump__chip:focus-visible, .fvee-app .fvee-jump__all:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+
+/* ==========================================================================
+   v0.61.0 — «Solo la scheda del personaggio» sul PC: la scheda a tutto schermo usa la disposizione larga
+   (schede in alto con il nome, colonna a sinistra più comoda, contenuto centrato, due colonne di riquadri)
+   ========================================================================== */
+@container fvee-sheet (min-width: 62em) {
+  .fvee-app.fvee-fullscreen .fvee-sheet__layout {
+    grid-template-columns: minmax(19em, 24em) minmax(0, 1fr);
+    width: 100%; max-width: 120em; margin-inline: auto; padding-bottom: 0;
+  }
+  .fvee-app.fvee-fullscreen .fvee-sheet__main { padding-bottom: calc(var(--fvee-gap) * 2); }
+  .fvee-app.fvee-fullscreen .fvee-tabs {
+    position: sticky; top: 0; left: auto; right: auto; bottom: auto; z-index: 2;
+    margin: var(--fvee-gap) calc(var(--fvee-gap) * -0.25) 0; padding: 0.35em; gap: 0.3em; justify-content: flex-start;
+    border-radius: 999em; border-bottom: var(--fvee-border-w) solid var(--fvee-border); box-shadow: none;
+    background: color-mix(in srgb, var(--fvee-t-base, #262833) 94%, white);
+  }
+  .fvee-app.fvee-fullscreen .fvee-tab {
+    flex: 1 0 auto; flex-direction: row; gap: 0.45em; padding: 0.3em 0.9em; font-size: 1em; white-space: nowrap; line-height: inherit;
+  }
+  .fvee-app.fvee-fullscreen .fvee-tab i { font-size: 1em; }
+  .fvee-app.fvee-fullscreen .fvee-hero__portrait { width: 5em; height: 5em; }
+  /* Sul PC c'è spazio: tutte le schede con il nome, non solo quella aperta */
+  .fvee-app.fvee-fullscreen .fvee-tab:not(.is-active) .fvee-tab__label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: nowrap; }
+  .fvee-app.fvee-fullscreen .fvee-tab:not(.is-active) i { font-size: 1em; }
+}
+/* Molto spazio: i riquadri vanno su due colonne (Il tuo turno resta largo) */
+@container fvee-sheet (min-width: 90em) {
+  .fvee-app.fvee-fullscreen .fvee-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fvee-app.fvee-fullscreen .fvee-panel--wide { grid-column: 1 / -1; }
+}
+
+/* ==========================================================================
+   v0.78.0 — Report sul carico cognitivo, giro 2 (scheda)
+   ========================================================================== */
+.fvee-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fvee-app .fvee-info, .fvee-app .fvee-group__info { display: inline-flex; align-items: center; color: var(--fvee-text-muted); font-size: 0.85em; cursor: help; }
+.fvee-app .fvee-info:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; border-radius: 50%; }
+
+/* 1. Ricerca: un campo di una riga (prima si allungava fino a riempire la colonna) */
+.fvee-app .fvee-btn.fvee-sheet-search { flex: none; height: auto; }
+
+/* 2. Schede in una sola riga; se non c'è posto, le schede non aperte mostrano solo l'icona (nome nel suggerimento) */
+.fvee-app .fvee-sheet__main { container: fvee-main / inline-size; }
+.fvee-app:not(.fvee-fullscreen) .fvee-tabs { flex-wrap: nowrap; overflow-x: auto; border-radius: 999em; }
+.fvee-app:not(.fvee-fullscreen) .fvee-tab { flex: 1 1 auto; padding-inline: 0.6em; }
+@container fvee-main (max-width: 52em) {
+  .fvee-app:not(.fvee-fullscreen) .fvee-tab:not(.is-active) .fvee-tab__label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .fvee-app:not(.fvee-fullscreen) .fvee-tab.is-active { flex: 0 0 auto; }
+}
+/* «Vai a»: menu a scelta compatto + «Chiudi tutto» */
+.fvee-app nav.fvee-jump { flex-wrap: nowrap; }
+.fvee-app .fvee-jump__select { flex: 0 1 16em; min-width: 0; min-height: var(--fvee-target); height: auto; font: inherit; }
+
+/* 4. «Usa»: icona del dado; tutta la riga si tocca per usarla (nome e ⓘ aprono la descrizione) */
+.fvee-app .fvee-action { position: relative; }
+.fvee-app .fvee-action .fvee-btn.fvee-action__use { position: static; min-width: var(--fvee-target); padding-inline: 0.7em; justify-content: center; }
+.fvee-app .fvee-action .fvee-action__use::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fvee-app .fvee-action .fvee-action__use:disabled::after { display: none; }
+.fvee-app .fvee-action .fvee-open, .fvee-app .fvee-action [data-action="readyPrepare"] { position: relative; z-index: 1; }
+.fvee-app .fvee-action:has(.fvee-action__use:not(:disabled):hover) { cursor: pointer; outline: 2px solid color-mix(in srgb, var(--fvee-accent) 60%, transparent); outline-offset: -2px; }
+
+/* 5. Copertura: una fila piccola */
+.fvee-app .fvee-cover { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.3em 0.6em; }
+.fvee-app .fvee-cover__btns { flex: 1 1 12em; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25em; }
+.fvee-app .fvee-cover__btn { min-height: calc(var(--fvee-target) * 0.8); font-size: 0.88em; padding: 0.1em 0.3em; }
+
+/* ==========================================================================
+   v0.80.0 — Report sul carico cognitivo, giro 3 (scheda)
+   ========================================================================== */
+/* 3. PF: un campo numero + Danno + Cura in una riga */
+.fvee-app .fvee-hp__controls { flex-wrap: nowrap; }
+.fvee-app .fvee-hp__controls input.fvee-hp__amount { flex: 0 0 4.5em; width: 4.5em; }
+/* 1. Indebolimento a «nessuno»: una riga con ＋ */
+.fvee-app .fvee-exh__head { display: flex; align-items: center; gap: 0.5em; }
+.fvee-app .fvee-exh__value { margin-left: auto; }
+.fvee-app .fvee-btn.fvee-exh__add { flex: none; width: calc(var(--fvee-target) * 0.85); min-height: calc(var(--fvee-target) * 0.85); height: auto; padding: 0; }
+/* 4. Il livello sul ritratto porta i PE nel suggerimento; brilla quando si può salire */
+.fvee-app .fvee-hero__level { cursor: help; }
+.fvee-app .fvee-hero__level.is-ready { box-shadow: 0 0 0 0.18em var(--fvee-accent), 0 0 0.6em var(--fvee-accent); }
+.fvee-app .fvee-hero__level:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+/* 5. Competenza e passive in cima alla scheda Abilità */
+.fvee-app .fvee-abilextra .fvee-passives { margin: 0; }
+
+/* 9. Azioni, incantesimi e oggetti in una riga: nome · valori · dado (va a capo solo se manca posto) */
+.fvee-app .fvee-action, .fvee-app .fvee-item { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.6em; }
+.fvee-app .fvee-action__head, .fvee-app .fvee-item__head { flex: 1 1 12em; }
+.fvee-app .fvee-action__buttons, .fvee-app .fvee-item__buttons { flex: 0 1 auto; margin-left: auto; }
+.fvee-app .fvee-item__head > .fvee-open { flex: 1 1 auto; }
+.fvee-app .fvee-item__head > .fvee-open + * { margin-left: 0; }
+/* 16. Oggetti: come le azioni — dado, tutta la riga lo usa; nome, ⓘ e interruttori restano sopra */
+.fvee-app .fvee-item { position: relative; }
+.fvee-app .fvee-item .fvee-btn.fvee-action__use { position: static; min-width: var(--fvee-target); padding-inline: 0.7em; justify-content: center; }
+.fvee-app .fvee-item .fvee-action__use::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.fvee-app .fvee-item .fvee-action__use:disabled::after { display: none; }
+.fvee-app .fvee-item .fvee-open, .fvee-app .fvee-item .fvee-toggle { position: relative; z-index: 1; }
+.fvee-app .fvee-item:has(.fvee-action__use:not(:disabled):hover) { cursor: pointer; outline: 2px solid color-mix(in srgb, var(--fvee-accent) 60%, transparent); outline-offset: -2px; }
+/* 13. Equipaggiato: un'icona da accendere e spegnere */
+.fvee-app .fvee-toggle.fvee-item__equip { min-width: var(--fvee-target); padding-inline: 0.5em; justify-content: center; }
+
+/* 12. Caratteristiche in righe compatte: nome · modificatore (punteggio nel suggerimento) · Prova · Salvezza */
+.fvee-app .fvee-abilities { grid-template-columns: repeat(auto-fill, minmax(min(21em, 100%), 1fr)); gap: 0.4em; }
+.fvee-app .fvee-ability {
+  display: grid; grid-template-columns: minmax(4.5em, 1fr) 2.6em auto auto; align-items: center; gap: 0.5em;
+  padding: 0.35em 0.6em; text-align: left;
+}
+.fvee-app .fvee-ability__full { display: inline; margin-left: 0.25em; }
+.fvee-app .fvee-ability__mod { font-size: 1.5em; text-align: center; cursor: help; }
+.fvee-app .fvee-btn.fvee-ability__roll { width: auto; min-height: calc(var(--fvee-target) * 0.85); height: auto; padding: 0.15em 0.7em; }
+.fvee-app .fvee-tag--conc { border-radius: 50%; padding: 0.15em; }
+/* 11. «Aggiungi…» in fondo, pulsante normale */
+.fvee-app .fvee-addbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+/* v0.80.0 — ritocchi dopo la prova dal vivo */
+.fvee-app .fvee-hp__controls { gap: 0.4em; }
+.fvee-app .fvee-hp__controls input.fvee-hp__amount { flex: 0 0 3.6em; width: 3.6em; min-width: 0; }
+.fvee-app .fvee-hp__controls .fvee-btn { flex: 1 1 0; min-width: 0; padding-inline: 0.4em; }
+.fvee-app .fvee-action__head { flex: 1 1 8em; flex-wrap: nowrap; }
+.fvee-app .fvee-action__head > .fvee-open { flex: 1 1 auto; min-width: 0; }
+.fvee-app .fvee-action__buttons .fvee-chip { font-size: 0.9em; }
+.fvee-app .fvee-ability { grid-template-columns: 2.8em minmax(0, 1fr) auto auto; }
+.fvee-app .fvee-ability > .fvee-ability__mod { grid-column: 1; grid-row: 1; order: 0; }
+.fvee-app .fvee-ability > .fvee-ability__name { grid-column: 2; grid-row: 1; order: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fvee-app .fvee-sheet__side .fvee-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fvee-app .fvee-action > .fvee-action__head { flex: 1 1 7em; }
+.fvee-app .fvee-action > .fvee-action__buttons { flex: 0 1 auto; flex-wrap: nowrap; }
+.fvee-app .fvee-ability { grid-template-areas: none; grid-template-rows: auto; row-gap: 0; }
+.fvee-app .fvee-action > .fvee-action__head > .fvee-open { min-width: min(9em, 100%); }
+
+/* ==========================================================================
+   v0.80.1 — Correzioni richieste dopo il giro 3
+   ========================================================================== */
+/* Rotella: Modifica, Cambia scheda, Preferenze */
+.fvee-app .fvee-hero { position: relative; }
+
+
+/* PF: Danno · numero al centro · Cura · Temporanei */
+.fvee-app .fvee-hp__controls input.fvee-hp__amount { text-align: center; font-weight: 800; font-size: 1.15em; }
+.fvee-app .fvee-hp__controls .fvee-btn.fvee-hp__temp { flex: 0 0 var(--fvee-target); width: var(--fvee-target); padding: 0; color: var(--fvee-accent); }
+
+/* Righe delle azioni e degli incantesimi tutte uguali: nome (una riga) · icone in posto fisso · dado; sotto i valori (una riga) */
+.fvee-app .fvee-action {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto var(--fvee-target);
+  grid-template-areas: "name meta use" "vals vals use"; align-items: center; gap: 0.3em 0.6em;
+}
+.fvee-app .fvee-action > .fvee-action__head, .fvee-app .fvee-action > .fvee-action__buttons { display: contents; }
+.fvee-app .fvee-action .fvee-open { grid-area: name; min-width: 0; }
+.fvee-app .fvee-action .fvee-action__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.fvee-app .fvee-action__head > .fvee-meta, .fvee-app .fvee-action__head > .fvee-uses { grid-area: meta; justify-self: end; }
+.fvee-app .fvee-action__vals {
+  grid-area: vals; display: flex; flex-wrap: nowrap; align-items: center; gap: 0.35em; min-height: 1.9em; min-width: 0; overflow: hidden;
+  mask-image: linear-gradient(to right, #000 calc(100% - 1.5em), transparent);
+}
+.fvee-app .fvee-action__vals > * { flex: none; }
+.fvee-app .fvee-action .fvee-btn.fvee-action__use { grid-area: use; margin: 0; width: var(--fvee-target); min-width: 0; height: var(--fvee-target); padding: 0; align-self: center; }
+/* Niente bordo che appare e scompare passando col mouse: solo uno sfondo leggero */
+.fvee-app .fvee-action:has(.fvee-action__use:not(:disabled):hover), .fvee-app .fvee-item:has(.fvee-action__use:not(:disabled):hover) {
+  outline: none; background: color-mix(in srgb, var(--fvee-accent) 10%, var(--fvee-surface-3));
+}
+/* Icone in posto fisso: due caselle della stessa larghezza (concentrazione · tempo di attivazione) */
+.fvee-app .fvee-action .fvee-meta { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1.7em; gap: 0.2em; justify-items: center; }
+.fvee-app .fvee-meta__slot { display: inline-flex; justify-content: center; min-width: 1.7em; }
+.fvee-app .fvee-spellslots { color: #4fa3ff; }
+.fvee-app .fvee-spellslots__pips { display: inline-flex; gap: 0.12em; }
+.fvee-app .fvee-spellslots__pips svg { width: 0.95em; height: 0.95em; fill: currentColor; stroke: currentColor; stroke-width: 2; }
+.fvee-app .fvee-spellslots__pips svg.is-used { fill: none; opacity: 0.55; }
+.fvee-app .fvee-spellslots__num { color: var(--fvee-text); }
+/* Usi come etichetta «6/6» (come nello Schermo del Master) */
+.fvee-app .fvee-uses--tag { padding: 0.05em 0.55em; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; border: var(--fvee-border-w) solid var(--fvee-border); }
+.fvee-app .fvee-uses--tag.is-off { opacity: 0.5; text-decoration: line-through; }
+
+/* Caratteristiche: colonne fisse, pulsanti tutti della stessa misura */
+.fvee-app .fvee-ability { grid-template-columns: 2.8em minmax(0, 1fr) 6.5em 9.5em; }
+.fvee-app .fvee-btn.fvee-ability__roll { width: 100%; justify-content: center; position: relative; }
+.fvee-app .fvee-btn.fvee-ability__roll > .fa-circle-check { position: absolute; left: 0.55em; }
+/* Competenza e passive: una riga sola */
+.fvee-app .fvee-abilextra .fvee-passives { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); }
+/* Monete: occupano tutta la riga */
+.fvee-app .fvee-currency { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.5em; }
+.fvee-app .fvee-currency > li { min-width: 0; }
+.fvee-app .fvee-currency .fvee-coin { width: 100%; }
+/* PF: quattro caselle a misura fissa (nessun testo tagliato) */
+.fvee-app .fvee-hp__controls { display: grid; grid-template-columns: minmax(0, 1fr) 3.2em minmax(0, 1fr) var(--fvee-target); gap: 0.35em; }
+.fvee-app .fvee-hp__controls .fvee-btn { gap: 0.25em; padding-inline: 0.25em; font-size: 0.95em; white-space: nowrap; }
+.fvee-app .fvee-hp__controls input.fvee-hp__amount { width: 100%; }
+/* Oggetti: colonne fisse — nome · etichette · peso · equipaggiato · sintonia · dado */
+.fvee-app .fvee-item {
+  display: grid; grid-template-columns: minmax(0, 1fr) 4.2em 4.6em var(--fvee-target) auto var(--fvee-target);
+  align-items: center; column-gap: 0.4em;
+}
+.fvee-app .fvee-item > .fvee-item__head, .fvee-app .fvee-item > .fvee-item__buttons { display: contents; }
+.fvee-app .fvee-item .fvee-open { grid-column: 1; min-width: 0; }
+.fvee-app .fvee-item .fvee-open .fvee-action__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
+.fvee-app .fvee-item__head > .fvee-meta { grid-column: 2; justify-self: end; margin: 0; display: inline-flex; gap: 0.3em; align-items: center; }
+.fvee-app .fvee-item__weight { grid-column: 3; justify-self: end; white-space: nowrap; }
+.fvee-app .fvee-item .fvee-item__equip { grid-column: 4; }
+.fvee-app .fvee-item [data-action="toggleAttune"] { grid-column: 5; }
+.fvee-app .fvee-item .fvee-btn.fvee-action__use { grid-column: 6; margin: 0; width: var(--fvee-target); min-width: 0; height: var(--fvee-target); padding: 0; }
+.fvee-app .fvee-item__head > .fvee-item__desc { grid-column: 1 / -1; }
+/* Privilegi e altre liste senza peso/equipaggiato: solo nome · etichette · dado (il nome ha tutto lo spazio) */
+.fvee-app .fvee-item:not(.fvee-item--inv) { grid-template-columns: minmax(0, 1fr) 4.2em var(--fvee-target); }
+.fvee-app .fvee-item:not(.fvee-item--inv) .fvee-btn.fvee-action__use { grid-column: 3; }
+
+/* ==========================================================================
+   v0.80.2
+   ========================================================================== */
+/* Sfarfallio: un «filter» al passaggio del mouse faceva del dado il contenitore della zona cliccabile,
+   che si restringeva al solo dado → il mouse usciva → la zona tornava grande → di nuovo… Niente effetti che cambiano il contenitore. */
+.fvee-app .fvee-action__use:hover, .fvee-app .fvee-action__use:focus-visible { filter: none !important; transform: none !important; }
+.fvee-app .fvee-action:has(.fvee-action__use:not(:disabled):hover), .fvee-app .fvee-item:has(.fvee-action__use:not(:disabled):hover) { background: var(--fvee-surface-3); }
+.fvee-app .fvee-action:has(.fvee-action__use:not(:disabled)):hover, .fvee-app .fvee-item:has(.fvee-action__use:not(:disabled)):hover {
+  cursor: pointer; background: color-mix(in srgb, var(--fvee-accent) 10%, var(--fvee-surface-3));
+}
+/* PF temporanei: aura azzurra attorno alla barra + scudo con il numero sotto, al centro */
+.fvee-app .fvee-bar.has-temp { box-shadow: 0 0 0 0.18em #5fb8ff, 0 0 0.7em color-mix(in srgb, #5fb8ff 70%, transparent); }
+/* Scheda ⚙ Impostazioni: voci grandi e leggibili, una per riga */
+.fvee-app .fvee-sheetset { display: flex; flex-direction: column; gap: 0.5em; }
+.fvee-app .fvee-btn.fvee-sheetset__btn { justify-content: flex-start; gap: 0.8em; width: 100%; height: auto; min-height: calc(var(--fvee-target) * 1.3); padding: 0.5em 0.9em; text-align: left; }
+.fvee-app .fvee-sheetset__btn > i { font-size: 1.3em; width: 1.4em; text-align: center; }
+.fvee-app .fvee-sheetset__btn > span { display: flex; flex-direction: column; gap: 0.1em; }
+.fvee-app .fvee-sheetset__btn small { font-weight: 400; color: var(--fvee-text-muted); }
+.fvee-app .fvee-btn.fvee-sheetset__btn:hover small { color: inherit; }
+.fvee-app .fvee-sheetset > .fvee-btn.fvee-sheetset__btn { flex: none; }
+
+/* ==========================================================================
+   v0.80.3
+   ========================================================================== */
+/* ⓘ sempre in alto a destra dell'immagine, in ogni elenco */
+.fvee-app .fvee-open__info { top: calc(50% - 1.2em / 0.85 - 0.25em); }
+/* Competenza e passive: quattro caselle identiche */
+.fvee-app .fvee-abilextra .fvee-passives { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.fvee-app .fvee-abilextra .fvee-passives li { justify-content: center; min-height: 4.2em; }
+.fvee-app .fvee-abilextra .fvee-passives__label { min-height: 2.4em; display: grid; place-items: center; }
+/* Bersaglio: ⓘ nella lista, in alto a destra */
+.fvee-app .fvee-tgt { position: relative; }
+.fvee-app .fvee-tgt__info { position: absolute; top: 0.4em; right: 0.4em; z-index: 1; }
+/* PF temporanei: scudo appoggiato sotto la barra, al centro, che la sovrappone in parte */
+.fvee-app .fvee-hp__barwrap { position: relative; padding-bottom: 1.35em; }
+.fvee-app .fvee-hp__barwrap .fvee-bar { margin: 0; }
+.fvee-app .fvee-hp__shield {
+  position: absolute; left: 50%; top: 0.15em; transform: translateX(-50%); z-index: 1;
+  width: 2.3em; height: 2.5em; min-height: 0; margin: 0; padding: 0; display: grid; place-items: center;
+  background: transparent; border: none; box-shadow: none; cursor: pointer; color: var(--fvee-surface-3);
+}
+.fvee-app .fvee-hp__shield > .fa-shield {
+  grid-area: 1 / 1; font-size: 2.3em; line-height: 1; color: color-mix(in srgb, var(--fvee-text-muted) 45%, var(--fvee-surface-2));
+  -webkit-text-stroke: 0.04em var(--fvee-text-muted);
+}
+.fvee-app .fvee-hp__shieldplus { grid-area: 1 / 1; font-size: 0.85em; color: var(--fvee-text); }
+.fvee-app .fvee-hp__shieldnum { grid-area: 1 / 1; font-size: 1em; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 0.2em #0b3a66; }
+.fvee-app .fvee-hp__shield.is-on > .fa-shield { color: #3a9cf0; -webkit-text-stroke: 0.04em #bfe3ff; filter: drop-shadow(0 0 0.25em #5fb8ff); }
+.fvee-app button.fvee-hp__shield:hover > .fa-shield { -webkit-text-stroke-color: var(--fvee-text); }
+.fvee-app button.fvee-hp__shield:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; border-radius: 0.4em; }
+.fvee-app .fvee-hp__barwrap.has-temp .fvee-bar { box-shadow: 0 0 0 0.18em #5fb8ff, 0 0 0.7em color-mix(in srgb, #5fb8ff 70%, transparent); }
+/* La «box» dei temporanei: la riga Danno · numero · Cura si apre in azzurro; Danno → Annulla, Cura → Proteggi */
+.fvee-app .fvee-hp__tempask, .fvee-app .fvee-hp__tempcancel, .fvee-app .fvee-hp__protecttxt { display: none; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__controls {
+  grid-template-columns: minmax(0, 1fr) 3.2em minmax(0, 1fr); padding: 0.5em; border-radius: 0.6em;
+  background: color-mix(in srgb, #3a9cf0 16%, var(--fvee-surface-2)); box-shadow: inset 0 0 0 0.12em #5fb8ff;
+  animation: fvee-tempbox 0.18s ease-out;
+}
+.fvee-app .fvee-hp.is-temp .fvee-hp__tempask { display: block; grid-column: 1 / -1; margin: 0 0 0.2em; text-align: center; font-weight: 700; color: #bfe3ff; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__dmg, .fvee-app .fvee-hp.is-temp .fvee-hp__healtxt { display: none; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__tempcancel { display: inline-flex; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__protecttxt { display: inline-flex; align-items: center; gap: 0.3em; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__heal { background: #3a9cf0; border-color: #bfe3ff; color: #fff; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__shield > .fa-shield { color: #3a9cf0; }
+@media (prefers-reduced-motion: reduce) { .fvee-app .fvee-hp.is-temp .fvee-hp__controls { animation: none; }
+}
+body.fvee-battery .fvee-app .fvee-hp.is-temp .fvee-hp__controls { animation: none; }
+/* scudo: misura legata alla scheda (non ai px dei pulsanti di Foundry), numero sempre sopra l'icona */
+.fvee-app .fvee-hp__barwrap { padding-bottom: 1.9em; }
+.fvee-app .fvee-hp__shield { font-size: inherit; top: 0.45em; width: 2.6em; height: 2.9em; position: absolute; }
+.fvee-app .fvee-hp__shield > .fa-shield { font-size: 2.6em; }
+.fvee-app .fvee-hp__shieldnum, .fvee-app .fvee-hp__shieldplus {
+  position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding-bottom: 0.15em; pointer-events: none;
+}
+.fvee-app .fvee-hp__shieldnum { font-size: 1.05em; }
+.fvee-app .fvee-hp__shieldplus::before { font-size: 0.9em; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__heal i { color: inherit; }
+.fvee-app .fvee-abilextra .fvee-passives { align-items: stretch; } .fvee-app .fvee-abilextra .fvee-passives li { height: 100%; box-sizing: border-box; }
+
+/* ==========================================================================
+   v0.80.4
+   ========================================================================== */
+/* Danno · numero · Cura centrati (tolta la quarta colonna del vecchio pulsante dei temporanei) */
+.fvee-app .fvee-hp__controls { grid-template-columns: minmax(0, 1fr) 3.2em minmax(0, 1fr); justify-content: center; }
+/* La box dei temporanei non fa crescere la scheda: lo spazio della domanda e della cornice è già riservato */
+.fvee-app .fvee-hp__controls { padding: 0.5em; border-radius: 0.6em; box-shadow: inset 0 0 0 0.12em transparent; }
+.fvee-app .fvee-hp .fvee-hp__tempask { display: block; visibility: hidden; grid-column: 1 / -1; margin: 0 0 0.2em; text-align: center; font-weight: 700; min-height: 1.3em; }
+.fvee-app .fvee-hp.is-temp .fvee-hp__tempask { visibility: visible; }
+/* Colore dello scudo: complementare al colore del tema (tonalità opposta), così si capisce che è una protezione */
+.fvee-app .fvee-hp {
+  --fvee-shield: #3a9cf0;
+  --fvee-shield: hsl(from var(--fvee-accent, #e8c77a) calc(h + 180) 72% 55%);
+  --fvee-shield-hi: color-mix(in srgb, var(--fvee-shield) 45%, white);
+}
+.fvee-app .fvee-hp__shield.is-on > .fa-shield,
+.fvee-app .fvee-hp.is-temp .fvee-hp__shield > .fa-shield { color: var(--fvee-shield); -webkit-text-stroke-color: var(--fvee-shield-hi); filter: drop-shadow(0 0 0.25em var(--fvee-shield)); }
+.fvee-app .fvee-hp__shieldnum { text-shadow: 0 0 0.25em color-mix(in srgb, var(--fvee-shield) 40%, black); }
+.fvee-app .fvee-hp__barwrap.has-temp .fvee-bar { box-shadow: 0 0 0 0.18em var(--fvee-shield-hi), 0 0 0.7em color-mix(in srgb, var(--fvee-shield) 70%, transparent); }
+.fvee-app .fvee-hp.is-temp .fvee-hp__controls { background: color-mix(in srgb, var(--fvee-shield) 16%, var(--fvee-surface-2)); box-shadow: inset 0 0 0 0.12em var(--fvee-shield-hi); }
+.fvee-app .fvee-hp.is-temp .fvee-hp__tempask { color: var(--fvee-shield-hi); }
+.fvee-app .fvee-hp.is-temp .fvee-hp__heal { background: var(--fvee-shield); border-color: var(--fvee-shield-hi); color: #fff; text-shadow: 0 0 0.2em rgba(0,0,0,0.6); }
+/* Magia: CD, Attacco e Caratteristica identiche */
+.fvee-app .fvee-bigstats li { justify-content: center; min-height: 4.4em; }
+.fvee-app .fvee-bigstats__label { min-height: 1.3em; }
+/* Copertura: i pulsanti non tagliano mai il testo; se non c'è posto vanno a una riga propria sotto «Copertura» (telefono) */
+.fvee-app .fvee-cover__btns { flex: 1 1 15em; grid-template-columns: repeat(4, minmax(min-content, 1fr)); }
+.fvee-app .fvee-cover__btn { white-space: nowrap; }
+/* meno vuoto tra la barra e la riga dei PF (lo scudo resta tutto visibile) */
+.fvee-app .fvee-hp__barwrap { padding-bottom: 1.6em; }
+/* niente riquadro di Foundry sullo scudo toccato col dito; con la tastiera resta l'anello di focus */
+.fvee-app button.fvee-hp__shield:focus:not(:focus-visible) { outline: none; box-shadow: none; }
+.fvee-app button.fvee-hp__shield:focus-visible { box-shadow: none; }
+
+/* ==========================================================================
+   v0.80.5
+   ========================================================================== */
+/* Magia: tre caselle con la stessa struttura (icona · valore · nome), righe di altezza fissa */
+.fvee-app .fvee-bigstats li { display: grid; grid-template-rows: 1.3em 2.1em 1.3em; justify-items: center; align-items: center; gap: 0.15em; min-height: 0; padding: 0.55em 0.3em; }
+.fvee-app .fvee-bigstats__ico { color: var(--fvee-accent); font-size: 1.05em; }
+.fvee-app .fvee-bigstats__value { font-size: 1.8em; line-height: 1; }
+.fvee-app .fvee-bigstats__label { font-size: 0.85em; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* «Aggiungi …»: la ⓘ in alto a destra del riquadro, come negli elenchi */
+.fvee-app .fvee-addbar { position: relative; }
+.fvee-app .fvee-addbar > .fvee-info { position: absolute; top: 0.35em; right: 0.35em; margin: 0; }
+.fvee-app .fvee-addbar > .fvee-info { z-index: 1; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--fvee-surface-2); box-shadow: 0 0 0 0.12em var(--fvee-surface-2); }
+.fvee-app .fvee-bigstats li { grid-auto-rows: 0; }
+.fvee-app abbr.fvee-bigstats__value { text-decoration: none; cursor: help; }
+.fvee-app .fvee-bigstats { align-items: stretch; } .fvee-app .fvee-bigstats > li { box-sizing: border-box; height: 100%; align-content: center; }
+
+/* ==========================================================================
+   v0.81.0 — Ispirazione: stella fissa sul ritratto + animazione della classe
+   (solo transform/opacity: leggere per la GPU; spente con «Riduci animazioni», risparmio batteria o se il giocatore la spegne)
+   ========================================================================== */
+.fvee-app .fvee-hero__portrait-wrap { position: relative; }
+.fvee-app .fvee-inspstar {
+  position: absolute; top: -0.25em; right: -0.25em; z-index: 3; width: 2em; height: 2em; min-height: 0; margin: 0; padding: 0;
+  display: grid; place-items: center; border-radius: 50%; font-size: 1em; cursor: pointer;
+  background: var(--fvee-surface-2); color: var(--fvee-text-muted); border: 0.12em solid var(--fvee-border); box-shadow: none;
+}
+.fvee-app .fvee-inspstar.is-on { background: #f5c542; color: #3a2a00; border-color: #fff1b8; box-shadow: 0 0 0.6em color-mix(in srgb, #f5c542 70%, transparent); }
+.fvee-app .fvee-inspstar:disabled { cursor: default; opacity: 1; }
+.fvee-app .fvee-inspstar:not(.is-on):disabled { display: none; }
+.fvee-app .fvee-inspstar:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+
+.fvee-app .fvee-inspfx {
+  --c: var(--fvee-accent, #f5c542); position: absolute; inset: -12%; z-index: 2; pointer-events: none; border-radius: 50%;
+  --dur: 1.4s; --it: 1;
+}
+.fvee-app .fvee-inspfx.is-loop { --dur: 4.5s; --it: infinite; }
+.fvee-app .fvee-inspfx::before, .fvee-app .fvee-inspfx::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; }
+.fvee-app .fvee-inspfx__i { position: absolute; left: 50%; top: 50%; color: var(--c); font-size: 0.9em; opacity: 0; filter: drop-shadow(0 0 0.25em var(--c)); }
+
+/* Monaco: onda di ki */
+.fvee-app .fvee-inspfx.is-ki::before, .fvee-app .fvee-inspfx.is-ki::after { border: 0.15em solid var(--c); animation: fvee-fx-ring var(--dur) ease-out var(--it); }
+.fvee-app .fvee-inspfx.is-ki::after { animation-delay: calc(var(--dur) * 0.18); }
+/* Chierico / Paladino: raggio dorato + aureola */
+.fvee-app .fvee-inspfx.is-ray::before { inset: -60% 30% 40% 30%; border-radius: 0.5em; background: linear-gradient(to bottom, transparent, color-mix(in srgb, #ffe7a0 80%, transparent)); animation: fvee-fx-glow var(--dur) ease-in-out var(--it); }
+.fvee-app .fvee-inspfx.is-ray::after { border: 0.18em solid #ffe7a0; box-shadow: 0 0 0.8em #ffe7a0; animation: fvee-fx-glow var(--dur) ease-in-out var(--it); }
+/* Guerriero / Barbaro: lampo di lama in diagonale */
+.fvee-app .fvee-inspfx.is-slash { overflow: hidden; }
+.fvee-app .fvee-inspfx.is-slash::before { inset: 45% -40%; border-radius: 0; background: linear-gradient(90deg, transparent, #fff, transparent); transform: rotate(-35deg) translateX(-80%); animation: fvee-fx-slash var(--dur) ease-in-out var(--it); }
+/* Mago (stelle), Druido / Ranger (foglie): icone che girano attorno al ritratto */
+.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i { animation: fvee-fx-orbit var(--dur) linear var(--it); }
+.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i--1 { animation-delay: calc(var(--dur) * -0.33); }
+.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i--2 { animation-delay: calc(var(--dur) * -0.66); }
+/* Stregone (fiamme), Bardo (note): icone che salgono e svaniscono */
+.fvee-app .fvee-inspfx.is-rise .fvee-inspfx__i { top: 85%; animation: fvee-fx-rise var(--dur) ease-out var(--it); }
+.fvee-app .fvee-inspfx.is-rise .fvee-inspfx__i--0 { left: 25%; }
+.fvee-app .fvee-inspfx.is-rise .fvee-inspfx__i--1 { left: 50%; animation-delay: calc(var(--dur) * 0.15); }
+.fvee-app .fvee-inspfx.is-rise .fvee-inspfx__i--2 { left: 75%; animation-delay: calc(var(--dur) * 0.3); }
+/* Ladro (stella dall'ombra) e predefinita */
+.fvee-app .fvee-inspfx.is-wink::before { background: radial-gradient(circle, rgba(0,0,0,0.55), transparent 65%); animation: fvee-fx-glow var(--dur) ease-in-out var(--it); }
+.fvee-app .fvee-inspfx.is-wink .fvee-inspfx__i { font-size: 1.4em; animation: fvee-fx-wink var(--dur) ease-in-out var(--it); }
+/* Warlock: occhio viola che si apre e si chiude */
+.fvee-app .fvee-inspfx.is-eye .fvee-inspfx__i { --c: #b06bf0; font-size: 1.6em; animation: fvee-fx-eye var(--dur) ease-in-out var(--it); }
+/* Artefice: ingranaggio che gira */
+.fvee-app .fvee-inspfx.is-spin .fvee-inspfx__i { font-size: 1.4em; animation: fvee-fx-spin var(--dur) ease-in-out var(--it); }
+
+/* Spenta con riduci animazioni / risparmio batteria / preferenza del sistema */
+.fvee-app.fvee-reduce-motion .fvee-inspfx, body.fvee-battery .fvee-app .fvee-inspfx, body.fvee-reduce-motion .fvee-inspfx { display: none; }
+@media (prefers-reduced-motion: reduce) { .fvee-app .fvee-inspfx { display: none; }
+}

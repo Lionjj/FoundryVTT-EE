@@ -10,18 +10,20 @@ FoundryVTT-EE è una **raccolta di moduli Foundry**. Ogni modulo funziona col so
 
 | Modulo | ID | Cosa fa | Versione |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.87.1 |
-| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.0.0 |
-| **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa per il Master: preparazione, combattimento con azioni e risorse dei mostri, gruppo, regole, ricerca, strumenti | 1.0.0 |
-| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.0.0 |
+| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.88.0 |
+| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.0.1 |
+| **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa per il Master: preparazione, combattimento con azioni e risorse dei mostri, gruppo, regole, ricerca, strumenti | 1.0.1 |
+| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.0.1 |
 | **Tavolo** | `fvee-table` | Mappa su un secondo schermo steso sul tavolo, scala reale, miniature fisiche, zone da svelare, tracker a due lati; aggiunge la modalità «Tavolo» allo Schermo del Master | 1.0.0 |
 | **Pedine e tiri** | `fvee-tokens` | Menu radiale della pedina col tasto destro, menu classico leggibile, finestra del tiro più semplice | 1.0.0 |
-| **Ricerca** | `fvee-search` | Ricerca veloce per i giocatori, con le categorie scelte dal Master | 1.0.0 |
+| **Ricerca** | `fvee-search` | Ricerca veloce per i giocatori, con le categorie scelte dal Master | 1.0.1 |
 | **Diario** | `fvee-diary` | Diario di gruppo «Riassunti»: pagina della sessione pronta, nota veloce, collegamenti con `@`, pagine NPC, Luoghi e Linea del tempo che si aggiornano da sole, «La volta scorsa». Funziona anche senza D&D. | 1.0.2 |
 
-## Novità della 0.87.0
+## Novità della 0.88.0
 
-Il modulo unico ora è diviso nei moduli qui sopra. Ognuno funziona col solo Core, e spegnendone uno spariscono anche i suoi pulsanti, tasti e preferenze. Storico completo nel [CHANGELOG](modules/dnd-foundryvtt-ee/CHANGELOG.md).
+Più leggero e ordinato, stesso aspetto e stesso comportamento: lo stile della Scheda e della Ricerca ora sta nei loro moduli (un modulo spento non carica più il suo stile), il codice della Scheda e dello Schermo del Master è diviso in file più piccoli, e a 250% le schede del Tavolo e la maniglia dello Schermo non si schiacciano né si coprono più. **Dopo l'aggiornamento riavvia Foundry**: legge i nuovi fogli di stile solo all'avvio.
+
+Nella 0.87.0 il modulo unico è stato diviso nei moduli qui sopra. Ognuno funziona col solo Core, e spegnendone uno spariscono anche i suoi pulsanti, tasti e preferenze. Storico completo nel [CHANGELOG](modules/dnd-foundryvtt-ee/CHANGELOG.md).
 
 ## Guida rapida
 

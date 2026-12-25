@@ -3,6 +3,14 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.88.0 — Più leggero e ordinato
+- Lo stile della Scheda e della Ricerca ora sta nei loro moduli: chi spegne un modulo non carica più il suo stile. Aspetto identico, controllato elemento per elemento.
+- Scheda e Schermo del Master divisi in file più piccoli per argomento: stesso comportamento, più facili da correggere.
+- Ingrandimento: a 250% le schede del Tavolo non si schiacciano più, la maniglia dello Schermo non copre le schede, i pallini restano grandi almeno 24 px.
+- Tolti 35 testi non più usati.
+- Prove nuove: impaginazione a 100/175/250% e misura della CPU (uguale o più bassa di prima).
+- **Dopo l'aggiornamento riavvia Foundry**: legge i nuovi fogli di stile solo all'avvio.
+
 ## 0.87.1 — README aggiornati
 - README nuovi per la raccolta e per ogni modulo: cosa fa, come si apre, cosa richiede.
 - README del repository (inglese e italiano): novità, guida rapida e manifesto di ogni modulo.

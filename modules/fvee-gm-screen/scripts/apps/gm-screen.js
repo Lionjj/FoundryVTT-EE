@@ -9,9 +9,6 @@
 import { MODULE_ID, TEMPLATE_PATH, CORE_TEMPLATE_PATH } from "../constants.js";
 import { ClientProfile } from "../../../fvee-core/scripts/client-profile.js";
 import { API } from "../../../fvee-core/scripts/api.js";
-/** Colonna «Tavolo»: la porta il modulo «fvee-table», se è attivo. */
-const TP = () => API.gmTablePanel ?? null;
-const hideRuler = () => TP()?.hideRuler?.();
 import { COMBAT_ACTIONS, combatContext, isCombatActor, combatState, noticesFor } from "./gm-combat.js";
 import { getPartyActors, getPartyMember } from "../../../fvee-core/scripts/compat/dnd5e-adapter.js";
 import { partySummary } from "./gm-party.js";
@@ -20,27 +17,10 @@ import { wireRules, renderSearchStart, renderSecretHistory } from "./gm-general.
 import { RULES_IT } from "../data/rules-it.js";
 import { SEARCH_KINDS, search, describe, sendToChat, searchIndex } from "../../../fvee-core/scripts/apps/gm-search.js";
 import { DC_TABLE, NAME_STYLES, TREASURE_TIERS, rollChoices, secretGroupRoll, randomNames, rollTreasure } from "./gm-tools.js";
-
-/** Normalizza per la ricerca: minuscole, senza accenti. */
-export const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const RULES = RULES_IT.map(sec => ({ ...sec, entries: sec.entries.map(e => ({ ...e, search: norm(`${sec.title} ${e.title} ${e.text.join(" ")}`) })) }));
-
-const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
-const COLUMNS = ["party", "rules", "search", "tools"];
-/** Modalità dello schermo: colonne mostrate in ciascuna. */
-const MODES = {
-  prep: { icon: "fa-solid fa-book-open-reader", cols: COLUMNS },
-  combat: { icon: "fa-solid fa-swords", cols: ["combat"] },
-  table: { icon: "fa-solid fa-chess-board", cols: ["table"] }
-};
-/** Pannelli che si possono tenere accanto al combattimento. */
-const ALL_SIDES = ["rules", "search", "tools", "table"];
-const sidesNow = () => ALL_SIDES.filter(id => id !== "table" || TP());
-const modesNow = () => Object.entries(MODES).filter(([id]) => id !== "table" || TP());
-const L = k => game.i18n.localize(k);
-/** Tiri segreti di questa sessione (solo memoria, solo il Master): il primo è quello mostrato sopra. */
-const secretHistory = [];
-
+import { ALL_SIDES, ApplicationV2, COLUMNS, HandlebarsApplicationMixin, L, MODES, RULES, TP, hideRuler, modesNow, norm, secretHistory, sidesNow } from "./screen/shared.js";
+import { applyLayout, sWireRules, watchNarrow, wireSearch, wireTools, wireTurnStrip } from "./screen/wire.js";
+import { onCombatTable, onHide, onOpenActor, onPartyExh, onPartyInsp, onPartyMore, onPartyRest, onScreenMode, onSelectCol, onSideCol, onToggleHeight } from "./screen/actions.js";
+export { norm };
 export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "fvee-gm-screen",
@@ -48,22 +28,22 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
     classes: ["fvee-app", "fvee-gmscreen"],
     window: { frame: false, positioned: false },
     actions: {
-      hide: GmScreen.#onHide,
-      toggleHeight: GmScreen.#onToggleHeight,
-      selectCol: GmScreen.#onSelectCol,
-      openActor: GmScreen.#onOpenActor,
-      partyInsp: GmScreen.#onPartyInsp,
-      partyMore: GmScreen.#onPartyMore,
-      partyExh: GmScreen.#onPartyExh,
-      partyRest: GmScreen.#onPartyRest,
-      screenMode: GmScreen.#onScreenMode,
-      sideCol: GmScreen.#onSideCol,
+      hide: onHide,
+      toggleHeight: onToggleHeight,
+      selectCol: onSelectCol,
+      openActor: onOpenActor,
+      partyInsp: onPartyInsp,
+      partyMore: onPartyMore,
+      partyExh: onPartyExh,
+      partyRest: onPartyRest,
+      screenMode: onScreenMode,
+      sideCol: onSideCol,
       combatPrev: () => game.combats.active?.previousTurn(),
       combatNext: () => game.combats.active?.nextTurn(),
       combatEnd: () => game.combats.active?.endCombat(),
       combatStart: () => game.combats.active?.startCombat(),
       combatRollNpc: () => game.combats.active?.rollNPC(),
-      combatTable: GmScreen.#onCombatTable,
+      combatTable: onCombatTable,
       ...COMBAT_ACTIONS
     }
   };
@@ -238,19 +218,19 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
     await super._onRender(context, options);
     ClientProfile.applyToElement(this.element);
     this.element.classList.toggle("is-tall", !!context.tall);
-    this.#applyLayout();
-    this.#watchNarrow();
+    applyLayout.call(this);
+    watchNarrow.call(this);
     this.element.setAttribute("role", "region");
     this.element.setAttribute("aria-label", L("FVEE.GM.Title"));
     // Un ridisegno mentre lo schermo si sta riaprendo non deve rimetterlo «inerte» (bug di Svela / Piazza l'area)
     if (this.shown) this.element.removeAttribute("inert");
     else this.element.setAttribute("inert", "");
     const did = id => !options.parts || options.parts.includes(id);
-    if (did("rules")) this.#wireRules();
-    if (did("search")) this.#wireSearch();
-    if (did("tools")) this.#wireTools();
+    if (did("rules")) sWireRules.call(this);
+    if (did("search")) wireSearch.call(this);
+    if (did("tools")) wireTools.call(this);
     if (did("table") && TP()) TP().wire(this);
-    if (did("combat")) this.#wireTurnStrip();
+    if (did("combat")) wireTurnStrip.call(this);
     if (!this._keys) {
       this._keys = true;
       this.element.addEventListener("keydown", ev => {
@@ -296,174 +276,6 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   }
 
-  #wireRules() {
-    wireRules(this.element.querySelector('.fvee-gm-col[data-col="rules"]'));
-  }
-
-  /** Ricerca: risultati mentre si scrive, riassunto al clic, invio in chat, apertura scheda. */
-  #wireSearch() {
-    const col = this.element.querySelector('.fvee-gm-col[data-col="search"]');
-    const input = col?.querySelector(".fvee-gm-search-q");
-    if (!input) return;
-    const status = col.querySelector(".fvee-gm-search-status");
-    const list = col.querySelector(".fvee-gm-results");
-    const detail = col.querySelector(".fvee-gm-detail");
-    const start = col.querySelector(".fvee-gm-search-start");
-    let lastTrigger = null;
-
-    const renderStart = () => renderSearchStart(start);
-    renderStart();
-
-    const run = async () => {
-      const q = input.value.trim();
-      detail.hidden = true;
-      list.hidden = false;
-      list.replaceChildren();
-      start.hidden = !!q;
-      if (!q) { status.textContent = ""; renderStart(); return; }   // v0.77.0: il segnaposto del campo lo dice già
-      status.textContent = L("FVEE.GM.Searching");
-      const results = await search(q, this.searchKind);
-      if (input.value.trim() !== q) return; // nel frattempo l'utente ha scritto altro
-      status.textContent = results.length ? game.i18n.format("FVEE.GM.Found", { n: results.length }) : L("FVEE.GM.NoMatch");
-      for (const r of results) {
-        const li = document.createElement("li");
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `fvee-gm-result is-${r.kind}`;
-        b.dataset.uuid = r.uuid;
-        if (r.img) {
-          const img = document.createElement("img");
-          img.src = r.img; img.alt = ""; img.width = 28; img.height = 28; img.loading = "lazy";
-          b.append(img);
-        }
-        const txt = document.createElement("span");
-        txt.className = "fvee-gm-result__txt";
-        const name = document.createElement("strong");
-        name.textContent = r.name;
-        const meta = document.createElement("small");
-        meta.textContent = [r.meta, r.source].filter(Boolean).join(" · ");
-        txt.append(name, meta);
-        b.append(txt);
-        makeDraggable(b, r, this);
-        li.append(b);
-        list.append(li);
-      }
-    };
-    const debounced = foundry.utils.debounce(run, 200);
-    input.addEventListener("input", debounced);
-    input.addEventListener("keydown", ev => {
-      if (ev.key === "Enter") { ev.preventDefault(); list.querySelector("button")?.click(); }
-    });
-    input.addEventListener("focus", () => searchIndex(), { once: true }); // prepara l'indice in anticipo
-
-    col.querySelector(".fvee-gm-kinds").addEventListener("click", ev => {
-      const b = ev.target.closest("[data-kind]");
-      if (!b) return;
-      this.searchKind = b.dataset.kind;
-      for (const k of col.querySelectorAll("[data-kind]")) k.setAttribute("aria-checked", String(k === b));
-      run();
-    });
-
-    col.addEventListener("click", async ev => {
-      const chip = ev.target.closest("[data-search-q]");
-      if (chip) { input.value = chip.dataset.searchQ; input.focus(); run(); return; }
-      const res = ev.target.closest(".fvee-gm-result");
-      if (res) {
-        lastTrigger = res.dataset.uuid;
-        const q = input.value.trim();
-        if (q) patchPrefs(p => { p.recentSearch = pushRecent(p.recentSearch, q, 6); });
-        status.textContent = L("FVEE.GM.Loading");
-        const data = await describe(res.dataset.uuid);
-        if (!data) { status.textContent = L("FVEE.GM.NoMatch"); return; }
-        detail.innerHTML = await foundry.applications.handlebars.renderTemplate(`${TEMPLATE_PATH}/gm-screen/search-detail.hbs`, data);
-        list.hidden = true;
-        start.hidden = true;
-        detail.hidden = false;
-        status.textContent = data.name;
-        col.querySelector(".fvee-gm-col__body").scrollTop = 0;
-        detail.querySelector(".fvee-gm-detail__name")?.focus();
-        return;
-      }
-      const act = ev.target.closest("[data-gm-search]");
-      if (!act) return;
-      const what = act.dataset.gmSearch;
-      if (what === "back") {
-        detail.hidden = true;
-        list.hidden = false;
-        status.textContent = "";
-        if (!input.value.trim()) { start.hidden = false; renderStart(); }
-        const sel = `[data-uuid="${CSS.escape(lastTrigger ?? "")}"]`;
-        (list.querySelector(sel) ?? start.querySelector(sel))?.focus();
-      } else if (what === "chat") {
-        act.disabled = true;
-        await sendToChat(act.dataset.uuid);
-        act.disabled = false;
-        ui.notifications.info(L("FVEE.GM.Sent"));
-      } else if (what === "open") {
-        (await fromUuid(act.dataset.uuid))?.sheet?.render(true);
-      }
-    });
-  }
-
-  /** Strumenti: tutto resta nello schermo (nessun messaggio in chat). */
-  #wireTools() {
-    const col = this.element.querySelector('.fvee-gm-col[data-col="tools"]');
-    if (!col) return;
-    const esc = foundry.utils.escapeHTML;
-    const dcInput = col.querySelector(".fvee-gm-roll-dc");
-    // Storico dei tiri segreti: gli ultimi 5 sotto il risultato (dopo un ridisegno anche l'ultimo va qui)
-    let shownKey = null;
-    const renderHistory = () => renderSecretHistory(col.querySelector(".fvee-gm-rollhist"), secretHistory, shownKey);
-    renderHistory();
-    col.addEventListener("click", async ev => {
-      const b = ev.target.closest("[data-gm-tool]");
-      if (!b) return;
-      const tool = b.dataset.gmTool;
-      if (tool === "dc") {
-        dcInput.value = b.dataset.dc;
-        dcInput.focus();
-      } else if (tool === "roll") {
-        const sel = col.querySelector(".fvee-gm-roll-what");
-        const dc = dcInput.value ? Number(dcInput.value) : NaN;
-        b.disabled = true;
-        const rows = await secretGroupRoll(sel.value, dc);
-        b.disabled = false;
-        const out = col.querySelector(".fvee-gm-rollout");
-        if (!rows.length) { out.innerHTML = `<li class="fvee-gm-empty">${esc(L("FVEE.GM.NoParty"))}</li>`; return; }
-        const what = sel.selectedOptions[0]?.textContent ?? "";
-        out.innerHTML = rows.map(r => {
-          const verdict = r.pass === null ? "" : (r.pass ? `<span class="is-pass">✓ ${esc(L("FVEE.GM.Pass"))}</span>` : `<span class="is-fail">✗ ${esc(L("FVEE.GM.Fail"))}</span>`);
-          const nat = r.crit ? `<em class="is-crit">20!</em>` : (r.fumble ? `<em class="is-fumble">1!</em>` : "");
-          const passive = r.passive !== null ? `<small>${esc(L("FVEE.GM.Passive"))} ${r.passive}</small>` : "";
-          return `<li class="${r.pass === false ? "is-failed" : ""}"><img src="${esc(r.img)}" alt="" width="24" height="24">
-            <span class="fvee-gm-rollout__name">${esc(r.name)}</span>${passive}
-            <b title="d20 ${r.nat} ${esc(r.mod)}">${r.total}</b>${nat}${verdict}</li>`;
-        }).join("");
-        out.setAttribute("aria-label", `${what}${Number.isFinite(dc) ? ` · ${L("FVEE.GM.DC")} ${dc}` : ""}`);
-        shownKey = Date.now();
-        secretHistory.unshift({ key: shownKey, what, dc, time: new Date().toLocaleTimeString(game.i18n.lang, { hour: "2-digit", minute: "2-digit" }),
-          rows: rows.map(r => ({ name: r.name, total: r.total, pass: r.pass })) });
-        secretHistory.length = Math.min(secretHistory.length, 6);
-        renderHistory();
-      } else if (tool === "names") {
-        const style = col.querySelector(".fvee-gm-name-style").value;
-        col.querySelector(".fvee-gm-names").innerHTML = randomNames(style).map(n => `<li>${esc(n)}</li>`).join("");
-      } else if (tool === "loot") {
-        const tier = col.querySelector(".fvee-gm-loot-tier").value;
-        b.disabled = true;
-        const r = await rollTreasure(tier, b.dataset.mode);
-        b.disabled = false;
-        const items = r.items?.length
-          ? `<ul>${r.items.map(i => `<li><button type="button" data-gm-tool="openItem" data-uuid="${esc(i.uuid)}"><img src="${esc(i.img)}" alt="" width="22" height="22"> ${esc(i.name)} <small>${esc(i.rarityLabel)}</small></button></li>`).join("")}</ul>`
-          : (b.dataset.mode === "hoard" ? `<p class="fvee-gm-hint">${esc(L("FVEE.GM.NoMagic"))}</p>` : "");
-        col.querySelector(".fvee-gm-lootout").innerHTML =
-          `<p class="fvee-gm-coins"><i class="fa-solid fa-coins" inert></i> <b>${esc(r.coins)}</b> <small>(${esc(r.formula)})</small></p>${items}`;
-      } else if (tool === "openItem") {
-        (await fromUuid(b.dataset.uuid))?.sheet?.render(true);
-      }
-    });
-  }
-
   onProfileChanged(profile) {
     if (!this.rendered) return;
     ClientProfile.applyToElement(this.element, profile);
@@ -482,65 +294,13 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
    * M2 (v0.56.0): la striscia dei turni (poco spazio) sfuma a destra se c'è altro, e il turno attuale resta in vista.
    * Solo eventi (scroll, ResizeObserver), nessun controllo continuo.
    */
-  #wireTurnStrip() {
-    const list = this.element.querySelector(".fvee-gm-combat__list");
-    if (!list) return;
-    const edge = () => {
-      const strip = list.scrollWidth > list.clientWidth + 2;
-      list.classList.toggle("has-more", strip && list.scrollLeft + list.clientWidth < list.scrollWidth - 2);
-    };
-    list.addEventListener("scroll", edge, { passive: true });
-    this._stripRO?.disconnect();
-    this._stripRO = new ResizeObserver(() => {
-      edge();
-      const cur = list.querySelector(".fvee-gm-turn.is-current");
-      if (cur && list.scrollWidth > list.clientWidth + 2) {
-        const l = cur.getBoundingClientRect().left - list.getBoundingClientRect().left + list.scrollLeft, r = l + cur.offsetWidth;
-        if (l < list.scrollLeft || r > list.scrollLeft + list.clientWidth) list.scrollLeft = Math.max(0, l - 8);
-      }
-    });
-    this._stripRO.observe(list);
-  }
-
-  #watchNarrow() {
-    const el = this.element;
-    let probe = el.querySelector(":scope > .fvee-gm-head__probe");
-    if (!probe) { probe = document.createElement("div"); probe.className = "fvee-gm-head__probe"; probe.setAttribute("aria-hidden", "true"); el.append(probe); }
-    const check = () => {
-      const need = probe.offsetWidth; if (!need) return;
-      const narrow = window.innerWidth < need;
-      el.classList.toggle("is-narrow", narrow);
-      if (narrow !== !!this._narrow) {
-        this._narrow = narrow;
-        if (!this.modeCols.includes(this.col)) this.col = this.modeCols[0];
-        // testata: schede della modalità e menu a tendina (stretto) o schede delle modalità (largo)
-        this.render({ parts: ["head"] }).then(() => this.#applyLayout());
-      }
-    };
-    if (!this._narrowRO) {
-      this._narrowRO = new ResizeObserver(check);
-      window.addEventListener("resize", check, { passive: true });
-    }
-    this._narrowRO.disconnect(); this._narrowRO.observe(probe);
-    check();
-  }
-
-  #applyLayout() {
-    const el = this.element;
-    el.dataset.mode = this.mode;
-    el.toggleAttribute("data-side", this.mode === "combat" && !!this.side);
-    for (const c of el.querySelectorAll(".fvee-gm-col")) {
-      c.classList.toggle("is-active", c.dataset.col === this.col);
-      c.classList.toggle("is-side", this.mode === "combat" && c.dataset.col === this.side);
-    }
-  }
 
   /** Cambia modalità (anche in automatico quando il combattimento parte o finisce). */
   setMode(mode) {
     if (!MODES[mode] || mode === this.mode || (mode === "table" && !TP())) return;
     this.mode = mode;
     this.col = this.modeCols[0];   // v0.56.0: prima restava «table» e al 200% il Tavolo compariva dentro Combattimento
-    if (this.rendered) this.render({ parts: ["head"] }).then(() => this.#applyLayout());
+    if (this.rendered) this.render({ parts: ["head"] }).then(() => applyLayout.call(this));
   }
 
   /** Aggiorna la lista del combattimento (e il pallino "in corso"). */
@@ -555,98 +315,12 @@ export class GmScreen extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /* ------------------------------ Azioni ------------------------------ */
 
-  static #onHide() { hideRuler(); this.hide(); }
-
-  static #onScreenMode(event, target) { this.setMode(target.dataset.mode); }
-
-  static #onSideCol(event, target) {
-    // Secondo clic sullo stesso pulsante: il pannello si chiude e il combattimento torna a tutta larghezza
-    this.side = this.side === target.dataset.col ? null : target.dataset.col;
-    for (const b of this.element.querySelectorAll("[data-action='sideCol']")) b.setAttribute("aria-pressed", String(b.dataset.col === this.side));
-    this.#applyLayout();
-  }
-
-
-  /** Pulsante scacchiera sul combattente: inquadra il Tavolo su di lui. */
-  static #onCombatTable(event, target) {
-    const c = game.combats.active?.combatants.get(target.closest("[data-combatant-id]")?.dataset.combatantId);
-    if (c?.token) TP()?.showToken(c.token);
-  }
-
-  static async #onToggleHeight() {
-    const tall = !GmScreen.tall;
-    await game.settings.set(MODULE_ID, GmScreen.tallKey, tall);
-    this.element.classList.toggle("is-tall", tall);
-    const btn = this.element.querySelector("[data-action='toggleHeight']");
-    btn?.setAttribute("aria-pressed", String(tall));
-  }
-
-  static #onSelectCol(event, target) {
-    this.col = target.dataset.col;
-    for (const b of this.element.querySelectorAll("[data-action='selectCol']")) {
-      b.setAttribute("aria-selected", String(b.dataset.col === this.col));
-    }
-    for (const c of this.element.querySelectorAll(".fvee-gm-col")) c.classList.toggle("is-active", c.dataset.col === this.col);
-  }
-
-  static #onOpenActor(event, target) {
-    const actor = game.actors.get(target.closest("[data-actor-id]")?.dataset.actorId);
-    actor?.sheet?.render(true);
-  }
-
-  /** Gruppo: apre/chiude i dettagli di un personaggio (ricordato su questo dispositivo, senza ridisegnare). */
-  static async #onPartyMore(event, target) {
-    const card = target.closest("[data-actor-id]");
-    if (!card) return;
-    const open = target.getAttribute("aria-expanded") !== "true";
-    target.setAttribute("aria-expanded", String(open));
-    card.classList.toggle("is-open", open);
-    const more = card.querySelector(".fvee-gm-pc__more");
-    if (more) more.hidden = !open;
-    await patchPrefs(p => { (p.partyOpen ??= {})[card.dataset.actorId] = open; });
-  }
-
-  /** Gruppo: Ispirazione sì/no sul personaggio della scheda. */
-  static async #onPartyInsp(event, target) {
-    const actor = game.actors.get(target.closest("[data-actor-id]")?.dataset.actorId);
-    if (actor?.isOwner) await actor.update({ "system.attributes.inspiration": !actor.system.attributes?.inspiration });
-  }
-
-  /** Gruppo: Indebolimento −1 / +1 (0–6). */
-  static async #onPartyExh(event, target) {
-    const actor = game.actors.get(target.closest("[data-actor-id]")?.dataset.actorId);
-    if (!actor?.isOwner) return;
-    const n = Math.clamp((Number(actor.system.attributes?.exhaustion) || 0) + Number(target.dataset.step || 1), 0, 6);
-    await actor.update({ "system.attributes.exhaustion": n });
-  }
-
   /**
    * Riposo di gruppo. Con il gruppo principale di dnd5e (game.actors.party) si usa il suo riposo: la finestra di dnd5e
    * fa scegliere i membri e manda la richiesta ai giocatori (ognuno spende i suoi Dadi Vita).
    * Senza: conferma, poi riposo di ogni personaggio del Gruppo senza finestre (nessun Dado Vita speso).
    */
-  static async #onPartyRest(event, target) {
-    if (!game.user.isGM) return;
-    const type = target.dataset.type === "long" ? "long" : "short";
-    const party = game.actors.party;
-    if (party?.type === "group") return type === "long" ? party.longRest() : party.shortRest();
-    const actors = getPartyActors();
-    if (!actors.length) return;
-    const names = actors.map(a => a.name).join(", ");
-    const ok = await foundry.applications.api.DialogV2.confirm({
-      window: { title: L(type === "long" ? "FVEE.GM.Party.LongRest" : "FVEE.GM.Party.ShortRest") },
-      content: `<p>${foundry.utils.escapeHTML(game.i18n.format(type === "long" ? "FVEE.GM.Party.LongAsk" : "FVEE.GM.Party.ShortAsk", { names }))}</p>`,
-      rejectClose: false
-    });
-    if (!ok) return;
-    for (const a of actors) {
-      try { await (type === "long" ? a.longRest({ dialog: false }) : a.shortRest({ dialog: false })); }
-      catch (err) { console.warn("FVEE | riposo non riuscito per", a.name, err); }
-    }
-    ui.notifications.info(game.i18n.format("FVEE.GM.Party.Done", { names }));
-  }
 }
-
 
 const COL_ICONS = {
   party: "fa-solid fa-users",
@@ -664,7 +338,7 @@ const COL_ICONS = {
  * Durante il trascinamento lo schermo diventa trasparente e lascia passare il rilascio sulla mappa.
  */
 const DRAG_TYPE = { monster: "Actor", spell: "Item", item: "Item", feature: "Item", journal: "JournalEntry" };
-function makeDraggable(el, r, app) {
+export function makeDraggable(el, r, app) {
   const type = DRAG_TYPE[r.kind];
   if (!type) return;
   el.draggable = true;
@@ -681,7 +355,6 @@ function makeDraggable(el, r, app) {
   });
   el.addEventListener("dragend", () => app.element.classList.remove("is-dropping"));
 }
-
 
 /* ------------------------- Linguetta 🛡 in basso ------------------------- */
 
