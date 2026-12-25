@@ -36,7 +36,29 @@
       "LastTimeOpen": "Apri la sessione precedente",
       "Timeline": "Linea del tempo",
       "TimelineHint": "Pagina aggiornata da sola: una riga per sessione, con chi c'era e i luoghi e gli NPC citati con «@». Le modifiche fatte a mano qui vengono riscritte.",
-      "TimelineEmpty": "Ancora nessuna sessione."
+      "TimelineEmpty": "Ancora nessuna sessione.",
+      "TabSessions": "Sessioni",
+      "Sections": "Sezioni del diario",
+      "SearchPlaceholder": "Cerca nel diario",
+      "SearchPrev": "Risultato precedente (Maiusc+Invio)",
+      "SearchNext": "Risultato successivo (Invio)",
+      "SearchNone": "Nessun risultato",
+      "SearchOne": "1 risultato",
+      "SearchMany": "{n} risultati",
+      "SearchPos": "{i} di {n}",
+      "TodayShort": "Sessione di oggi",
+      "TodayBadge": "oggi",
+      "NewPage": "Nuova pagina",
+      "OtherPages": "Altre pagine",
+      "SeenOne": "visto in 1 sessione",
+      "SeenMany": "visto in {n} sessioni",
+      "SeenNone": "non ancora citato in una sessione",
+      "SeenIn": "Visto in",
+      "OpenSheet": "Apri la scheda",
+      "InThisPage": "In questa pagina",
+      "AlsoIn": "Compaiono anche in",
+      "HereNone": "Nessun NPC o luogo citato con «@» in questa pagina.",
+      "NameLabel": "Nome"
     },
     "Mention": {
       "Person": "Persona",
@@ -71,6 +93,10 @@
       "diaryLastTime": {
         "name": "Diario: «La volta scorsa»",
         "hint": "In cima a ogni sessione dei «Riassunti» compare il «Da ricordare» della sessione precedente, da leggere a inizio partita. Si vede solo in lettura e non cambia la pagina. Solo su questo dispositivo."
+      },
+      "diaryCards": {
+        "name": "Diario a schede",
+        "hint": "Il diario «Riassunti» si apre sulle schede delle sessioni (dalla più recente) con NPC e Luoghi in galleria, «In questa pagina» e la ricerca che colora le parole trovate. L'indice di Foundry a sinistra si nasconde. Solo su questo dispositivo: spento, il diario resta com'era."
       }
     }
   }

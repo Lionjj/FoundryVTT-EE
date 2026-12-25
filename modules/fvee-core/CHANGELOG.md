@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.1.0 — Diario dal pulsante EE
+- Con il Diario 1.1 attivo, il menu del pulsante EE ha «Diario» e «Nota veloce» (comodi sul telefono).
+- «Le mie preferenze» mostra il nuovo interruttore «Diario a schede».
+
 ## 1.0.1 — Stile diviso e ingrandimento
 - Lo stile della Scheda e della Ricerca è passato ai loro moduli; nel Core resta quello comune.
 - A 250% la barra delle schede non si schiaccia e i pallini restano di almeno 24 px.

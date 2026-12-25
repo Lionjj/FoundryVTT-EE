@@ -26,7 +26,7 @@ export const SCALE = { min: 100, max: 250, step: 10 };
  * ma si salvano nel loro modulo. Se quel modulo è spento, gli interruttori non si vedono.
  */
 export const LINKED_PREFS = {
-  "fvee-diary": ["diarySessionPage", "diaryQuickNote", "diaryReadable", "diaryLinks", "diaryLastTime"]
+  "fvee-diary": ["diarySessionPage", "diaryQuickNote", "diaryReadable", "diaryLinks", "diaryLastTime", "diaryCards"]
 };
 /** Modulo a cui appartiene una preferenza collegata (se attivo), altrimenti null. */
 export function linkedNs(key) {

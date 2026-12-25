@@ -231,7 +231,9 @@
       "Label": "D&D FoundryVTT-EE: preferenze e strumenti",
       "MySheet": "La mia scheda",
       "Preferences": "Le mie preferenze",
-      "Menu": "Menu D&D FoundryVTT-EE"
+      "Menu": "Menu D&D FoundryVTT-EE",
+      "Diary": "Diario",
+      "QuickNote": "Nota veloce"
     },
     "Lab": {
       "Seed": "Prepara attori di prova",

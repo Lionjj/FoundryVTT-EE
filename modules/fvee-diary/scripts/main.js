@@ -5,7 +5,7 @@
  * Con il Core della raccolta (fvee-core) attivo, le preferenze compaiono anche in «Le mie preferenze» e il diario segue
  * alto contrasto, font leggibile e ingrandimento del giocatore.
  */
-import { MODULE_ID, LEGACY_ID, flag } from "./constants.js";
+import { MODULE_ID, LEGACY_ID, HOST_ID, flag } from "./constants.js";
 import { Diary } from "./diary.js";
 import { MentionLinks } from "./mention-links.js";
 import { DiaryIndex } from "./diary-index.js";
@@ -16,7 +16,8 @@ export const DIARY_SETTINGS = {
   diaryQuickNote: { type: Boolean, default: false },
   diaryReadable: { type: Boolean, default: true },
   diaryLinks: { type: Boolean, default: true },
-  diaryLastTime: { type: Boolean, default: true }
+  diaryLastTime: { type: Boolean, default: true },
+  diaryCards: { type: Boolean, default: true }
 };
 
 function registerSettings() {
@@ -68,4 +69,7 @@ Hooks.once("ready", () => {
   migrateClient().catch(err => console.warn(`${MODULE_ID} | preferenze`, err));
   migrateWorld().catch(err => console.warn(`${MODULE_ID} | copia dei dati`, err));
   game.modules.get(MODULE_ID).api = { Diary, settings: Object.keys(DIARY_SETTINGS) };
+  // v1.1.0 — con il Core attivo, «Diario» e «Nota veloce» compaiono nel menu del pulsante EE (anche sul telefono)
+  const core = game.modules.get(HOST_ID);
+  if (core?.active && core.api) Object.assign(core.api, { openDiary: () => Diary.openHome(), diaryQuickNote: () => Diary.quickNote() });
 });

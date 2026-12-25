@@ -36,7 +36,29 @@
       "LastTimeOpen": "Open the previous session",
       "Timeline": "Timeline",
       "TimelineHint": "Updated automatically: one line per session, with who was there and the places and NPCs mentioned with «@». Manual edits here are overwritten.",
-      "TimelineEmpty": "No sessions yet."
+      "TimelineEmpty": "No sessions yet.",
+      "TabSessions": "Sessions",
+      "Sections": "Journal sections",
+      "SearchPlaceholder": "Search the journal",
+      "SearchPrev": "Previous result (Shift+Enter)",
+      "SearchNext": "Next result (Enter)",
+      "SearchNone": "No results",
+      "SearchOne": "1 result",
+      "SearchMany": "{n} results",
+      "SearchPos": "{i} of {n}",
+      "TodayShort": "Today's session",
+      "TodayBadge": "today",
+      "NewPage": "New page",
+      "OtherPages": "Other pages",
+      "SeenOne": "seen in 1 session",
+      "SeenMany": "seen in {n} sessions",
+      "SeenNone": "not yet mentioned in a session",
+      "SeenIn": "Seen in",
+      "OpenSheet": "Open the sheet",
+      "InThisPage": "On this page",
+      "AlsoIn": "They also appear in",
+      "HereNone": "No NPC or place mentioned with «@» on this page.",
+      "NameLabel": "Name"
     },
     "Mention": {
       "Person": "Person",
@@ -71,6 +93,10 @@
       "diaryLastTime": {
         "name": "Diary: «Last time»",
         "hint": "At the top of each «Summaries» session you see the previous session's «To remember», to read at the start of play. Only shown while reading, the page is not changed. Only on this device."
+      },
+      "diaryCards": {
+        "name": "Card journal",
+        "hint": "The «Summaries» journal opens on the session cards (newest first), with NPCs and Places as a gallery, «On this page» and a search that highlights the words it finds. Foundry's index on the left is hidden. Only on this device: when off, the journal stays as it was."
       }
     }
   }

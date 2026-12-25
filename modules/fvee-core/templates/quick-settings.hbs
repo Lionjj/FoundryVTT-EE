@@ -104,6 +104,12 @@
 
     {{#if p.hasDiary}}
     <label class="fvee-switch">
+      <input type="checkbox" name="diaryCards" {{checked p.diaryCards}} aria-describedby="{{appId}}-dcards-hint">
+      <span class="fvee-switch__label">{{localize "FVEE.Settings.diaryCards.name"}}</span>
+    </label>
+    <p id="{{appId}}-dcards-hint" class="fvee-hint">{{localize "FVEE.Settings.diaryCards.hint"}}</p>
+
+    <label class="fvee-switch">
       <input type="checkbox" name="diarySessionPage" {{checked p.diarySessionPage}} aria-describedby="{{appId}}-diary-hint">
       <span class="fvee-switch__label">{{localize "FVEE.Settings.diarySessionPage.name"}}</span>
     </label>

@@ -3,6 +3,12 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.89.0 — Diario a schede
+- Il Diario (1.1.0) si apre sulle sessioni come schede, dalla più recente; NPC e Luoghi diventano una galleria con «visto in» e la frase intorno al nome; accanto a ogni sessione c'è «In questa pagina».
+- Ricerca nel diario che colora le parole trovate, con «1 di 3» e i tasti per andare avanti e indietro.
+- Sul telefono il diario va a tutto schermo; il pulsante EE ha «Diario» e «Nota veloce» (Core 1.1.0).
+- Interruttore per dispositivo «Diario a schede» in «Le mie preferenze»: spento, il diario resta com'era. Nessun dato nuovo nel mondo.
+
 ## 0.88.0 — Più leggero e ordinato
 - Lo stile della Scheda e della Ricerca ora sta nei loro moduli: chi spegne un modulo non carica più il suo stile. Aspetto identico, controllato elemento per elemento.
 - Scheda e Schermo del Master divisi in file più piccoli per argomento: stesso comportamento, più facili da correggere.

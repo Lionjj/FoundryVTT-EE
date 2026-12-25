@@ -209,3 +209,116 @@
 }
 .fvee-diary .fvee-dindex .journal-page-content ol > li > p { margin: 0.2em 0; }
 .fvee-diary .fvee-dindex .journal-page-content h3 { margin: 1rem 0 0.2rem; }
+
+/* v1.1.0 — «Diario a schede» (F + E + G), solo con la preferenza «diaryCards». Niente sfocature, ombre leggere, nessuna animazione.
+   NPC = cerchio viola, Luoghi = quadrato verde, Linea del tempo = rombo oro: forma + colore + nome. */
+.fvee-diary.fvee-diary--cards > .window-content > .journal-sidebar { display: none !important; }
+.fvee-diary.fvee-diary--cards .journal-entry-content > .journal-header { display: none; }
+.fvee-diary.fvee-diary--cards > .window-content > .journal-entry-content { flex: 1 1 auto; min-width: 0; width: 100%; }
+.fvee-diary.fvee-dview-home .journal-entry-pages { display: none !important; }
+.fvee-diary:not(.fvee-dview-home) .fvee-dhome { display: none; }
+
+.fvee-diary .fvee-dshape { display: inline-block; flex: none; width: 0.7em; height: 0.7em; margin-right: 0.45em; vertical-align: 0.02em; background: currentColor; }
+.fvee-diary .fvee-dshape--npc { border-radius: 50%; color: var(--fd-people); }
+.fvee-diary .fvee-dshape--places { border-radius: 0.1em; color: var(--fd-places); }
+.fvee-diary .fvee-dshape--timeline { transform: rotate(45deg) scale(0.85); color: var(--fd-remember); }
+
+/* Barra in alto: torna indietro · sezioni · ricerca · sessione di oggi */
+.fvee-diary .fvee-dbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0.75rem; font-size: calc(1rem * var(--fd-scale)); font-family: var(--fd-font);
+  border-bottom: 1px solid var(--color-border, #555);
+}
+.fvee-diary .fvee-dbar button, .fvee-diary .fvee-dhome button, .fvee-diary .fvee-dhere button {
+  width: auto; height: auto; min-height: 2.75rem; font: inherit; line-height: 1.2; text-transform: none; letter-spacing: normal; cursor: pointer;
+  box-shadow: none;   /* l'ombra dei pulsanti di Foundry: qui niente ombre */
+}
+.fvee-diary .fvee-dtabs { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; border-radius: 0.7rem; background: rgba(255, 255, 255, 0.06); }
+.fvee-diary .fvee-dtab {
+  display: inline-flex; align-items: center; padding: 0 1rem; border: 1px solid transparent; border-radius: 0.55rem;
+  background: none; color: var(--color-text-primary, #eee); font-weight: 600;
+}
+.fvee-diary .fvee-dtab[aria-selected="true"] { background: var(--fd-paper); color: var(--fd-ink); border-color: var(--fd-rule); }
+.fvee-diary .fvee-dtab[aria-selected="true"] .fvee-dshape--timeline { color: #8a6a00; }
+.fvee-diary .fvee-dbar__back, .fvee-diary .fvee-dbar__today, .fvee-diary .fvee-dbtn {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0 0.9rem; border-radius: 0.55rem;
+  border: 1px solid var(--color-border, #666); background: rgba(255, 255, 255, 0.07); color: var(--color-text-primary, #eee); font-weight: 600;
+}
+.fvee-diary .fvee-dbar__today { margin-left: auto; background: var(--fd-paper); color: var(--fd-ink); border-color: var(--fd-rule); }
+.fvee-diary .fvee-dfind { display: flex; align-items: center; gap: 0.4rem; flex: 1 1 9rem; min-width: min(100%, 14em); }   /* se non ci sta, va a capo invece di tagliare la scritta */
+.fvee-diary .fvee-dfind__box {
+  display: flex; align-items: center; gap: 0.5rem; flex: 1 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 0.75rem;
+  border-radius: 0.55rem; border: 1px solid var(--color-border, #666); background: rgba(0, 0, 0, 0.25);
+}
+.fvee-diary .fvee-dfind__q { flex: 1 1 auto; min-width: 0; height: 2.5rem; border: 0; background: none; color: inherit; font: inherit; }
+.fvee-diary .fvee-dfind__count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fvee-diary .fvee-dfind__step { min-width: 2.75rem; padding: 0; border-radius: 0.55rem; border: 1px solid var(--color-border, #666); background: rgba(255, 255, 255, 0.07); color: inherit; }
+.fvee-diary :is(.fvee-dbar, .fvee-dhome, .fvee-dhere) :is(button, input):focus-visible { outline: 3px solid var(--fd-notes); outline-offset: 2px; }
+
+/* Schede delle sessioni (F) */
+.fvee-diary .fvee-dhome { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 2rem; font-family: var(--fd-font); font-size: calc(1.05rem * var(--fd-scale)); }
+.fvee-diary .fvee-dcards { display: flex; flex-direction: column; gap: 0.9rem; max-width: calc(52rem * var(--fd-scale)); margin-inline: auto; }
+.fvee-diary .fvee-dcard { background: var(--fd-paper-2); color: var(--fd-ink); border: 1px solid var(--fd-rule); border-radius: 0.75rem; padding: 0.9rem 1.1rem; }
+.fvee-diary .fvee-dcard.is-today { background: var(--fd-paper); border: 2px solid var(--fd-notes); }
+.fvee-diary .fvee-dcard__title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0 0 0.3rem; border: 0; font-family: var(--fd-head); font-size: 1.45em; }
+.fvee-diary .fvee-dcard__title > button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--fd-ink); font-family: var(--fd-head); font-size: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.fvee-diary .fvee-dcard__today { font-family: var(--fd-font); font-size: 0.6em; font-weight: 700; color: var(--fd-notes); }
+.fvee-diary .fvee-dcard__meta { margin: 0 0 0.35rem; color: var(--fd-ink-soft); }
+.fvee-diary .fvee-dcard__rem { margin: 0 0 0.5rem; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.fvee-diary .fvee-dcard__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fvee-diary .fvee-dchip { display: inline-flex; align-items: center; padding: 0 0.8rem; border-radius: 999px; border: 1px solid var(--fd-rule); background: var(--fd-paper); color: var(--fd-ink); font-weight: 600; }
+.fvee-diary .fvee-dchip--places { border-radius: 0.4rem; }
+.fvee-diary .fvee-dempty { max-width: calc(52rem * var(--fd-scale)); margin: 0.5rem auto; color: var(--color-text-secondary, #ccc); }
+.fvee-diary .fvee-dother { max-width: calc(52rem * var(--fd-scale)); margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.fvee-diary .fvee-dother > h3 { flex: 1 0 100%; margin: 0; border: 0; font-size: 1em; font-family: var(--fd-font); color: var(--color-text-primary, #eee); }
+.fvee-diary .fvee-dhere h3 { margin: 0.25rem 0 0; border: 0; font-size: 1em; font-family: var(--fd-font); color: var(--fd-ink); }
+.fvee-diary .fvee-dother__p { padding: 0 0.9rem; border-radius: 0.55rem; border: 1px solid var(--fd-rule); background: var(--fd-paper-2); color: var(--fd-ink); text-align: left; }
+
+/* NPC e Luoghi (G): galleria e scheda */
+.fvee-diary .fvee-dgallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(10rem * var(--fd-scale)), 1fr)); gap: 0.8rem; max-width: calc(60rem * var(--fd-scale)); margin-inline: auto; }
+.fvee-diary .fvee-dent { display: flex; flex-direction: column; align-items: stretch; gap: 0.3rem; padding: 0.6rem; border-radius: 0.75rem; border: 1px solid var(--fd-rule); background: var(--fd-paper-2); color: var(--fd-ink); text-align: left; }
+.fvee-diary .fvee-dent__pic { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 0.5rem; overflow: hidden; background: var(--fd-paper); font-family: var(--fd-head); font-size: 2.2em; color: var(--fd-ink-soft); }
+.fvee-diary .fvee-dent--npc .fvee-dent__pic { background: color-mix(in srgb, var(--fd-people) 14%, var(--fd-paper)); color: var(--fd-people); }
+.fvee-diary .fvee-dent--places .fvee-dent__pic { background: color-mix(in srgb, var(--fd-places) 14%, var(--fd-paper)); color: var(--fd-places); }
+.fvee-diary .fvee-dent__pic img { width: 100%; height: 100%; object-fit: cover; border: 0; }
+.fvee-diary .fvee-dent__name { display: flex; align-items: center; font-size: 1.05em; }
+.fvee-diary .fvee-dent__seen { font-size: 0.9em; color: var(--fd-ink-soft); }
+.fvee-diary .fvee-dent--new { flex-direction: row; gap: 0.4em; justify-content: center; align-items: center; min-height: 8rem; border-style: dashed; background: none; color: var(--color-text-primary, #eee); font-weight: 600; }
+.fvee-diary .fvee-ddetail { max-width: calc(46rem * var(--fd-scale)); margin-inline: auto; background: var(--fd-paper); color: var(--fd-ink); border: 1px solid var(--fd-rule); border-radius: 0.75rem; padding: 1rem 1.25rem 1.5rem; }
+.fvee-diary .fvee-ddetail .fvee-dbtn { background: var(--fd-paper-2); color: var(--fd-ink); border-color: var(--fd-rule); }
+.fvee-diary .fvee-ddetail__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 0.75rem 0; }
+.fvee-diary .fvee-ddetail__head h2 { display: flex; align-items: center; flex: 1 1 auto; margin: 0; border: 0; font-family: var(--fd-head); font-size: 1.8em; color: var(--fd-ink); }
+.fvee-diary .fvee-ddetail__pic { width: 6rem; height: 6rem; object-fit: cover; border-radius: 0.5rem; border: 1px solid var(--fd-rule); }
+.fvee-diary .fvee-ddetail h3 { margin: 1rem 0 0.4rem; border: 0; font-size: 1.05em; font-family: var(--fd-font); color: var(--fd-ink); }
+.fvee-diary .fvee-dseen__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.fvee-diary .fvee-dseen { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; width: 100%; padding: 0.55rem 0.8rem; border-radius: 0.5rem; border: 1px solid var(--fd-rule); background: var(--fd-paper-2); color: var(--fd-ink); text-align: left; white-space: normal; }
+.fvee-diary .fvee-dseen > span { color: var(--fd-ink-soft); }
+
+/* «In questa pagina» (E): a destra se c'è spazio, sotto il testo se è stretto */
+.fvee-diary .journal-entry-page.fvee-dhas-here .fvee-dhere {
+  margin: 1.5rem 0 0; padding: 0.9rem 1rem; border-radius: 0.6rem; border: 1px solid var(--fd-rule); background: var(--fd-paper-2);
+  color: var(--fd-ink); font-family: var(--fd-font); font-size: calc(1rem * var(--fd-scale)); display: flex; flex-direction: column; gap: 0.5rem;
+}
+.fvee-diary .fvee-dhere__title { margin: 0; border: 0; font-family: var(--fd-head); font-size: 1.3em; color: var(--fd-ink); }
+.fvee-diary .fvee-dhere__last:empty { display: none; }
+.fvee-diary .fvee-dhere__last .fvee-lasttime { margin: 0; }
+.fvee-diary .fvee-dhere__also { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.fvee-diary .fvee-dhere__none { margin: 0; color: var(--fd-ink-soft); }
+/* testo e riquadro affiancati solo se ci stanno tutti e due (lo spazio cresce con l'ingrandimento); se no il riquadro va sotto */
+.fvee-diary .journal-entry-page.text.fvee-dhas-here { max-width: calc(72rem * var(--fd-scale)); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1.75rem; }
+.fvee-diary .journal-entry-page.fvee-dhas-here > :not(.fvee-dhere, .edit-container) { flex: 999 1 calc(30rem * var(--fd-scale)); min-width: 0; }
+.fvee-diary .journal-entry-page.fvee-dhas-here > .fvee-dhere { flex: 1 1 calc(15rem * var(--fd-scale)); min-width: 0; position: sticky; top: 0.5rem; }
+
+/* Ricerca (R2): parole trovate nella pagina */
+.fvee-diary mark.fvee-dmark { background: #ffe27a; color: #1b1406; border-radius: 0.15em; padding: 0 0.05em; }
+.fvee-diary mark.fvee-dmark.is-current { background: #ff9d2e; outline: 2px solid #1b1406; }
+
+/* Alto contrasto */
+.fvee-diary.fvee-diary--hc .fvee-dtabs { background: #000; outline: 1px solid #fff; }
+.fvee-diary.fvee-diary--hc .fvee-dtab[aria-selected="true"] { background: #fff; color: #000; }
+.fvee-diary.fvee-diary--hc .fvee-dtab[aria-selected="true"] .fvee-dshape { color: #000; }
+.fvee-diary.fvee-diary--hc :is(.fvee-dcard, .fvee-dent, .fvee-ddetail, .fvee-dseen, .fvee-dchip, .fvee-dother__p, .fvee-dhere, .fvee-dbtn, .fvee-dbar__today, .fvee-dbar__back, .fvee-dfind__box, .fvee-dfind__step) { background: #000 !important; color: #fff !important; border: 2px solid #fff !important; }
+.fvee-diary.fvee-diary--hc mark.fvee-dmark { background: #ffff00; color: #000; }
+.fvee-diary.fvee-diary--hc mark.fvee-dmark.is-current { background: #00ffff; }
+
+.fvee-diary.fvee-diary--hc .fvee-dfind__q::placeholder { color: #ddd; opacity: 1; }

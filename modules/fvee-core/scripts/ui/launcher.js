@@ -51,6 +51,9 @@ function toggleMenu(btn) {
   menu.setAttribute("aria-label", game.i18n.localize("FVEE.Launcher.Menu"));
   const items = [
     ...(API.openSheet ? [{ icon: "fa-solid fa-id-card", label: "FVEE.Launcher.MySheet", run: () => callApi("openSheet") }] : []),
+    // v1.1.0: dal modulo Diario, se è attivo (così ci si arriva anche dal telefono, dove la barra laterale è nascosta)
+    ...(API.openDiary ? [{ icon: "fa-solid fa-book-open", label: "FVEE.Launcher.Diary", run: () => callApi("openDiary") }] : []),
+    ...(API.diaryQuickNote ? [{ icon: "fa-solid fa-feather-pointed", label: "FVEE.Launcher.QuickNote", run: () => callApi("diaryQuickNote") }] : []),
     { icon: "fa-solid fa-universal-access", label: "FVEE.Launcher.Preferences", run: () => QuickSettingsApp.open() }
   ];
   for (const it of items) {

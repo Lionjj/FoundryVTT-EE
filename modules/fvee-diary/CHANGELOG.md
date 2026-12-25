@@ -1,5 +1,14 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.1.0 — Diario a schede
+- **Si apre sulle sessioni**, dalla più recente: per ognuna presenti, «Da ricordare» e i nomi di NPC e Luoghi. Le altre pagine sono in «Altre pagine»; chi può scrivere ha «Nuova pagina» e «Sessione di oggi».
+- **Schede in alto:** Sessioni, NPC (cerchio viola), Luoghi (quadrato verde), Linea del tempo (rombo oro). L'indice di Foundry a sinistra sparisce.
+- **NPC e Luoghi come galleria** con ritratto o iniziale: aprendone uno vedi in quali sessioni compare, con la frase intorno al nome; «Apri la scheda» se puoi vederla; «＋ Nuovo» per aggiungerne uno.
+- **«In questa pagina»**: accanto alla sessione (sotto, se lo spazio non basta) la volta scorsa, chi e dove compare e in quali altre sessioni.
+- **Ricerca nella casella in alto**: filtra sessioni, NPC e Luoghi senza badare a maiuscole e accenti; dentro una pagina colora le parole trovate, «1 di 3» con ↑ ↓, Invio e Maiusc+Invio, Esc svuota.
+- Sul telefono il diario occupa tutto lo schermo; con il Core attivo il pulsante EE ha «Diario» e «Nota veloce».
+- **Preferenza per dispositivo «Diario a schede»** (accesa): spenta, il diario torna com'era. Cambia solo la vista: nessun dato nuovo nel mondo.
+
 ## 1.0.2 — Segue il nuovo Core
 - Con il Core della raccolta (`fvee-core`) attivo, il diario segue di nuovo alto contrasto, font leggibile e ingrandimento del giocatore (prima li leggeva dal vecchio modulo unico).
 

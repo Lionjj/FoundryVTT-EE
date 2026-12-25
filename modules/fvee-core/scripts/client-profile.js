@@ -40,6 +40,7 @@ export const ClientProfile = {
       diaryReadable: g("diaryReadable"),
       diaryLinks: g("diaryLinks"),
       diaryLastTime: g("diaryLastTime"),
+      diaryCards: g("diaryCards"),
       playerSearch: g("playerSearch"),
       showLauncher: g("showLauncher"),
       theme: g("theme"),

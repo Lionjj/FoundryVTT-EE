@@ -11,6 +11,7 @@
  * lo chiede al Master collegato con una query di Foundry; il Master lo crea una volta sola.
  */
 import { MODULE_ID, flag, hostPref } from "./constants.js";
+import { DiaryView } from "./diary-view.js";
 
 const QUERY = `${MODULE_ID}.diaryCreate`;
 const L = k => game.i18n.localize(k);
@@ -142,7 +143,7 @@ export function previousSession(page) {
 }
 
 /** Riquadro in cima alla pagina, solo in lettura (il testo salvato non cambia). */
-async function lastTimeBox(content, page) {
+export async function lastTimeBox(content, page) {
   content.querySelector(":scope > .fvee-lasttime")?.remove();
   const prev = previousSession(page);
   const items = prev && prev.testUserPermission?.(game.user, "OBSERVER") ? rememberHtml(prev.text?.content) : "";
@@ -195,6 +196,17 @@ export const Diary = {
   todayPage(journal = this.find()) {
     const key = dayKey();
     return journal?.pages.find(p => flag(p, "date") === key) ?? null;
+  },
+
+  /** v1.1.0 — «Diario» dal menu EE: apre «Riassunti» sulle schede delle sessioni (o com'è, se la vista a schede è spenta). */
+  async openHome() {
+    const journal = await this.ensure();
+    if (!journal) return null;
+    const sheet = journal.sheet;
+    if (sheet._fveeView) { sheet._fveeView.mode = "home"; sheet._fveeView.keepMode = true; }
+    await sheet.render({ force: true });
+    if (sheet._fveeView) { sheet._fveeView.mode = "home"; }
+    return journal;
   },
 
   /** «Sessione di oggi»: apre la pagina di oggi o la crea già pronta, poi la mostra nel Diario. */
@@ -284,7 +296,7 @@ export const Diary = {
   },
 
   /** Il diario «Riassunti» aperto: classe sul foglio e pagine segnate (solo se il giocatore lo vuole). */
-  styleSheet(app, element) {
+  styleSheet(app, element, context, options = {}) {
     const root = element instanceof HTMLElement ? element : app?.element;
     if (!root) return;
     const on = !!flag(app?.document, "diary") && game.settings.get(MODULE_ID, "diaryReadable") !== false;
@@ -300,11 +312,19 @@ export const Diary = {
       root._fveeDiaryRO.observe(root);
     }
     narrowCheck(root);
-    if (!on) { root.classList.remove("fvee-diary--narrow"); return; }
+    if (!on) { root.classList.remove("fvee-diary--narrow"); DiaryView.remove(root); return; }
+    const cards = game.settings.get(MODULE_ID, "diaryCards") !== false;
+    // v1.1.0 — sul telefono il diario a schede si apre a tutto schermo (solo la posizione della finestra)
+    if (cards && options.isFirstRender && narrowMq?.matches) {
+      const vv = window.visualViewport;
+      app.setPosition({ left: 0, top: 0, width: Math.round(vv?.width ?? window.innerWidth), height: Math.round(vv?.height ?? window.innerHeight) });
+    }
     for (const c of root.querySelectorAll(".journal-entry-page .journal-page-content")) decorateContent(c);
     // pagine fatte dal modulo (Linea del tempo, NPC, Luoghi): aspetto da indice
     for (const art of root.querySelectorAll(".journal-entry-page[data-page-id]")) art.classList.toggle("fvee-dindex", !!flag(app.document.pages.get(art.dataset.pageId), "index"));
     // «La volta scorsa» (preferenza del giocatore)
+    if (cards) { DiaryView.apply(app, root, options); return; }
+    DiaryView.remove(root);
     if (game.settings.get(MODULE_ID, "diaryLastTime") === false) return;
     for (const art of root.querySelectorAll(".journal-entry-page[data-page-id]")) {
       const page = app.document.pages.get(art.dataset.pageId);
@@ -321,7 +341,7 @@ export const Diary = {
     };
     Hooks.on("renderJournalDirectory", (app, element) => this.decorate(app, element));
     // Lettura più scorrevole del diario «Riassunti» (preferenza del giocatore, accesa di base)
-    Hooks.on("renderJournalEntrySheet", (app, element) => this.styleSheet(app, element));
+    Hooks.on("renderJournalEntrySheet", (app, element, context, options) => this.styleSheet(app, element, context, options));
     // Tasto per la nota veloce (nessun tasto di base: lo sceglie chi vuole, in Configura i comandi)
     game.keybindings.register(MODULE_ID, "diaryQuickNote", {
       name: "FVEE.Diary.QuickNoteKey", hint: "FVEE.Diary.QuickNoteKeyHint", editable: [],
