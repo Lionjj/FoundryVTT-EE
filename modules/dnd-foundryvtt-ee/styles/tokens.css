@@ -1,0 +1,35 @@
+/* ==========================================================================
+   D&D FoundryVTT-EE — Design tokens
+   Tutto è confinato in .fvee-app: nessuna regola tocca la UI core di Foundry.
+   La scala si applica con --fvee-scale (1 = 100%, 2.5 = 250%) sull'elemento radice;
+   all'interno si usano SOLO unità em, così ogni cosa cresce in proporzione.
+   ========================================================================== */
+.fvee-app {
+  --fvee-scale: 1;
+
+  /* Superfici e testo (contrasto testo/fondo ≥ 7:1, WCAG AAA) */
+  --fvee-surface: #1b1c22;
+  --fvee-surface-2: #262833;
+  --fvee-surface-3: #31343f;
+  --fvee-text: #f2f2f2;
+  --fvee-text-muted: #c9cbd3;
+  --fvee-border: #5a5e6c;
+
+  /* Semantici (sempre affiancati da icona + testo, mai solo colore) */
+  --fvee-accent: #7ab8ff;
+  --fvee-accent-text: #0b1220;
+  --fvee-ok: #6fdc8c;
+  --fvee-warn: #ffc857;
+  --fvee-danger: #ff7a7a;
+  --fvee-focus: #ffcf33;
+
+  /* Ritmo e dimensioni (in em → scalano con --fvee-scale) */
+  --fvee-gap: 0.75em;
+  --fvee-gap-lg: 1.25em;
+  --fvee-radius: 0.5em;
+  --fvee-target: 2.75em;          /* ≈ 44px al 100%: bersaglio minimo cliccabile */
+  --fvee-border-w: 0.0625em;
+  --fvee-line: 1.45;
+
+  --fvee-font: var(--font-primary, "Signika"), "Segoe UI", system-ui, sans-serif;
+}

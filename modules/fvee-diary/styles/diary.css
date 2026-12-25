@@ -1,0 +1,211 @@
+/* v0.64.0 — Diario «Riassunti» più leggibile (solo in lettura, solo per chi ha acceso «diaryReadable»).
+   Foglio chiaro e caldo con testo scuro (contrasto ≥ 10:1), righe non oltre ~68 caratteri, interlinea ampia,
+   sezioni con colore e icona, data/presenti in un riquadro, note veloci come linea del tempo.
+   Niente ombre pesanti, sfocature o animazioni (Il Golem di Ferro). */
+.fvee-diary {
+  --fd-scale: var(--fvee-diary-scale, 1);
+  --fd-paper: #fbf6ec;
+  --fd-paper-2: #f3ead8;
+  --fd-ink: #2a2118;
+  --fd-ink-soft: #5a4a3a;
+  --fd-rule: #e2d4b8;
+  --fd-places: #2f6b4f;    /* verde bosco */
+  --fd-people: #7a3f8f;    /* viola */
+  --fd-happened: #a2471e;  /* ruggine */
+  --fd-remember: #8a6a00;  /* oro scuro */
+  --fd-notes: #2c5d8a;     /* blu */
+  --fd-font: "Signika", "Segoe UI", system-ui, sans-serif;
+  --fd-head: "Modesto Condensed", "Signika", Georgia, serif;
+}
+.fvee-diary.fvee-diary--readable { --fd-font: "FVEE Readable", Verdana, Tahoma, sans-serif; --fd-head: var(--fd-font); }
+.fvee-diary.fvee-diary--hc {
+  --fd-paper: #000; --fd-paper-2: #000; --fd-ink: #fff; --fd-ink-soft: #fff; --fd-rule: #fff;
+  --fd-places: #00ff66; --fd-people: #ff9cff; --fd-happened: #ffb000; --fd-remember: #ffff00; --fd-notes: #7fd4ff;
+}
+
+/* La colonna delle pagine misura sé stessa: il foglio si adatta alla finestra, non allo schermo */
+.fvee-diary .journal-entry-pages { container: fvee-diary / inline-size; }
+
+/* Il foglio: largo quanto serve per leggere bene, centrato */
+.fvee-diary .journal-entry-page.text {
+  background: var(--fd-paper);
+  color: var(--fd-ink);
+  border: 1px solid var(--fd-rule);
+  border-radius: 0.75rem;
+  max-width: calc(46rem * var(--fd-scale));
+  margin: 0.75rem auto 1.5rem;
+  padding: 1.5rem clamp(1rem, 4cqi, 2.75rem) 2rem;
+}
+.fvee-diary .journal-entry-page.text .journal-page-header h1,
+.fvee-diary .journal-entry-page.text .journal-page-header h2,
+.fvee-diary .journal-entry-page.text .journal-page-header h3 {
+  font-family: var(--fd-head);
+  font-size: calc(2.1rem * var(--fd-scale));
+  line-height: 1.15;
+  color: var(--fd-ink) !important;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  border: none;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--fd-rule);
+  text-wrap: balance;
+}
+.fvee-diary .journal-page-content {
+  font-family: var(--fd-font);
+  font-size: calc(1.1rem * var(--fd-scale));
+  line-height: 1.7;
+  color: var(--fd-ink);
+  max-width: 68ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.fvee-diary .journal-page-content p { margin: 0 0 0.85em; text-wrap: pretty; }
+.fvee-diary .journal-page-content :is(ul, ol) { margin: 0 0 0.9em; padding-left: 1.4em; }
+.fvee-diary .journal-page-content li { margin-bottom: 0.35em; }
+.fvee-diary .journal-page-content li::marker { color: var(--fd-ink-soft); }
+.fvee-diary .journal-page-content a:not(.content-link) { color: var(--fd-notes); text-decoration: underline; text-underline-offset: 0.15em; }
+.fvee-diary .journal-page-content .content-link { font-size: 0.95em; }
+.fvee-diary .journal-page-content strong { color: var(--fd-ink); }
+
+/* Data e presenti: un riquadro in cima, etichette in maiuscoletto */
+.fvee-diary .journal-page-content .fvee-dmeta {
+  background: var(--fd-paper-2);
+  border-left: 4px solid var(--fd-rule);
+  margin: 0;
+  padding: 0.45em 0.9em;
+  color: var(--fd-ink-soft);
+}
+.fvee-diary .journal-page-content .fvee-dmeta:first-child { border-radius: 0.5rem 0.5rem 0 0; padding-top: 0.7em; }
+.fvee-diary .journal-page-content .fvee-dmeta + :not(.fvee-dmeta) { margin-top: 1.4em; }
+.fvee-diary .journal-page-content .fvee-dmeta:has(+ :not(.fvee-dmeta)) { border-radius: 0 0 0.5rem 0.5rem; padding-bottom: 0.7em; }
+.fvee-diary .journal-page-content .fvee-dmeta > strong:first-child {
+  font-variant: all-small-caps; letter-spacing: 0.06em; color: var(--fd-ink); margin-right: 0.25em;
+}
+
+/* Sezioni: titolo con icona e filo colorato; il testo sotto ha lo stesso filo leggero */
+.fvee-diary .journal-page-content h2.fvee-dsec,
+.fvee-diary .journal-page-content h3.fvee-dsec {
+  --fd-c: var(--fd-ink-soft);
+  display: flex; align-items: center; gap: 0.55em;
+  font-family: var(--fd-head);
+  font-size: 1.45em; line-height: 1.2;
+  color: var(--fd-c) !important;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+  border: none;
+  margin: 1.6em 0 0.6em;
+  padding: 0 0 0.3em;
+  border-bottom: 2px solid color-mix(in srgb, var(--fd-c) 35%, transparent);
+}
+.fvee-diary .journal-page-content .fvee-dsec::before {
+  font-family: var(--font-awesome, "Font Awesome 7 Pro"); font-weight: 900; -webkit-text-fill-color: currentColor;
+  display: inline-grid; place-items: center; flex: none;
+  width: 1.9em; height: 1.9em; border-radius: 50%;
+  font-size: 0.62em;
+  background: var(--fd-c); color: var(--fd-paper);
+  -webkit-text-fill-color: var(--fd-paper);
+  content: "\f02e";                                     /* segnalibro: sezione libera */
+}
+.fvee-diary .fvee-dsec--places   { --fd-c: var(--fd-places) !important; }
+.fvee-diary .fvee-dsec--people   { --fd-c: var(--fd-people) !important; }
+.fvee-diary .fvee-dsec--happened { --fd-c: var(--fd-happened) !important; }
+.fvee-diary .fvee-dsec--remember { --fd-c: var(--fd-remember) !important; }
+.fvee-diary .fvee-dsec--notes    { --fd-c: var(--fd-notes) !important; }
+.fvee-diary .fvee-dsec--places::before   { content: "\f3c5" !important; }  /* segnaposto */
+.fvee-diary .fvee-dsec--people::before   { content: "\f0c0" !important; }  /* persone */
+.fvee-diary .fvee-dsec--happened::before { content: "\f02d" !important; }  /* libro */
+.fvee-diary .fvee-dsec--remember::before { content: "\f005" !important; }  /* stella */
+.fvee-diary .fvee-dsec--notes::before    { content: "\f56b" !important; }  /* piuma */
+.fvee-diary .journal-page-content [class*="fvee-dbody--"] { padding-left: 0.9em; border-left: 3px solid transparent; }
+.fvee-diary .journal-page-content .fvee-dbody--places   { border-left-color: color-mix(in srgb, var(--fd-places) 30%, transparent); }
+.fvee-diary .journal-page-content .fvee-dbody--people   { border-left-color: color-mix(in srgb, var(--fd-people) 30%, transparent); }
+.fvee-diary .journal-page-content .fvee-dbody--happened { border-left-color: color-mix(in srgb, var(--fd-happened) 30%, transparent); }
+.fvee-diary .journal-page-content .fvee-dbody--remember {
+  border-left-color: var(--fd-remember);
+  background: color-mix(in srgb, var(--fd-remember) 9%, var(--fd-paper));
+  padding-block: 0.35em; border-radius: 0 0.4rem 0.4rem 0;
+}
+
+/* Note veloci: linea del tempo, ora in evidenza a sinistra */
+.fvee-diary .journal-page-content .fvee-dnote {
+  position: relative;
+  margin: 0; padding: 0.35em 0 0.55em 1.6em;
+  border-left: 2px solid color-mix(in srgb, var(--fd-notes) 45%, transparent);
+  margin-left: 0.45em;
+}
+.fvee-diary .journal-page-content .fvee-dnote::before {
+  content: ""; position: absolute; left: -0.42em; top: 0.85em;
+  width: 0.7em; height: 0.7em; border-radius: 50%;
+  background: var(--fd-notes); border: 2px solid var(--fd-paper);
+}
+.fvee-diary .journal-page-content .fvee-dnote > strong:first-child {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85em; font-weight: 700;
+  color: var(--fd-notes);
+  background: color-mix(in srgb, var(--fd-notes) 12%, var(--fd-paper));
+  border-radius: 999px; padding: 0.05em 0.6em; margin-right: 0.3em;
+}
+.fvee-diary.fvee-diary--hc .journal-page-content .fvee-dnote > strong:first-child { background: #000; outline: 1px solid var(--fd-notes); }
+
+/* Indice laterale del Diario: voci un po' più grandi e ariose */
+.fvee-diary .journal-sidebar .toc :is(.page-heading, .heading-link) { line-height: 1.45; }
+.fvee-diary .journal-sidebar .toc .page-title { font-size: calc(1rem * var(--fd-scale)); }
+
+/* Schermi stretti (telefono, finestra piccola): foglio a tutta larghezza, margini più piccoli */
+@container fvee-diary (max-width: 34rem) {
+  .fvee-diary .journal-entry-page.text { margin: 0.25rem 0 1rem; padding: 1rem 0.9rem 1.4rem; border-radius: 0.5rem; }
+  .fvee-diary .journal-page-content { font-size: calc(1.05rem * var(--fd-scale)); line-height: 1.65; }
+}
+/* Finestra stretta: indice sopra (alto al massimo un terzo), foglio sotto a tutta larghezza */
+.fvee-diary.fvee-diary--narrow { min-width: 0 !important; max-width: 100vw; }
+.fvee-diary.fvee-diary--narrow > .window-content { flex-direction: column; }
+.fvee-diary.fvee-diary--narrow > .window-content > .sidebar {
+  width: 100% !important; flex: 0 0 auto; max-height: 33%; overflow-y: auto;
+  border-right: none; border-bottom: 1px solid var(--color-border, #555);
+  background: #17130f;
+}
+.fvee-diary.fvee-diary--narrow > .window-content > .journal-entry-content { flex: 1 1 auto; min-height: 0; width: 100%; }
+
+@media print { .fvee-diary .journal-entry-page.text { border: none; } }
+
+/* v0.82.1 — collegamenti leggibili sulla carta: scritta scura su un'etichetta tenue, icona nel colore delle note */
+.fvee-diary .journal-page-content a.content-link,
+.fvee-diary .journal-page-content a.content-link.broken {
+  color: var(--fd-ink) !important; -webkit-text-fill-color: currentColor;
+  background: color-mix(in srgb, var(--fd-notes) 14%, var(--fd-paper)) !important;
+  border: 1px solid color-mix(in srgb, var(--fd-notes) 55%, var(--fd-paper)) !important;
+  border-radius: 0.35em; padding: 0.05em 0.4em; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.fvee-diary .journal-page-content a.content-link i { color: var(--fd-notes) !important; -webkit-text-fill-color: currentColor; margin-right: 0.25em; }
+.fvee-diary .journal-page-content a.content-link:hover, .fvee-diary .journal-page-content a.content-link:focus-visible {
+  background: color-mix(in srgb, var(--fd-notes) 28%, var(--fd-paper)) !important; outline: 2px solid var(--fd-notes); outline-offset: 1px;
+}
+.fvee-diary.fvee-diary--hc .journal-page-content a.content-link { background: #000 !important; color: #fff !important; border-color: #fff !important; }
+
+/* v0.84.0 — «La volta scorsa»: riquadro in cima alla sessione, nei colori di «Da ricordare» */
+.fvee-diary .journal-page-content .fvee-lasttime {
+  margin: 0 0 1.25rem; padding: 0.75rem 1rem; border-radius: 0.6rem;
+  border: 2px solid var(--fd-remember); background: color-mix(in srgb, var(--fd-remember) 10%, var(--fd-paper)); color: var(--fd-ink);
+}
+.fvee-diary .journal-page-content .fvee-lasttime__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.6em; margin: 0 0 0.4em; }
+.fvee-diary .journal-page-content .fvee-lasttime__head > i { color: var(--fd-remember); -webkit-text-fill-color: currentColor; }
+.fvee-diary .journal-page-content .fvee-lasttime__open {
+  margin-left: auto; flex: none; width: auto; min-height: 2.2em; padding: 0.2em 0.7em; font: inherit; font-size: 0.85em;
+  color: var(--fd-ink); background: var(--fd-paper); border: 1px solid var(--fd-remember); border-radius: 0.4em; cursor: pointer;
+  text-transform: none; letter-spacing: normal; font-weight: 600; line-height: 1.2; text-align: left; white-space: normal;
+}
+.fvee-diary .journal-page-content .fvee-lasttime__open:hover, .fvee-diary .journal-page-content .fvee-lasttime__open:focus-visible { outline: 2px solid var(--fd-remember); outline-offset: 1px; }
+.fvee-diary .journal-page-content .fvee-lasttime ul { margin: 0; }
+
+/* v0.85.0 — pagine indice (Linea del tempo, NPC, Luoghi): nota in piccolo, una scheda per sessione */
+.fvee-diary .fvee-dindex .journal-page-content > p:first-child em { font-size: 0.85em; color: var(--fd-ink-soft); }
+.fvee-diary .fvee-dindex .journal-page-content ol { list-style: none; padding: 0; margin: 0; }
+.fvee-diary .fvee-dindex .journal-page-content ol > li {
+  margin: 0 0 0.75rem; padding: 0.5rem 0.9rem; border-left: 4px solid var(--fd-remember);
+  background: var(--fd-paper-2); border-radius: 0 0.5rem 0.5rem 0;
+}
+.fvee-diary .fvee-dindex .journal-page-content ol > li > p { margin: 0.2em 0; }
+.fvee-diary .fvee-dindex .journal-page-content h3 { margin: 1rem 0 0.2rem; }

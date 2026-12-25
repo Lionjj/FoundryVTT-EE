@@ -1,0 +1,27 @@
+{{!-- v0.68.0 Filtri: tocco = includi (✓), di nuovo = escludi (✕), di nuovo = niente --}}
+{{#if showCr}}
+<details class="fvee-psearch__group" data-fold="cr" {{#if crOpen}}open{{/if}}>
+  <summary>{{localize "FVEE.PSearch.G.cr"}}</summary>
+  <div class="fvee-psearch__cr">
+    <label>{{localize "FVEE.PSearch.From"}} <input type="number" min="0" max="30" step="0.125" inputmode="decimal" data-cr="min" value="{{crMin}}"></label>
+    <label>{{localize "FVEE.PSearch.To"}} <input type="number" min="0" max="30" step="0.125" inputmode="decimal" data-cr="max" value="{{crMax}}"></label>
+  </div>
+</details>
+{{/if}}
+{{#each groups}}
+<details class="fvee-psearch__group" data-fold="{{key}}" {{#if open}}open{{/if}}>
+  <summary>{{label}}{{#if active}} <span class="fvee-count">{{active}}</span>{{/if}}</summary>
+  <ul class="fvee-psearch__vals">
+    {{#each items}}
+    <li><button type="button" class="fvee-psearch__val {{#if (eq state 1)}}is-inc{{/if}} {{#if (eq state -1)}}is-exc{{/if}}" data-action="psFacet" data-group="{{../key}}" data-value="{{v}}"
+        aria-pressed="{{#if state}}true{{else}}false{{/if}}" {{#unless (or n state)}}disabled{{/unless}}
+        aria-label="{{label}} ({{n}}){{#if (eq state 1)}} — {{localize "FVEE.PSearch.Included"}}{{/if}}{{#if (eq state -1)}} — {{localize "FVEE.PSearch.Excluded"}}{{/if}}">
+      <i class="fa-solid {{#if (eq state 1)}}fa-check{{else if (eq state -1)}}fa-xmark{{else}}fa-plus{{/if}}" inert></i>
+      <span class="fvee-psearch__vlabel">{{label}}</span> <span class="fvee-psearch__vn">{{n}}</span>
+    </button></li>
+    {{/each}}
+  </ul>
+</details>
+{{else}}
+{{#unless showCr}}<p class="fvee-hint">{{localize "FVEE.PSearch.NoFilters"}}</p>{{/unless}}
+{{/each}}

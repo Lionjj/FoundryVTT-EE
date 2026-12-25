@@ -1,0 +1,752 @@
+<div class="fvee-sheet__body">
+{{#if ecoTurn}}
+<div class="fvee-turnbanner {{#if ecoTurn.mine}}is-mine{{/if}}" role="status">
+  <i class="fa-solid {{#if ecoTurn.mine}}fa-hand-point-right{{else}}fa-hourglass-half{{/if}}" inert></i>
+  <span class="fvee-turnbanner__round">{{ecoTurn.roundLabel}}</span>
+  <span class="fvee-turnbanner__who">{{#if ecoTurn.mine}}<b class="fvee-turnbanner__name">{{localize "FVEE.Economy.ItsYourTurn"}}</b>{{else}}{{localize "FVEE.Turn.TurnOf"}} <b class="fvee-turnbanner__name">{{ecoTurn.who}}</b>{{/if}}</span>
+</div>
+{{/if}}
+<div class="fvee-sheet__layout">
+
+  {{!-- =====================================================================
+       COLONNA "IDENTITÀ": sempre visibile (a sinistra su schermi larghi)
+       ===================================================================== --}}
+  <aside class="fvee-sheet__side" aria-label="{{localize 'FVEE.Sheet.KeyStats'}}">
+
+    <header class="fvee-hero">
+      <div class="fvee-hero__portrait-wrap">
+        <img class="fvee-hero__portrait" src="{{v.img}}" alt="">
+        {{!-- v0.81.0: ispirazione = stella fissa sul ritratto (tocca per dare/togliere) + animazione della classe --}}
+        {{#if inspFx}}<span class="fvee-inspfx is-{{inspFx.anim}} {{#if inspFx.loop}}is-loop{{/if}}" aria-hidden="true">{{#each inspFx.icons}}<i class="{{this}} fvee-inspfx__i fvee-inspfx__i--{{@index}}" inert></i>{{/each}}</span>{{/if}}
+        {{#if d.isCharacter}}<button type="button" class="fvee-inspstar {{#if d.inspiration}}is-on{{/if}}" data-action="toggleInspiration"
+            aria-pressed="{{#if d.inspiration}}true{{else}}false{{/if}}" {{disabled (not canEdit)}}
+            aria-label="{{localize "FVEE.Sheet.Inspiration"}}: {{#if d.inspiration}}{{localize "FVEE.Sheet.InspirationOn"}}{{else}}{{localize "FVEE.Sheet.InspirationOff"}}{{/if}}"
+            data-tooltip="{{localize "FVEE.Sheet.Inspiration"}}: {{#if d.inspiration}}{{localize "FVEE.Sheet.InspirationOn"}}{{else}}{{localize "FVEE.Sheet.InspirationOff"}}{{/if}}"><i class="fa-{{#if d.inspiration}}solid{{else}}regular{{/if}} fa-star" inert></i></button>{{/if}}
+        {{#if d.level}}<span class="fvee-hero__level {{#if lvl.ready}}is-ready{{/if}}" tabindex="0" role="note" aria-label="{{localize 'FVEE.Sheet.Level'}} {{d.level}}{{#if lvl.xp}} · {{localize "FVEE.Level.Xp"}} {{lvl.xp.value}}{{#if lvl.xp.max}} / {{lvl.xp.max}}{{/if}}{{/if}}"
+          data-tooltip="{{localize 'FVEE.Sheet.Level'}} {{d.level}}{{#if lvl.xp}} · {{localize "FVEE.Level.Xp"}} {{lvl.xp.value}}{{#if lvl.xp.max}} / {{lvl.xp.max}}{{/if}}{{/if}}">{{d.level}}</span>{{/if}}
+      </div>
+      {{#if emblem}}<svg class="fvee-hero__emblem" viewBox="0 0 24 24" aria-hidden="true"><path d="{{emblem}}"></path></svg>{{/if}}
+      <div class="fvee-hero__text">
+        <h2 class="fvee-hero__name {{#if (gt v.name.length 18)}}is-long{{/if}}">{{v.name}}</h2>
+        {{#if v.subtitle}}<p class="fvee-hero__subtitle">{{v.subtitle}}</p>{{/if}}
+        <p class="fvee-hero__details fvee-detail-essential">
+          {{#if d.isCharacter}}
+            {{#if d.species}}<span>{{d.species}}</span>{{/if}}
+            {{#if d.background}}<span>{{d.background}}</span>{{/if}}
+          {{else}}
+            {{#if d.creatureType}}<span>{{d.creatureType}}</span>{{/if}}
+          {{/if}}
+        </p>
+      </div>
+    </header>
+
+    {{#if searchOn}}
+    {{!-- v0.67.0: ricerca veloce (incantesimi, oggetti, privilegi, regole…) --}}
+    <button type="button" class="fvee-btn fvee-sheet-search" data-action="openSearch">
+      <i class="fa-solid fa-magnifying-glass" inert></i> <span>{{localize "FVEE.PSearch.Button"}}</span>
+    </button>
+    {{/if}}
+
+    {{#if (and lvl (not lvl.atMax) (or lvl.ready (not lvl.xp)))}}
+    {{!-- v0.65.0: salire di livello sotto il ritratto. v0.80.0: solo quando si può (con i PE) o sempre a tappe; i PE nel suggerimento del livello --}}
+    <section class="fvee-levelup {{#if lvl.ready}}is-ready{{/if}}" aria-labelledby="{{appId}}-lvlbtn">
+      <button type="button" class="fvee-btn fvee-levelup__btn {{#if lvl.ready}}fvee-btn--primary{{/if}}" id="{{appId}}-lvlbtn" data-action="levelUp" {{disabled lvl.atMax}}
+              {{#if lvl.ready}}aria-describedby="{{appId}}-lvlready"{{/if}}>
+        <i class="fa-solid fa-angles-up" inert></i>
+        <span>{{#if lvl.atMax}}{{localize "FVEE.Level.AtMaxShort"}}{{else}}{{localize "FVEE.Level.Up" n=lvl.next}}{{/if}}</span>
+      </button>
+      {{#if lvl.ready}}<p class="fvee-levelup__ready" id="{{appId}}-lvlready" role="status"><i class="fa-solid fa-star" inert></i> {{localize "FVEE.Level.Ready" n=lvl.next}}</p>{{/if}}
+    </section>
+    {{/if}}
+
+    {{!-- Punti ferita --}}
+    <section class="fvee-card fvee-hp fvee-vital fvee-hp--{{v.hp.state}}" aria-labelledby="{{appId}}-hp">
+      <div class="fvee-hp__top">
+        <h3 id="{{appId}}-hp" class="fvee-section-title"><i class="fa-solid fa-heart" inert></i> {{localize "FVEE.Sheet.HitPoints"}}</h3>
+        <p class="fvee-hp__numbers">
+          <span class="fvee-big">{{v.hp.value}}</span><span class="fvee-hp__sep">/</span><span class="fvee-hp__max">{{v.hp.max}}</span>
+        </p>
+      </div>
+      <div class="fvee-hp__barwrap {{#if v.hp.temp}}has-temp{{/if}}">
+        <div class="fvee-bar {{#if v.hp.temp}}has-temp{{/if}}" role="meter" aria-valuemin="0" aria-valuemax="{{v.hp.max}}" aria-valuenow="{{v.hp.value}}"
+             aria-label="{{localize 'FVEE.Sheet.HitPoints'}}">
+          <div class="fvee-bar__fill" style="width: {{v.hp.pct}}%"></div>
+        </div>
+        {{!-- v0.80.3: scudo dei PF temporanei, appoggiato sotto la barra come se la proteggesse --}}
+        {{#if canEdit}}
+        <button type="button" class="fvee-hp__shield {{#if v.hp.temp}}is-on{{/if}}" data-action="tempOpen" aria-expanded="false" data-tooltip-direction="UP"
+                aria-label="{{#if v.hp.temp}}{{localize "FVEE.Sheet.TempShieldOn" n=v.hp.temp}}{{else}}{{localize "FVEE.Sheet.TempShieldOff"}}{{/if}}"
+                data-tooltip="{{#if v.hp.temp}}{{localize "FVEE.Sheet.TempShieldOn" n=v.hp.temp}}{{else}}{{localize "FVEE.Sheet.TempShieldOff"}}{{/if}}">
+          <i class="fa-solid fa-shield" inert></i>{{#if v.hp.temp}}<b class="fvee-hp__shieldnum" inert>{{v.hp.temp}}</b>{{else}}<i class="fa-solid fa-plus fvee-hp__shieldplus" inert></i>{{/if}}
+        </button>
+        {{else if v.hp.temp}}
+        <span class="fvee-hp__shield is-on" role="img" aria-label="{{localize "FVEE.Sheet.TempShieldOn" n=v.hp.temp}}"><i class="fa-solid fa-shield" inert></i><b class="fvee-hp__shieldnum" inert>{{v.hp.temp}}</b></span>
+        {{/if}}
+      </div>
+      {{#if canEdit}}
+      <div class="fvee-hp__controls">
+        <p class="fvee-hp__tempask" id="{{appId}}-tempask"><i class="fa-solid fa-shield" inert></i> {{localize "FVEE.Sheet.TempAsk"}}</p>
+        <button type="button" class="fvee-btn fvee-btn--danger fvee-hp__dmg" data-action="damage"><i class="fa-solid fa-heart-crack" inert></i> {{localize "FVEE.Sheet.Damage"}}</button>
+        <button type="button" class="fvee-btn fvee-hp__tempcancel" data-action="tempOpen"><i class="fa-solid fa-xmark" inert></i> {{localize "FVEE.Sheet.TempCancel"}}</button>
+        <label class="fvee-visually-hidden" for="{{appId}}-hpAmount">{{localize "FVEE.Sheet.Amount"}}</label>
+        <input type="number" id="{{appId}}-hpAmount" name="hpAmount" value="1" min="1" inputmode="numeric" class="fvee-hp__amount">
+        <button type="button" class="fvee-btn fvee-btn--ok fvee-hp__heal" data-action="heal"><span class="fvee-hp__healtxt"><i class="fa-solid fa-heart-circle-plus" inert></i> {{localize "FVEE.Sheet.Heal"}}</span><span class="fvee-hp__protecttxt"><i class="fa-solid fa-shield" inert></i> {{localize "FVEE.Sheet.TempApply"}}</span></button>
+      </div>
+      {{/if}}
+      {{#if v.death}}
+      <div class="fvee-death">
+        <p><strong>{{localize "FVEE.Sheet.DeathSaves"}}</strong>: ✔ {{v.death.success}}/3 · ✖ {{v.death.failure}}/3</p>
+        <button type="button" class="fvee-btn fvee-btn--primary" data-action="rollDeath" {{disabled (not canEdit)}}>
+          <i class="fa-solid fa-skull" inert></i> {{localize "FVEE.Sheet.RollDeath"}}
+        </button>
+      </div>
+      {{/if}}
+      {{!-- Stato: condizioni, ispirazione, indebolimento, valori passivi (dentro la scheda Vitalità) --}}
+      <div class="fvee-vital__status" role="group" aria-labelledby="{{appId}}-status">
+        <h4 id="{{appId}}-status" class="fvee-vital__sub"><i class="fa-solid fa-heart-pulse" inert></i> {{localize "FVEE.Sheet.Status"}}</h4>
+
+        {{#if v.conditions.length}}
+        <ul class="fvee-conditions" aria-label="{{localize 'FVEE.Sheet.Conditions'}}">
+          {{#each v.conditions}}<li class="fvee-condition"><img src="{{img}}" alt=""> {{label}}</li>{{/each}}
+        </ul>
+        {{/if}}
+
+        {{#if cover}}
+        <div class="fvee-cover" role="group" aria-labelledby="{{appId}}-cover">
+          <span id="{{appId}}-cover" class="fvee-cover__label"><i class="fa-solid fa-shield-halved" inert></i> {{localize "FVEE.Cover.Title"}}
+            <span class="fvee-info" tabindex="0" role="note" aria-label="{{localize "FVEE.Cover.Hint"}}" data-tooltip="{{localize "FVEE.Cover.Hint"}}"><i class="fa-solid fa-circle-info" inert></i></span></span>
+          <div class="fvee-cover__btns">
+            {{#each cover}}<button type="button" class="fvee-cover__btn {{#if on}}is-on{{/if}}" data-action="coverSet" data-cover="{{id}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"{{#if aria}} aria-label="{{aria}}"{{/if}}>{{label}}</button>{{/each}}
+          </div>
+        </div>
+        {{/if}}
+
+        {{!-- Indebolimento: tracciato a segmenti numerati (clic = imposta il livello) --}}
+        <div class="fvee-exh fvee-exh--{{d.exh.state}} fvee-detail-essential">
+          <div class="fvee-exh__head">
+            <span class="fvee-exh__label"><i class="fa-solid fa-face-tired" inert></i> {{localize "FVEE.Sheet.Exhaustion"}}</span>
+            <span class="fvee-exh__value">{{#if d.exhaustion}}{{localize "FVEE.Sheet.Level"}} <strong>{{d.exhaustion}}</strong> / {{d.exhaustionMax}}{{else}}{{localize "FVEE.Sheet.ExhaustionNone"}}{{/if}}</span>
+            {{#unless d.exhaustion}}{{#if @root.canEdit}}<button type="button" class="fvee-btn fvee-btn--icon fvee-exh__add" data-action="setExhaustion" data-level="1"
+              aria-label="{{localize "FVEE.Sheet.ExhaustionAdd"}}" data-tooltip="{{localize "FVEE.Sheet.ExhaustionAdd"}}"><i class="fa-solid fa-plus" inert></i></button>{{/if}}{{/unless}}
+          </div>
+          {{#if d.exhaustion}}
+          <div class="fvee-exh__track" role="group" aria-label="{{localize 'FVEE.Sheet.Exhaustion'}}">
+            {{#each d.exh.levels}}
+            <button type="button" class="fvee-exh__seg {{#if filled}}is-on{{/if}} {{#if current}}is-current{{/if}}"
+                    data-action="setExhaustion" data-level="{{level}}" aria-pressed="{{#if filled}}true{{else}}false{{/if}}"
+                    aria-label="{{label}}" data-tooltip="{{label}}" {{disabled (not @root.canEdit)}}>{{level}}</button>
+            {{/each}}
+          </div>
+          {{/if}}
+          {{#if d.exh.effect}}<p class="fvee-exh__effect">{{d.exh.effect}}</p>{{/if}}
+        </div>
+
+      </div>
+      {{#if (and isCharacter canEdit)}}
+      <div class="fvee-hp__rest" role="group" aria-label="{{localize "FVEE.Sheet.Rest"}}">
+        <button type="button" class="fvee-btn" data-action="shortRest"><i class="fa-solid fa-mug-hot" inert></i> {{localize "FVEE.Sheet.ShortRest"}}</button>
+        <button type="button" class="fvee-btn" data-action="longRest"><i class="fa-solid fa-bed" inert></i> {{localize "FVEE.Sheet.LongRest"}}</button>
+      </div>
+      {{/if}}
+    </section>
+
+    {{!-- CA, velocità, iniziativa, competenza --}}
+    <ul class="fvee-stats" aria-label="{{localize 'FVEE.Sheet.KeyStats'}}">
+      <li class="fvee-stat"><i class="fa-solid fa-shield" inert></i><span class="fvee-stat__label">{{localize "FVEE.Sheet.AC"}}</span><span class="fvee-stat__value">{{v.ac}}</span></li>
+      <li class="fvee-stat"><i class="fa-solid fa-person-running" inert></i><span class="fvee-stat__label">{{localize "FVEE.Sheet.Speed"}}</span><span class="fvee-stat__value">{{v.speed.value}}<small> {{v.speed.unit}}</small></span></li>
+      <li class="fvee-stat">
+        <button type="button" class="fvee-stat__btn" data-action="rollInit" {{disabled (not canEdit)}}>
+          <i class="fa-solid fa-bolt" inert></i><span class="fvee-stat__label">{{localize "FVEE.Sheet.Initiative"}}</span><span class="fvee-stat__value">{{v.init}}</span>
+        </button>
+      </li>
+    </ul>
+    {{#if v.speed.others.length}}
+    <p class="fvee-hint fvee-detail-full">{{#each v.speed.others}}{{label}} {{value}} {{unit}}{{#unless @last}} · {{/unless}}{{/each}}</p>
+    {{/if}}
+
+  </aside>
+
+  {{!-- =====================================================================
+       COLONNA PRINCIPALE A SCHEDE
+       ===================================================================== --}}
+  <div class="fvee-sheet__main">
+    <nav class="fvee-tabs" role="tablist" aria-label="{{localize 'FVEE.Sheet.Sections'}}">
+      {{#each tabs}}
+      <button type="button" role="tab" class="fvee-tab {{#if (eq id @root.tab)}}is-active{{/if}}" id="{{@root.appId}}-tab-{{id}}"
+              aria-controls="{{@root.appId}}-panel-{{id}}" aria-selected="{{#if (eq id @root.tab)}}true{{else}}false{{/if}}"
+              tabindex="{{#if (eq id @root.tab)}}0{{else}}-1{{/if}}" data-action="selectTab" data-tab="{{id}}" data-tooltip="{{localize label}}">
+        <i class="{{icon}}" inert></i><span class="fvee-tab__label">{{localize label}}</span>
+      </button>
+      {{/each}}
+    </nav>
+
+    <div class="fvee-rollbanner" role="status" aria-live="polite" hidden></div>
+
+    {{!-- ---------------- COMBATTIMENTO ---------------- --}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-combat" aria-labelledby="{{appId}}-tab-combat" data-tab="combat" {{#unless (eq tab "combat")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        {{#if conc}}<div class="fvee-panel--wide">{{> "modules/dnd-foundryvtt-ee/templates/partials/concentration.hbs" conc=conc}}</div>{{/if}}
+        {{!-- «Il tuo turno»: gettoni (filtrano la lista) + bersaglio + cosa posso fare + preparare / fine turno --}}
+        <section class="fvee-panel fvee-panel--wide fvee-turn {{#if ecoMyTurn}}is-my-turn{{/if}}" data-section="combat.turn" {{#if ready.releasing}}data-force-open{{/if}}
+          data-peek="{{#if eco}}{{#each eco.slots}}{{#unless @first}} · {{/unless}}{{localize label}} {{left}}/{{max}}{{/each}} · {{eco.move.left}} {{eco.move.unit}}{{/if}}{{#if targetName}} · {{localize "FVEE.Target.Title"}}: {{targetName}}{{/if}}{{#if ready}} · {{localize "FVEE.Ready.Title"}}: {{ready.name}}{{/if}}">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-hand-fist" inert></i> {{#if eco}}{{localize "FVEE.Turn.Title"}}{{else}}{{localize "FVEE.Sheet.Actions"}}{{/if}}
+</h3>
+          {{#if eco}}
+          <div class="fvee-turn__eco">
+            {{> "modules/dnd-foundryvtt-ee/templates/partials/economy.hbs" eco=eco edit=false compact=false pick=true filterKey=actFilter undoMove=ecoCanUndo}}
+            <details class="fvee-help">
+              <summary aria-label="{{localize "FVEE.Turn.Help"}}" data-tooltip="{{localize "FVEE.Turn.Help"}}"><i class="fa-solid fa-circle-question" inert></i></summary>
+              <p class="fvee-hint">{{localize "FVEE.Economy.SheetHint"}}</p>
+            </details>
+          </div>
+          {{/if}}
+          {{#if radial.invite}}
+          <div class="fvee-radial-invite" role="note">
+            <button type="button" class="fvee-btn fvee-radial-invite__try" data-action="radialEnable"><i class="fa-solid fa-dharmachakra" inert></i> {{localize "FVEE.Radial.Invite"}}</button>
+            <button type="button" class="fvee-btn fvee-btn--icon fvee-radial-invite__x" data-action="radialDismiss" aria-label="{{localize "FVEE.Radial.InviteNever"}}" data-tooltip="{{localize "FVEE.Radial.InviteNever"}}"><i class="fa-solid fa-xmark" inert></i></button>
+          </div>
+          {{/if}}
+          {{#if targets.length}}
+          <div class="fvee-tgtline {{#if targetName}}is-set{{/if}}">
+            <i class="fa-solid fa-crosshairs fvee-tgtline__ico" inert></i>
+            <span class="fvee-tgtline__text">{{localize "FVEE.Target.Title"}}:
+              {{#if targetName}}<b>{{targetName}}</b>{{#if targetDist}} · {{targetDist}}{{/if}}{{#if targetCover}} · <span class="fvee-cover-tag"><i class="fa-solid fa-shield-halved" inert></i> {{targetCover}}</span>{{/if}}{{else}}<span class="fvee-tgtline__none">{{localize "FVEE.Target.None"}}</span>{{/if}}</span>
+            <button type="button" class="fvee-btn fvee-tgtline__btn" data-action="targetList" aria-expanded="{{#if targetListOpen}}true{{else}}false{{/if}}" aria-controls="{{appId}}-tgtlist">
+              {{#if targetListOpen}}{{localize "FVEE.Target.Close"}}{{else if targetName}}{{localize "FVEE.Target.Change"}}{{else}}{{localize "FVEE.Target.Choose"}}{{/if}}</button>
+          </div>
+          {{#if targetListOpen}}
+          <div class="fvee-tgt" id="{{appId}}-tgtlist">
+            <span class="fvee-info fvee-tgt__info" tabindex="0" role="note" aria-label="{{localize "FVEE.Target.Hint"}}" data-tooltip="{{localize "FVEE.Target.Hint"}}"><i class="fa-solid fa-circle-info" inert></i></span>
+          {{#if targetCoverTotal}}<p class="fvee-warn" role="status"><i class="fa-solid fa-ban" inert></i> {{localize "FVEE.Cover.TotalWarn"}}</p>{{/if}}
+          {{#if targetAlly}}<p class="fvee-warn" role="status"><i class="fa-solid fa-handshake" inert></i> {{localize "FVEE.Target.AllyWarn"}}</p>{{/if}}
+          {{#each targets}}
+          <h4 class="fvee-tgt__group is-{{key}}">{{localize label}}</h4>
+          <ul class="fvee-tgt__list">
+            {{#each rows}}
+            <li><button type="button" class="fvee-tgt__row {{#if on}}is-on{{/if}} {{#unless seen}}is-unseen{{/unless}}" data-action="pickTarget" data-token-id="{{tokenId}}"
+                aria-pressed="{{#if on}}true{{else}}false{{/if}}" {{#unless canTarget}}disabled{{/unless}}>
+              <img src="{{img}}" alt="" width="36" height="36" loading="lazy">
+              <span class="fvee-tgt__name">{{name}}
+                <small>{{#if seen}}<i class="fa-solid fa-eye" inert></i> {{localize "FVEE.Target.Visible"}}{{else}}<i class="fa-solid fa-eye-slash" inert></i> {{localize why}}{{/if}}{{#if distText}} · {{distText}}{{/if}}{{#if cover}} · <i class="fa-solid fa-shield-halved" inert></i> {{cover}}{{/if}}</small></span>
+              <span class="fvee-tgt__mark">{{#if on}}<i class="fa-solid fa-bullseye" inert></i> {{localize "FVEE.Target.Chosen"}}{{else}}{{localize "FVEE.Target.Choose"}}{{/if}}</span>
+            </button></li>
+            {{/each}}
+          </ul>
+          {{/each}}
+          </div>
+          {{/if}}
+          {{/if}}
+          {{#if actFilter}}
+          <p class="fvee-actfilter__now">{{localize "FVEE.Economy.OnlyShowing"}} <b>{{localize actFilterLabel}}</b>
+            <button type="button" class="fvee-btn" data-action="actFilter" data-key="">{{localize "FVEE.Monster.ShowAll"}}</button></p>
+          {{/if}}
+          {{#each actionGroups}}{{#if shown}}
+          <details class="fvee-group fvee-group--{{key}} fvee-actgroup {{#if notNow}}is-notnow{{/if}}" data-fold="combat.grp.{{key}}" {{#if notNow}}data-notnow="{{key}}"{{/if}} {{#if open}}open{{/if}}>
+            <summary class="fvee-group__title fvee-actgroup__head"><svg class="fvee-shape" viewBox="0 0 24 24" aria-hidden="true"><path d="{{shape}}"></path></svg> {{localize label}} <span class="fvee-count">{{entries.length}}</span>
+              {{#if notNow}}<span class="fvee-group__hint">{{localize "FVEE.Turn.Later"}}</span>{{else if (and (eq key "action") @root.ecoAttackNote)}}<span class="fvee-attacknote" role="status"><i class="fa-solid fa-khanda" inert></i> {{@root.ecoAttackNote}}</span>{{else}}{{#with (lookup @root.ecoBlockNote key) as |why|}}<span class="fvee-blocked"><i class="fa-solid fa-ban" inert></i> {{why}}</span>{{else}}{{#if hint}}<span class="fvee-group__info" data-tooltip="{{localize hint}}"><i class="fa-solid fa-circle-info" inert></i><span class="fvee-sr">{{localize hint}}</span></span>{{/if}}{{/with}}{{/if}}
+              <i class="fa-solid fa-chevron-down fvee-actgroup__chev" inert></i></summary>
+            {{#each parts}}
+            {{#if ../divided}}<h5 class="fvee-actgroup__kind">{{localize label}} <span class="fvee-count">{{entries.length}}</span></h5>{{/if}}
+            <ul class="fvee-actions-list">
+              {{#each entries}}{{> "modules/dnd-foundryvtt-ee/templates/partials/action-row.hbs" entry=this canEdit=@root.canEdit blocked=(lookup @root.ecoBlock ../../key) isGM=@root.isGM}}{{/each}}
+            </ul>
+            {{/each}}
+          </details>
+          {{/if}}{{else}}{{#unless actFilterEmpty}}
+          <p class="fvee-empty">{{localize "FVEE.Sheet.NoActions"}}</p>
+          {{/unless}}{{/each}}
+          {{#if actFilterEmpty}}<p class="fvee-empty">{{localize actFilterEmptyText}}</p>{{/if}}
+          {{#if eco}}
+          <div class="fvee-turn__foot">
+          {{#if ready}}
+          <div class="fvee-ready {{#if ready.releasing}}is-release{{/if}}" role="status" aria-live="polite">
+            <p class="fvee-ready__what"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.Title"}}: <b>{{ready.name}}</b></p>
+            {{#if ready.spell}}<p class="fvee-ready__spell"><i class="fa-solid fa-brain" inert></i> {{#if ready.spell.level}}{{localize "FVEE.Ready.SpellSlotCap"}} {{ready.spell.level}} {{localize "FVEE.Ready.SpellSpent"}} · {{/if}}{{localize "FVEE.Ready.SpellHold"}}</p>{{/if}}
+            {{#if ready.releasing}}
+            <p>{{localize "FVEE.Ready.SheetNow"}}</p>
+            <div class="fvee-ready__btns">
+              {{#with releaseEntry}}<button type="button" class="fvee-btn fvee-btn--primary" data-action="{{#if activityId}}useActivity{{else}}useItem{{/if}}" data-item-id="{{itemId}}" data-activity-id="{{activityId}}">
+                <i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.Sheet.Use"}}: {{name}}</button>{{/with}}
+              <button type="button" class="fvee-btn" data-action="readyNotNow">{{localize "FVEE.Ready.NotNow"}}</button>
+              <button type="button" class="fvee-btn" data-action="readyDrop">{{localize "FVEE.Ready.Drop"}}</button>
+            </div>
+            {{else}}
+            <p>{{#if ready.canRelease}}{{localize "FVEE.Ready.SheetHint"}}{{else}}<span class="fvee-blocked"><i class="fa-solid fa-ban" inert></i> {{localize "FVEE.Ready.NoReaction"}}</span>{{/if}}</p>
+            <div class="fvee-ready__btns">
+              <button type="button" class="fvee-btn fvee-btn--primary" data-action="readyRelease" {{#unless ready.canRelease}}disabled{{/unless}}><i class="fa-solid fa-bolt" inert></i> {{localize "FVEE.Ready.Release"}}</button>
+              <button type="button" class="fvee-btn" data-action="readyDrop">{{localize "FVEE.Ready.Drop"}}</button>
+            </div>
+            {{/if}}
+          </div>
+          {{else if readyCan}}
+            {{#if readyPicking}}
+            <p class="fvee-ready is-pick" role="status"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.SheetPick"}} {{#if spells.levels.length}}{{localize "FVEE.Ready.SheetPickSpells"}}{{/if}}
+              <button type="button" class="fvee-btn" data-action="readyPick">{{localize "FVEE.Ready.Cancel"}}</button></p>
+            {{else}}
+            <button type="button" class="fvee-btn fvee-ready__start" data-action="readyPick" aria-pressed="false"><i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.SheetStart"}}</button>
+            {{/if}}
+          {{/if}}
+          {{#if ecoCanEndTurn}}
+          <button type="button" class="fvee-btn fvee-endturn" data-action="endTurn">
+            <i class="fa-solid fa-flag-checkered" inert></i> <span class="fvee-endturn__label">{{localize "FVEE.Economy.EndTurn"}}</span></button>
+          {{/if}}
+          </div>
+          {{/if}}
+        </section>
+        {{#if effects.length}}
+        <section class="fvee-panel fvee-detail-essential" data-section="combat.effects" data-peek="{{#each effects}}{{#unless disabled}}{{name}} {{/unless}}{{/each}}">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-bolt-lightning" inert></i> {{localize "FVEE.Sheet.Effects"}}</h3>
+          <ul class="fvee-plainlist">
+            {{#each effects}}
+            <li class="fvee-plainlist__row {{#if disabled}}is-off fvee-detail-full{{/if}}">
+              <img class="fvee-action__img" src="{{img}}" alt="" loading="lazy">
+              <span class="fvee-action__name">{{name}}
+                {{#if source}}<small class="fvee-detail-full"> · {{source}}</small>{{/if}}
+                {{#if duration}}<small> · {{duration}}</small>{{/if}}
+              </span>
+              {{#if suppressed}}<span class="fvee-chip">{{localize "FVEE.Sheet.Suppressed"}}</span>{{/if}}
+              <button type="button" class="fvee-toggle {{#unless disabled}}is-on{{/unless}}" data-action="toggleEffect" data-uuid="{{uuid}}"
+                      aria-pressed="{{#if disabled}}false{{else}}true{{/if}}" {{disabled (not @root.canEdit)}}>
+                {{#if disabled}}<i class="fa-regular fa-circle" inert></i> {{localize "FVEE.Sheet.Off"}}{{else}}<i class="fa-solid fa-circle-check" inert></i> {{localize "FVEE.Sheet.On"}}{{/if}}
+              </button>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{/if}}
+
+        {{#if abilities.length}}
+        <section class="fvee-panel fvee-qsaves" data-section="combat.saves" data-peek="{{#each abilities}}{{abbr}} {{save}} {{/each}}">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-shield-heart" inert></i> {{localize "FVEE.Sheet.QuickSaves"}}</h3>
+          <ul class="fvee-qsaves__list">
+            {{#each abilities}}
+            <li><button type="button" class="fvee-btn fvee-qsave {{#if saveProficient}}is-proficient{{/if}}" data-action="rollSave" data-ability="{{key}}" {{disabled (not @root.canEdit)}}
+                aria-label="{{localize "FVEE.Sheet.QuickSaveAria" ability=label value=save}}{{#if saveProficient}}, {{localize "FVEE.Sheet.Proficient"}}{{/if}}">
+              <span class="fvee-qsave__abbr">{{abbr}}</span><strong class="fvee-qsave__val">{{save}}</strong>{{#if saveProficient}}<i class="fa-solid fa-circle-check fvee-qsave__prof" inert></i>{{/if}}
+            </button></li>
+            {{/each}}
+          </ul>
+        </section>
+        {{/if}}
+
+        {{#if (or resources.list.length resources.hitDice d.legres)}}
+        <section class="fvee-panel" data-section="combat.resources" data-peek="{{#each resources.list}}{{#unless @first}} · {{/unless}}{{name}} {{uses.value}}/{{uses.max}}{{/each}}">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-battery-half" inert></i> {{localize "FVEE.Sheet.Resources"}}</h3>
+          <ul class="fvee-resources">
+            {{#each resources.list}}
+            <li class="fvee-resource">
+<button type="button" class="fvee-open" data-action="showItem" data-item-id="{{itemId}}" data-tooltip="{{localize 'FVEE.Detail.WhatDoes'}}">
+      <img class="fvee-action__img" src="{{img}}" alt="" loading="lazy">
+      <span class="fvee-action__name">{{name}}</span>
+      <i class="fa-solid fa-circle-info fvee-open__info" inert></i>
+    </button>
+              <span class="fvee-uses">
+                {{#if uses.pips}}{{#each uses.pips}}<span class="fvee-pip {{#if this}}is-full{{/if}}" aria-hidden="true"></span>{{/each}}{{/if}}
+                <span class="fvee-uses__num">{{uses.value}}/{{uses.max}}</span>
+              </span>
+            </li>
+            {{/each}}
+            {{#if d.legres}}
+            <li class="fvee-resource">
+              <i class="fa-solid fa-crown fvee-resource__icon" inert></i>
+              <span class="fvee-resource__name">{{localize "FVEE.Sheet.LegendaryResistances"}}</span>
+              <span class="fvee-uses"><span class="fvee-uses__num">{{d.legres.value}}/{{d.legres.max}}</span></span>
+            </li>
+            {{/if}}
+            {{#if resources.hitDice}}
+            <li class="fvee-resource">
+              <i class="fa-solid fa-dice-d10 fvee-resource__icon" inert></i>
+              <span class="fvee-resource__name">{{localize "FVEE.Sheet.HitDice"}}</span>
+              <span class="fvee-uses"><span class="fvee-uses__num">{{resources.hitDice.value}}/{{resources.hitDice.max}}</span></span>
+            </li>
+            {{/if}}
+          </ul>
+        </section>
+        {{/if}}
+
+
+        {{#if lastRoll}}
+        <details class="fvee-panel fvee-panel--wide fvee-lastmini" aria-live="polite">
+          {{#with lastRoll}}
+          <summary class="fvee-lastmini__sum {{#if outcome}}is-{{outcome}}{{/if}}">
+            <i class="fa-solid fa-dice-d20 fvee-lastmini__ico" inert></i>
+            <span class="fvee-lastmini__label">{{localize "FVEE.Rolls.LastShort"}}:</span>
+            <b class="fvee-lastmini__total">{{total}}</b>
+            <span class="fvee-lastmini__what">{{typeLabel}} · {{what}}{{#if vs}} → {{vs.name}}{{/if}}{{#if crit}} · <strong>{{localize "FVEE.Rolls.Crit"}}</strong>{{/if}}{{#if fumble}} · <strong>{{localize "FVEE.Rolls.Fumble"}}</strong>{{/if}}</span>
+            {{#if outcome}}<span class="fvee-lastmini__out is-{{outcome}}"><i class="fa-solid {{#if (eq outcome "ok")}}fa-check{{else}}fa-xmark{{/if}}" inert></i> {{outcomeLabel}}</span>{{/if}}
+            <i class="fa-solid fa-chevron-down fvee-lastmini__chev" inert></i>
+          </summary>
+          <p class="fvee-lastmini__formula"><small>{{formula}}{{#if dmgType}} · {{dmgType}}{{/if}}</small></p>
+          {{/with}}
+          {{#if olderRolls.length}}<ul class="fvee-lastmini__older">{{#each olderRolls}}<li><b>{{total}}</b> {{typeLabel}} · {{what}}{{#if outcomeLabel}} · {{outcomeLabel}}{{/if}}</li>{{/each}}</ul>{{/if}}
+        </details>
+        {{/if}}
+      </div>
+    </section>
+
+    {{!-- ---------------- INCANTESIMI ---------------- --}}
+    {{#if spells}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-spells" aria-labelledby="{{appId}}-tab-spells" data-tab="spells" {{#unless (eq tab "spells")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        <section class="fvee-panel" data-section="spells.casting">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-hat-wizard" inert></i> {{localize "FVEE.Sheet.Spellcasting"}}</h3>
+          {{#if spellcasting}}
+          <ul class="fvee-bigstats fvee-detail-essential">
+            {{!-- v0.80.5: tre caselle con la stessa struttura: icona · valore · nome --}}
+            <li><i class="fa-solid fa-shield-halved fvee-bigstats__ico" inert></i><span class="fvee-bigstats__value">{{spellcasting.dc}}</span><span class="fvee-bigstats__label">{{localize "FVEE.Sheet.SpellDC"}}</span></li>
+            <li><i class="fa-solid fa-crosshairs fvee-bigstats__ico" inert></i><span class="fvee-bigstats__value">{{spellcasting.attack}}</span><span class="fvee-bigstats__label">{{localize "FVEE.Sheet.SpellAttack"}}</span></li>
+            <li><i class="fa-solid fa-brain fvee-bigstats__ico" inert></i><abbr class="fvee-bigstats__value" title="{{spellcasting.ability}}" aria-label="{{spellcasting.ability}}">{{spellcasting.abilityAbbr}}</abbr><span class="fvee-bigstats__label">{{localize "FVEE.Sheet.SpellAbility"}}</span></li>
+          </ul>
+          {{/if}}
+        </section>
+
+        <section class="fvee-panel fvee-panel--wide" data-section="spells.list">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-wand-sparkles" inert></i> {{localize "FVEE.Sheet.Spells"}}</h3>
+          {{#if spells.total}}
+          <div class="fvee-onlyready">
+            <button type="button" class="fvee-btn fvee-onlyready__btn {{#if spells.onlyReady}}is-on{{/if}}" data-action="spellsOnlyReady" aria-pressed="{{#if spells.onlyReady}}true{{else}}false{{/if}}"
+                    data-tooltip="{{localize "FVEE.Sheet.OnlyReadyHint"}}">
+              <i class="fa-solid {{#if spells.onlyReady}}fa-filter-circle-xmark{{else}}fa-filter{{/if}}" inert></i> {{localize "FVEE.Sheet.OnlyReady"}}</button>
+            {{#if spells.onlyReady}}<span class="fvee-hint" aria-live="polite">{{#if spells.hiddenCount}}{{localize "FVEE.Sheet.OnlyReadyHidden" n=spells.hiddenCount}}{{else}}{{localize "FVEE.Sheet.OnlyReadyAll"}}{{/if}}</span>{{/if}}
+          </div>
+          {{/if}}
+          {{!-- Motivi dei pulsanti spenti: una volta sola qui, non su ogni riga --}}
+          {{#unless ecoNotTurn}}{{#each ecoBlockNote}}<p class="fvee-blocked fvee-blocked--line"><i class="fa-solid fa-ban" inert></i> {{this}}</p>{{/each}}{{/unless}}
+          {{#if spells.noneReady}}<p class="fvee-empty">{{#if ecoNotTurn}}{{localize "FVEE.Sheet.OnlyReadyNoneNotTurn"}}{{else}}{{localize "FVEE.Sheet.OnlyReadyNone"}}{{/if}}</p>{{/if}}
+          {{#unless (or spells.levels.length spells.noneReady)}}<p class="fvee-empty">{{#if spells.empty}}{{localize "FVEE.Sheet.NoSpellsYet"}}{{else}}{{localize "FVEE.Sheet.NoPreparedYet"}}{{/if}}</p>{{/unless}}
+          {{#each spells.levels}}
+          <details class="fvee-spellgroup" data-fold="spells.lvl{{level}}" {{#if open}}open{{/if}}>
+            <summary class="fvee-spellgroup__head">
+              <span class="fvee-spellgroup__title">{{label}} <span class="fvee-count">{{spells.length}}</span></span>
+              {{#with slot as |sl|}}
+              <span class="fvee-spellslots {{#unless sl.value}}is-empty{{/unless}}" data-tooltip="{{sl.label}}">
+                {{#if sl.pact}}<span class="fvee-spellslots__pact">{{localize "FVEE.Sheet.Pact"}}</span>{{/if}}
+                {{#if sl.pips}}<span class="fvee-spellslots__pips" aria-hidden="true">{{#each sl.pips}}<svg class="{{#unless this}}is-used{{/unless}}" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path></svg>{{/each}}</span>{{/if}}
+                <b class="fvee-spellslots__num" aria-hidden="true">{{sl.value}}/{{sl.max}}</b>
+                <span class="fvee-visually-hidden">{{localize "FVEE.Sheet.SlotsLeft" label=sl.label value=sl.value max=sl.max}}</span>
+              </span>
+              {{/with}}
+              {{#with pact as |sl|}}
+              <span class="fvee-spellslots {{#unless sl.value}}is-empty{{/unless}}" data-tooltip="{{sl.label}}">
+                {{#if sl.pact}}<span class="fvee-spellslots__pact">{{localize "FVEE.Sheet.Pact"}}</span>{{/if}}
+                {{#if sl.pips}}<span class="fvee-spellslots__pips" aria-hidden="true">{{#each sl.pips}}<svg class="{{#unless this}}is-used{{/unless}}" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path></svg>{{/each}}</span>{{/if}}
+                <b class="fvee-spellslots__num" aria-hidden="true">{{sl.value}}/{{sl.max}}</b>
+                <span class="fvee-visually-hidden">{{localize "FVEE.Sheet.SlotsLeft" label=sl.label value=sl.value max=sl.max}}</span>
+              </span>
+              {{/with}}
+              <i class="fa-solid fa-chevron-down fvee-spellgroup__chev" inert></i>
+            </summary>
+            {{#if spells.length}}
+            <ul class="fvee-actions-list fvee-grid-list">
+              {{#each spells}}
+              <li class="fvee-action">
+                <div class="fvee-action__head">
+                  <button type="button" class="fvee-open" data-action="showItem" data-item-id="{{itemId}}" data-tooltip="{{localize 'FVEE.Detail.WhatDoes'}}">
+                    <img class="fvee-action__img" src="{{img}}" alt="" loading="lazy">
+                    <span class="fvee-action__name">{{name}}</span>
+                    <i class="fa-solid fa-circle-info fvee-open__info" inert></i>
+                  </button>
+                  {{!-- Lettere in posizione fissa: C (concentrazione) sempre nello stesso posto, tempo di lancio sempre in fondo --}}
+                  <span class="fvee-meta">
+                    <span class="fvee-meta__slot">{{#if concentration}}<span class="fvee-tag fvee-tag--conc" role="img" data-tooltip="{{localize 'FVEE.Sheet.Concentration'}}" aria-label="{{localize 'FVEE.Sheet.Concentration'}}"><i class="fa-solid fa-brain" inert></i></span>{{/if}}</span>
+                    <span class="fvee-meta__slot">{{> "modules/dnd-foundryvtt-ee/templates/partials/eco-tag.hbs" activation=activation}}</span>
+                  </span>
+                </div>
+                <div class="fvee-action__buttons"><span class="fvee-action__vals">
+                  {{#if toHit}}<span class="fvee-chip"><i class="fa-solid fa-crosshairs" inert></i> {{localize "FVEE.Sheet.ToHit"}} <strong>{{toHit}}</strong></span>{{/if}}
+                  {{#if save}}<span class="fvee-chip"><i class="fa-solid fa-shield-halved" inert></i> <strong>{{save}}</strong></span>{{/if}}
+                  {{#if damage}}<span class="fvee-chip"><i class="fa-solid fa-burst" inert></i> <strong>{{damage}}</strong></span>{{/if}}
+                  {{#if (and @root.readyPicking (eq activation "action"))}}<button type="button" class="fvee-btn fvee-btn--primary" data-action="readyPrepare" data-item-id="{{itemId}}" data-activity-id="{{activityId}}">
+                    <i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.Prepare"}}</button>{{/if}}
+                  </span>
+                  <button type="button" class="fvee-btn fvee-action__use {{#unless (and @root.readyPicking (eq activation "action"))}}fvee-btn--primary{{/unless}}" data-action="useItem" data-item-id="{{itemId}}"
+                          {{disabled (or (not @root.canEdit) (and (lookup @root.ecoBlock activation) (not @root.isGM)))}}>
+                    <i class="fa-solid fa-dice-d20" inert></i> <span class="fvee-sr">{{localize "FVEE.Sheet.Cast"}}: {{name}}</span>
+                  </button>
+                </div>
+              </li>
+              {{/each}}
+            </ul>
+            {{else}}<p class="fvee-hint fvee-spellgroup__empty">{{#if level}}{{localize "FVEE.Sheet.SlotsOnly"}}{{/if}}</p>{{/if}}
+          </details>
+          {{/each}}
+
+          {{#if (and unprepared.length (not spells.onlyReady))}}
+          <details class="fvee-spellgroup fvee-spellgroup--unprep" data-fold="spells.unprepared" {{#if spells.unpreparedOpen}}open{{/if}}>
+            <summary class="fvee-spellgroup__head">
+              <span class="fvee-spellgroup__title">{{localize "FVEE.Sheet.Unprepared"}} <span class="fvee-count">{{unprepared.length}}</span></span>
+              <i class="fa-solid fa-chevron-down fvee-spellgroup__chev" inert></i>
+            </summary>
+            <p class="fvee-hint">{{localize "FVEE.Sheet.UnpreparedHint"}}</p>
+            <ul class="fvee-plainlist">
+              {{#each unprepared}}
+              <li class="fvee-plainlist__row">
+                <button type="button" class="fvee-open" data-action="showItem" data-item-id="{{itemId}}" data-tooltip="{{localize 'FVEE.Detail.WhatDoes'}}">
+                  <img class="fvee-action__img" src="{{img}}" alt="" loading="lazy">
+                  <span class="fvee-action__name">{{name}}</span>
+                  <i class="fa-solid fa-circle-info fvee-open__info" inert></i>
+                </button>
+                <span class="fvee-chip">{{levelLabel}}</span>
+                {{#if @root.canEdit}}
+                <button type="button" class="fvee-btn" data-action="togglePrepared" data-item-id="{{itemId}}">
+                  <i class="fa-solid fa-book-open" inert></i> {{localize "FVEE.Sheet.Prepare"}}</button>
+                {{/if}}
+              </li>
+              {{/each}}
+            </ul>
+          </details>
+          {{/if}}
+        </section>
+        {{#if canEdit}}
+        <div class="fvee-panel fvee-panel--wide fvee-addbar">
+          <button type="button" class="fvee-btn" data-action="openAddItem" data-kind="spell">
+            <i class="fa-solid fa-plus" inert></i> {{localize "FVEE.Edit.AddTitleSpell"}}
+          </button>
+          {{#each spells.prepared}}
+          <span class="fvee-chip fvee-prepcount {{#if full}}is-full{{/if}}" data-tooltip="{{localize "FVEE.Sheet.PreparedHint"}}">
+            <i class="fa-solid fa-book-open" inert></i> {{name}}: {{localize "FVEE.Sheet.Prepared"}} <strong>{{value}}/{{max}}</strong></span>
+          {{/each}}
+        </div>
+        {{/if}}
+      </div>
+    </section>
+    {{/if}}
+
+    {{!-- ---------------- CARATTERISTICHE E ABILITÀ ---------------- --}}
+    {{#if showEssential}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-abilities" aria-labelledby="{{appId}}-tab-abilities" data-tab="abilities" {{#unless (eq tab "abilities")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        {{!-- v0.80.0: competenza e valori passivi (prima nella colonna sinistra) --}}
+        <div class="fvee-panel fvee-panel--wide fvee-abilextra">
+          <ul class="fvee-passives">
+            <li><span class="fvee-passives__value">{{v.prof}}</span><span class="fvee-passives__label">{{localize "FVEE.Sheet.Proficiency"}}</span></li>
+            {{#each passives}}<li><span class="fvee-passives__value">{{value}}</span><span class="fvee-passives__label">{{localize label}}</span></li>{{/each}}
+          </ul>
+        </div>
+        <section class="fvee-panel fvee-panel--wide" data-section="abilities.scores">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-dumbbell" inert></i> {{localize "FVEE.Sheet.Abilities"}}</h3>
+          <ul class="fvee-abilities">
+            {{#each abilities}}
+            <li class="fvee-ability">
+              <span class="fvee-ability__name"><abbr title="{{label}}">{{abbr}}</abbr> <span class="fvee-ability__full">{{label}}</span></span>
+              <span class="fvee-ability__mod" data-tooltip="{{localize "FVEE.Sheet.Score"}} {{score}}" aria-label="{{mod}} ({{localize "FVEE.Sheet.Score"}} {{score}})">{{mod}}</span>
+              <button type="button" class="fvee-btn fvee-ability__roll" data-action="rollAbility" data-ability="{{key}}" {{disabled (not @root.canEdit)}}>
+                {{localize "FVEE.Sheet.Check"}}</button>
+              <button type="button" class="fvee-btn fvee-ability__roll {{#if saveProficient}}is-proficient{{/if}}" data-action="rollSave" data-ability="{{key}}" {{disabled (not @root.canEdit)}}>
+                {{#if saveProficient}}<i class="fa-solid fa-circle-check" inert></i>{{/if}} {{localize "FVEE.Sheet.Save"}} <strong>{{save}}</strong></button>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+
+        <section class="fvee-panel fvee-panel--wide" data-section="abilities.skills">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-list-check" inert></i> {{localize "FVEE.Sheet.Skills"}}</h3>
+          <p class="fvee-hint fvee-only-essential">{{localize "FVEE.Sheet.SkillsEssentialHint"}}</p>
+          <ul class="fvee-skills">
+            {{#each skills}}
+            <li class="fvee-skill {{#unless proficient}}fvee-detail-full{{/unless}}">
+              <button type="button" class="fvee-skill__btn" data-action="rollSkill" data-skill="{{key}}" {{disabled (not @root.canEdit)}}>
+                <span class="fvee-skill__prof">{{#if proficient}}<i class="fa-solid fa-circle-check" inert></i><span class="fvee-visually-hidden">{{localize profLabel}}</span>{{/if}}</span>
+                <span class="fvee-skill__name">{{label}} <small>({{abilityAbbr}})</small></span>
+                <span class="fvee-skill__total">{{total}}</span>
+              </button>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+      </div>
+    </section>
+    {{/if}}
+
+    {{!-- ---------------- INVENTARIO ---------------- --}}
+    {{#if inventory}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-inventory" aria-labelledby="{{appId}}-tab-inventory" data-tab="inventory" {{#unless (eq tab "inventory")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        {{#if (or inventory.encumbrance inventory.attunement)}}
+        <div class="fvee-panel fvee-panel--wide fvee-load">
+          {{#if inventory.encumbrance}}
+          <div class="fvee-load__row">
+            <span class="fvee-load__label"><i class="fa-solid fa-weight-hanging" inert></i> {{localize "FVEE.Sheet.Encumbrance"}}</span>
+            <div class="fvee-bar fvee-bar--{{inventory.encumbrance.state}}" role="meter" aria-valuemin="0" aria-valuemax="100"
+                 aria-valuenow="{{inventory.encumbrance.pct}}" aria-valuetext="{{inventory.encumbrance.value}} / {{inventory.encumbrance.max}}" aria-label="{{localize 'FVEE.Sheet.Encumbrance'}}">
+              <div class="fvee-bar__fill" style="width: {{inventory.encumbrance.pct}}%"></div>
+            </div>
+            <strong class="fvee-load__num">{{inventory.encumbrance.value}} / {{inventory.encumbrance.max}}</strong>
+          </div>
+          {{/if}}
+          {{#if inventory.attunement}}
+          <p class="fvee-load__att"><i class="fa-solid fa-link" inert></i> {{localize "FVEE.Sheet.Attunement"}}: <strong>{{inventory.attunement.value}} / {{inventory.attunement.max}}</strong></p>
+          {{/if}}
+        </div>
+        {{/if}}
+        <section class="fvee-panel" data-section="inventory.coins">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-coins" inert></i> {{localize "FVEE.Sheet.Currency"}}
+            {{#if @root.canEdit}}<span class="fvee-info" role="note" aria-label="{{localize "FVEE.Edit.CoinTap"}}" data-tooltip="{{localize "FVEE.Edit.CoinTap"}}"><i class="fa-solid fa-circle-info" inert></i></span>{{/if}}</h3>
+          <ul class="fvee-currency" aria-label="{{localize 'FVEE.Sheet.Currency'}}">
+            {{#each inventory.currency}}
+            <li>
+              <button type="button" class="fvee-coin fvee-coin--{{key}}" data-action="editCoin" data-coin="{{key}}" {{disabled (not @root.canEdit)}}
+                      aria-label="{{label}}: {{value}}. {{localize 'FVEE.Edit.CoinTap'}}">
+                <span class="fvee-coin__value">{{value}}</span><abbr title="{{label}}">{{abbr}}</abbr>
+              </button>
+            </li>
+            {{/each}}
+          </ul>
+        </section>
+        {{#each inventory.groups}}
+        <section class="fvee-panel" data-section="inventory.{{key}}">
+          <h3 class="fvee-panel__title">{{localize label}} <span class="fvee-count">{{entries.length}}</span></h3>
+          <ul class="fvee-plainlist">
+            {{#each entries}}{{> "modules/dnd-foundryvtt-ee/templates/partials/item-row.hbs" entry=this canEdit=@root.canEdit full=@root.full inventory=true}}{{/each}}
+          </ul>
+        </section>
+        {{else}}
+        <p class="fvee-empty">{{localize "FVEE.Sheet.NoItems"}}</p>
+        {{/each}}
+        {{#if canEdit}}
+        <div class="fvee-panel fvee-panel--wide fvee-addbar">
+          <button type="button" class="fvee-btn" data-action="openAddItem">
+            <i class="fa-solid fa-plus" inert></i> {{localize "FVEE.Edit.AddTitle"}}
+          </button>
+        </div>
+        {{/if}}
+      </div>
+    </section>
+    {{/if}}
+
+    {{!-- ---------------- PRIVILEGI ---------------- --}}
+    {{#if (or features.length (and canEdit isCharacter showEssential))}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-features" aria-labelledby="{{appId}}-tab-features" data-tab="features" {{#unless (eq tab "features")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        {{#each features}}
+        <section class="fvee-panel {{#if (eq key 'feat')}}fvee-panel--wide{{/if}}" data-section="features.{{key}}">
+          <h3 class="fvee-panel__title">{{localize label}} <span class="fvee-count">{{entries.length}}</span></h3>
+          <ul class="fvee-plainlist {{#if (eq key 'feat')}}fvee-grid-list{{/if}}">
+            {{#each entries}}{{> "modules/dnd-foundryvtt-ee/templates/partials/item-row.hbs" entry=this canEdit=@root.canEdit full=@root.full}}{{/each}}
+          </ul>
+        </section>
+        {{/each}}
+        {{#if canEdit}}
+        <div class="fvee-panel fvee-panel--wide fvee-addbar">
+          <button type="button" class="fvee-btn" data-action="openAddItem" data-kind="feat">
+            <i class="fa-solid fa-plus" inert></i> {{localize "FVEE.Edit.AddTitleFeat"}}
+          </button>
+          <span class="fvee-info" tabindex="0" role="note" aria-label="{{localize "FVEE.Edit.FeatHint"}}" data-tooltip="{{localize "FVEE.Edit.FeatHint"}}"><i class="fa-solid fa-circle-info" inert></i></span>
+        </div>
+        {{/if}}
+      </div>
+    </section>
+    {{/if}}
+
+    {{!-- ---------------- ⚙ IMPOSTAZIONI DELLA SCHEDA (v0.80.2) ---------------- --}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-settings" aria-labelledby="{{appId}}-tab-settings" data-tab="settings" {{#unless (eq tab "settings")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        <div class="fvee-panel fvee-panel--wide fvee-sheetset">
+          {{#if canEdit}}<button type="button" class="fvee-btn fvee-sheetset__btn" data-action="openEdit"><i class="fa-solid fa-pen" inert></i>
+            <span><b>{{localize "FVEE.Edit.EditTitle"}}</b><small>{{localize "FVEE.Sheet.SetEditHint"}}</small></span></button>{{/if}}
+          <button type="button" class="fvee-btn fvee-sheetset__btn" data-action="openPrefs"><i class="fa-solid fa-universal-access" inert></i>
+            <span><b>{{localize "FVEE.Sheet.Preferences"}}</b><small>{{localize "FVEE.Sheet.SetPrefsHint"}}</small></span></button>
+          {{#if isRegistered}}<button type="button" class="fvee-btn fvee-sheetset__btn" data-action="openStandard"><i class="fa-solid fa-table-list" inert></i>
+            <span><b>{{localize "FVEE.Sheet.ChangeSheet"}}</b><small>{{localize "FVEE.Sheet.SetChangeHint"}}</small></span></button>
+          {{else}}{{#unless fullscreen}}<button type="button" class="fvee-btn fvee-sheetset__btn" data-action="openStandard"><i class="fa-solid fa-table-list" inert></i>
+            <span><b>{{localize "FVEE.Sheet.OpenStandard"}}</b><small>{{localize "FVEE.Sheet.SetChangeHint"}}</small></span></button>{{/unless}}{{/if}}
+        </div>
+      </div>
+    </section>
+
+    {{!-- ---------------- PROFILO (Completo) ---------------- --}}
+    {{#if full}}
+    <section class="fvee-tabpanel" role="tabpanel" id="{{appId}}-panel-profile" aria-labelledby="{{appId}}-tab-profile" data-tab="profile" {{#unless (eq tab "profile")}}hidden{{/unless}}>
+      <div class="fvee-panels">
+        <section class="fvee-panel" data-section="profile.identity">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-id-badge" inert></i> {{localize "FVEE.Sheet.Identity"}}</h3>
+          <dl class="fvee-deflist">
+            {{#each identity}}<div class="fvee-deflist__row"><dt>{{localize label}}</dt><dd>{{value}}</dd></div>{{/each}}
+          </dl>
+        </section>
+        {{#if traits.length}}
+        <section class="fvee-panel" data-section="profile.traits">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-scroll" inert></i> {{localize "FVEE.Sheet.Traits"}}</h3>
+          <dl class="fvee-deflist">
+            {{#each traits}}<div class="fvee-deflist__row"><dt><i class="{{icon}}" inert></i> {{localize label}}</dt><dd>{{value}}</dd></div>{{/each}}
+          </dl>
+        </section>
+        {{/if}}
+        {{#if bio}}
+        <section class="fvee-panel fvee-panel--wide" data-section="profile.bio">
+          <h3 class="fvee-panel__title"><i class="fa-solid fa-feather" inert></i> {{localize "FVEE.Sheet.Biography"}}</h3>
+          {{#if bio.personality.length}}
+          <dl class="fvee-deflist fvee-grid-list">
+            {{#each bio.personality}}<div class="fvee-deflist__row"><dt>{{localize label}}</dt><dd>{{value}}</dd></div>{{/each}}
+          </dl>
+          {{/if}}
+          {{#if bio.bio}}<div class="fvee-richtext">{{{bio.bio}}}</div>{{/if}}
+        </section>
+        {{/if}}
+      </div>
+    </section>
+    {{/if}}
+
+  </div>
+</div>
+<div class="fvee-detail" role="dialog" aria-modal="true" aria-labelledby="{{appId}}-detail-title" hidden></div>
+{{!-- Fase 7, passo 2: menu rapido ad anello (solo se il giocatore lo ha acceso, solo in combattimento) --}}
+{{#if radial.on}}
+<div class="fvee-radial">
+  <button type="button" class="fvee-radial__fab" data-action="radialOpen" aria-expanded="{{#if radial.open}}true{{else}}false{{/if}}" aria-controls="{{appId}}-radial"
+          data-tooltip="{{localize "FVEE.Radial.Open"}}">
+    <i class="fa-solid fa-dharmachakra" inert></i><span class="fvee-visually-hidden">{{localize "FVEE.Radial.Open"}}</span>
+  </button>
+  <div class="fvee-radial__ring" id="{{appId}}-radial" role="group" aria-label="{{localize "FVEE.Radial.Title"}}" {{#unless radial.open}}hidden{{/unless}}>
+    <div class="fvee-radial__wheel" data-ring="1" data-label="{{localize "FVEE.Radial.Title"}}">
+      {{#each radial.sectors}}
+      <button type="button" class="fvee-radial__item is-{{key}} {{#if off}}is-off{{/if}} {{#if on}}is-on{{/if}}" data-action="radialPick" data-key="{{key}}" style="--a: {{angle}}deg; --span: {{span}}deg"
+              aria-label="{{label}}: {{state}}" {{#if sub}}aria-haspopup="true"{{/if}}>
+        <span class="fvee-radial__body" aria-hidden="true">
+          <span class="fvee-radial__icon">{{#if shape}}<svg viewBox="0 0 24 24"><path d="{{shape}}"></path></svg>{{else}}<i class="{{icon}}"></i>{{/if}}</span>
+          <span class="fvee-radial__label">{{label}}</span>
+          <span class="fvee-radial__state">{{state}}</span>
+        </span>
+      </button>
+      {{/each}}
+      <button type="button" class="fvee-radial__center" data-action="radialClose" aria-label="{{localize "FVEE.Radial.Close"}}"><i class="fa-solid fa-xmark" inert></i><small aria-hidden="true">{{localize "FVEE.Radial.Title"}}</small></button>
+    </div>
+    {{!-- Anello 2: le azioni vere (stessi pulsanti «Usa» della lista) e i bersagli --}}
+    {{#each radial.rings}}
+    <div class="fvee-radial__wheel is-sub is-{{key}} {{#if many}}is-many{{/if}}" data-ring="{{key}}" data-label="{{label}}" hidden>
+      {{#each opts}}
+      {{#if all}}
+      <button type="button" class="fvee-radial__item fvee-radial__opt is-all" data-action="radialPick" data-key="{{key}}" data-all="1" style="--a: {{angle}}deg; --span: {{span}}deg" aria-label="{{name}}">
+        <span class="fvee-radial__body" aria-hidden="true"><span class="fvee-radial__icon"><i class="fa-solid fa-list"></i></span><span class="fvee-radial__label">{{name}}</span></span>
+      </button>
+      {{else if none}}
+      <button type="button" class="fvee-radial__item fvee-radial__opt is-all is-none" data-action="radialNoTarget" style="--a: {{angle}}deg; --span: {{span}}deg" aria-label="{{name}}">
+        <span class="fvee-radial__body" aria-hidden="true"><span class="fvee-radial__icon"><i class="fa-solid fa-ban"></i></span><span class="fvee-radial__label">{{name}}</span></span>
+      </button>
+      {{else if target}}
+      <button type="button" class="fvee-radial__item fvee-radial__opt {{#if on}}is-on{{/if}} {{#if disabled}}is-off{{/if}}" data-action="radialTarget" data-token-id="{{tokenId}}" style="--a: {{angle}}deg; --span: {{span}}deg"
+              aria-pressed="{{#if on}}true{{else}}false{{/if}}" aria-label="{{name}}{{#if state}} ({{state}}){{/if}}" {{#if disabled}}disabled{{/if}}>
+        <span class="fvee-radial__body" aria-hidden="true">
+          <img class="fvee-radial__img" src="{{img}}" alt="" loading="lazy">
+          <span class="fvee-radial__label">{{name}}</span>
+          {{#if state}}<span class="fvee-radial__state">{{state}}</span>{{/if}}
+        </span>
+      </button>
+      {{else}}
+      <button type="button" class="fvee-radial__item fvee-radial__opt {{#if disabled}}is-off{{/if}}" data-action="{{act}}" data-item-id="{{itemId}}" data-activity-id="{{activityId}}" data-name="{{name}}" {{#if needsTarget}}data-needs-target="1"{{/if}} {{#if forced}}data-forced="1"{{/if}} style="--a: {{angle}}deg; --span: {{span}}deg"
+              aria-label="{{localize "FVEE.Sheet.Use"}}: {{name}}{{#if state}} ({{state}}){{/if}}" {{#if disabled}}disabled{{/if}}>
+        <span class="fvee-radial__body" aria-hidden="true">
+          <img class="fvee-radial__img" src="{{img}}" alt="" loading="lazy">
+          <span class="fvee-radial__label">{{name}}</span>
+          {{#if state}}<span class="fvee-radial__state">{{state}}</span>{{/if}}
+        </span>
+      </button>
+      {{/if}}
+      {{/each}}
+      <button type="button" class="fvee-radial__center is-back" data-action="radialBack" aria-label="{{localize "FVEE.Radial.Back"}}: {{label}}"><i class="fa-solid fa-arrow-left" inert></i><small aria-hidden="true">{{label}}</small></button>
+    </div>
+    {{/each}}
+  </div>
+</div>
+{{/if}}
+</div>

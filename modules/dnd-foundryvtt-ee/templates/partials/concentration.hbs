@@ -1,0 +1,22 @@
+{{!-- Concentrazione: su cosa, TS da fare con la CD, esito fallito. Parametri: conc (getConcentration), id (combattente, schermo) --}}
+{{#if conc}}
+<div class="fvee-conc {{#if conc.next}}is-pending{{/if}} {{#if conc.failed}}is-failed{{/if}}" role="status" {{#if id}}data-combatant-id="{{id}}"{{/if}}>
+  <i class="fa-solid fa-brain fvee-conc__icon" inert></i>
+  <div class="fvee-conc__text">
+    {{#if conc.active}}<span>{{localize "FVEE.Conc.On"}} <b>{{conc.spells}}</b></span>{{/if}}
+    {{#if conc.next}}<strong>{{localize "FVEE.Conc.SaveNeeded"}} {{conc.next}}</strong>{{#if conc.more}} <small>(+{{conc.more}} {{localize "FVEE.Conc.More"}})</small>{{/if}}
+      <small>{{localize "FVEE.Conc.SaveHint"}}</small>{{/if}}
+    {{#if conc.failed}}<strong>{{localize "FVEE.Conc.Failed"}} ({{conc.failed.total}} / {{localize "FVEE.Conc.DC"}} {{conc.failed.dc}})</strong>
+      <small>{{localize "FVEE.Conc.FailedHint"}}</small>{{/if}}
+  </div>
+  {{#if conc.canRoll}}
+  <div class="fvee-conc__btns">
+    {{#if conc.next}}<button type="button" class="fvee-btn fvee-btn--primary" data-action="concRoll"><i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.Conc.Roll"}}</button>{{/if}}
+    {{#if conc.failed}}
+      {{#if conc.active}}<button type="button" class="fvee-btn fvee-btn--primary" data-action="concEnd"><i class="fa-solid fa-xmark" inert></i> {{localize "FVEE.Conc.End"}}</button>{{/if}}
+      <button type="button" class="fvee-btn" data-action="concKeep" data-tooltip="{{localize "FVEE.Conc.KeepHint"}}">{{#if conc.active}}{{localize "FVEE.Conc.Keep"}}{{else}}{{localize "FVEE.Conc.Ok"}}{{/if}}</button>
+    {{/if}}
+  </div>
+  {{/if}}
+</div>
+{{/if}}

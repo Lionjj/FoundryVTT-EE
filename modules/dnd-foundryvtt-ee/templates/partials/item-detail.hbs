@@ -1,0 +1,69 @@
+{{!-- Riquadro "Cosa fa?" di un oggetto/privilegio/incantesimo --}}
+<div class="fvee-detail__bar">
+  <button type="button" class="fvee-btn fvee-detail__back" data-action="closeDetail">
+    <i class="fa-solid fa-arrow-left" inert></i> {{localize "FVEE.Detail.Back"}}
+  </button>
+</div>
+<div class="fvee-detail__scroll">
+  <header class="fvee-detail__head">
+    <img class="fvee-detail__img" src="{{d.img}}" alt="">
+    <div class="fvee-detail__titles">
+      <h3 class="fvee-detail__name" id="{{appId}}-detail-title">{{d.name}}</h3>
+      {{#if d.subtitle}}<p class="fvee-detail__subtitle">{{d.subtitle}}</p>{{/if}}
+    </div>
+    {{#if d.activation}}<span class="fvee-tag fvee-tag--{{d.activation}}">{{localize (concat "FVEE.Economy.Short." d.activation)}}</span>{{/if}}
+  </header>
+
+  {{#if d.facts.length}}
+  <dl class="fvee-detail__facts">
+    {{#each d.facts}}
+    <div class="fvee-detail__fact"><dt><i class="{{icon}}" inert></i> {{localize label}}</dt><dd>{{value}}</dd></div>
+    {{/each}}
+  </dl>
+  {{/if}}
+
+  {{#if d.hasQuantity}}
+  <div class="fvee-qtybox" role="group" aria-labelledby="{{appId}}-qty-label">
+    <span id="{{appId}}-qty-label" class="fvee-qtybox__label"><i class="fa-solid fa-layer-group" inert></i> {{localize "FVEE.Edit.Quantity"}}</span>
+    <button type="button" class="fvee-btn fvee-btn--icon" data-action="qtyStep" data-item-id="{{d.itemId}}" data-step="-1"
+            aria-label="{{localize 'FVEE.Sheet.Less'}}" {{disabled (or (not canEdit) (lt d.quantity 1))}}>−</button>
+    <span class="fvee-qtybox__value" aria-live="polite">{{d.quantity}}</span>
+    <button type="button" class="fvee-btn fvee-btn--icon" data-action="qtyStep" data-item-id="{{d.itemId}}" data-step="1"
+            aria-label="{{localize 'FVEE.Sheet.More'}}" {{disabled (not canEdit)}}>+</button>
+  </div>
+  {{/if}}
+
+  <section class="fvee-detail__desc" aria-label="{{localize 'FVEE.Sheet.Description'}}">
+    {{#if d.description}}<div class="fvee-richtext">{{{d.description}}}</div>
+    {{else}}<p class="fvee-empty">{{localize "FVEE.Detail.NoDescription"}}</p>{{/if}}
+  </section>
+</div>
+<div class="fvee-detail__actions">
+  {{#if d.canUse}}
+  <button type="button" class="fvee-btn fvee-btn--primary" data-action="useItem" data-item-id="{{d.itemId}}" {{disabled (not canEdit)}}>
+    <i class="fa-solid {{#if d.isSpell}}fa-wand-magic-sparkles{{else}}fa-dice-d20{{/if}}" inert></i>
+    {{#if d.isSpell}}{{localize "FVEE.Sheet.Cast"}}{{else}}{{localize "FVEE.Sheet.Use"}}{{/if}}
+  </button>
+  {{/if}}
+  {{#if d.equippable}}
+  <button type="button" class="fvee-toggle {{#if d.equipped}}is-on{{/if}}" data-action="toggleEquip" data-item-id="{{d.itemId}}"
+          aria-pressed="{{#if d.equipped}}true{{else}}false{{/if}}" {{disabled (not canEdit)}}>
+    {{#if d.equipped}}<i class="fa-solid fa-hand-fist" inert></i> {{localize "FVEE.Sheet.Equipped"}}{{else}}<i class="fa-regular fa-hand" inert></i> {{localize "FVEE.Sheet.NotEquipped"}}{{/if}}
+  </button>
+  {{/if}}
+  {{#if (and canEdit d.canUnprepare)}}
+  <button type="button" class="fvee-btn" data-action="togglePrepared" data-item-id="{{d.itemId}}">
+    <i class="fa-solid fa-book-bookmark" inert></i> {{localize "FVEE.Sheet.Unprepare"}}
+  </button>
+  {{/if}}
+  {{#if canEdit}}
+  <button type="button" class="fvee-btn fvee-btn--danger" data-action="deleteItem" data-item-id="{{d.itemId}}">
+    <i class="fa-solid fa-trash" inert></i> {{localize "FVEE.Edit.Remove"}}
+  </button>
+  {{/if}}
+  {{#if full}}
+  <button type="button" class="fvee-btn" data-action="openItem" data-item-id="{{d.itemId}}">
+    <i class="fa-solid fa-up-right-from-square" inert></i> {{localize "FVEE.Detail.OpenFull"}}
+  </button>
+  {{/if}}
+</div>

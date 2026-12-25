@@ -1,0 +1,31 @@
+<section class="fvee-gm-col {{#if active}}is-active{{/if}}" data-col="rules" id="fvee-gm-col-rules" role="tabpanel">
+  <h3 class="fvee-gm-col__title"><i class="fa-solid fa-book-open" inert></i> {{localize "FVEE.GM.Col.rules"}} <span class="fvee-tb__info fvee-gm-info" tabindex="0" role="note" aria-label="{{localize "FVEE.GM.RulesNote"}}" data-tooltip="{{localize "FVEE.GM.RulesNote"}}"><i class="fa-solid fa-circle-info" inert></i></span></h3>
+  <div class="fvee-gm-filter">
+    <label class="fvee-visually-hidden" for="fvee-gm-rules-q">{{localize "FVEE.GM.RulesFilter"}}</label>
+    <i class="fa-solid fa-filter" inert></i>
+    <input type="search" id="fvee-gm-rules-q" class="fvee-gm-rules-q" placeholder="{{localize "FVEE.GM.RulesFilter"}}" autocomplete="off">
+  </div>
+  <div class="fvee-gm-col__body">
+    {{!-- Indice «Vai a» e voci usate di recente (v0.51.0); le recenti le scrive gm-screen.js --}}
+    <nav class="fvee-gm-rules-jump fvee-pillbar fvee-pillbar--fit" aria-label="{{localize "FVEE.GM.Rules.JumpTo"}}">
+      {{#each rules}}<button type="button" class="fvee-gm-chip fvee-pillbar__tab" data-rules-jump="{{id}}" aria-label="{{localize "FVEE.GM.Rules.JumpTo"}}: {{title}}" data-tooltip="{{localize "FVEE.GM.Rules.JumpTo"}}: {{title}}"><i class="{{icon}}" inert></i><span class="fvee-pillbar__label">{{title}}</span></button>{{/each}}
+    </nav>
+    <div class="fvee-gm-rules-recent" hidden>
+      <span class="fvee-gm-rules-jump__label"><i class="fa-solid fa-clock-rotate-left" inert></i> {{localize "FVEE.GM.Rules.Recent"}}</span>
+      <div class="fvee-gm-rules-recent__list"></div>
+    </div>
+    {{#each rules}}
+    <details class="fvee-gm-rules" data-section="{{id}}" {{#if open}}open{{/if}}>
+      <summary class="fvee-gm-rules__head"><i class="{{icon}}" inert></i> {{title}} <span class="fvee-gm-rules__n">{{entries.length}}</span>
+        <i class="fa-solid fa-chevron-down fvee-gm-rules__chev" inert></i></summary>
+      {{#each entries}}
+      <details class="fvee-gm-rule" data-search="{{search}}" data-rule="{{../id}}:{{@index}}" data-title="{{title}}">
+        <summary>{{title}}</summary>
+        <ul>{{#each text}}<li>{{this}}</li>{{/each}}</ul>
+      </details>
+      {{/each}}
+    </details>
+    {{/each}}
+    <p class="fvee-gm-empty fvee-gm-rules-none" hidden>{{localize "FVEE.GM.NoMatch"}}</p>
+  </div>
+</section>

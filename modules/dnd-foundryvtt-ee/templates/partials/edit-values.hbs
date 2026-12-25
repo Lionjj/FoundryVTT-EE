@@ -1,0 +1,44 @@
+{{!-- Pannello "Modifica valori": numeri grandi, si salva solo con "Salva" --}}
+<div class="fvee-detail__bar">
+  <button type="button" class="fvee-btn fvee-detail__back" data-action="closeDetail">
+    <i class="fa-solid fa-xmark" inert></i> {{localize "FVEE.Edit.Cancel"}}
+  </button>
+</div>
+<div class="fvee-detail__scroll">
+  <h3 class="fvee-detail__name" id="{{appId}}-detail-title"><i class="fa-solid fa-pen" inert></i> {{localize "FVEE.Edit.EditTitle"}}</h3>
+  <p class="fvee-hint">{{localize "FVEE.Edit.EditHint"}}</p>
+  {{#each groups}}
+  <fieldset class="fvee-editgroup">
+    <legend><i class="{{icon}}" inert></i> {{localize label}}</legend>
+    <div class="fvee-editgrid {{#if grid}}fvee-editgrid--abilities{{/if}}">
+      {{#each fields}}
+      <div class="fvee-field">
+        <label for="{{@root.appId}}-edit-{{@../index}}-{{@index}}">{{localize label}}</label>
+        <input type="number" id="{{@root.appId}}-edit-{{@../index}}-{{@index}}" data-path="{{path}}" value="{{value}}"
+               {{#if min}}min="{{min}}"{{else}}min="0"{{/if}} {{#if max}}max="{{max}}"{{/if}} step="{{step}}" inputmode="numeric"
+               {{#if nullable}}data-nullable="1"{{/if}} {{#if placeholder}}placeholder="{{placeholder}}"{{/if}}
+               {{#if @first}}{{#if @../first}}data-autofocus{{/if}}{{/if}} class="fvee-editinput">
+        {{#if hint}}<p class="fvee-hint">{{localize hint}}</p>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  </fieldset>
+  {{/each}}
+  {{#if levelClasses.length}}
+  {{!-- v0.65.0: scendere di livello (per correggere un errore) --}}
+  <fieldset class="fvee-editgroup fvee-leveldown">
+    <legend><i class="fa-solid fa-angles-down" inert></i> {{localize "FVEE.Level.DownTitle"}}</legend>
+    <p class="fvee-hint">{{localize "FVEE.Level.DownHint"}}</p>
+    {{#each levelClasses}}
+    <button type="button" class="fvee-btn fvee-leveldown__btn" data-action="levelDown" data-class-id="{{id}}" {{disabled (not canDown)}}>
+      <i class="fa-solid fa-minus" inert></i> {{localize "FVEE.Level.Down" name=name from=levels to=prev}}
+    </button>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+</div>
+<div class="fvee-detail__actions">
+  <button type="button" class="fvee-btn fvee-btn--primary" data-action="saveEdit" {{disabled (not canEdit)}}>
+    <i class="fa-solid fa-floppy-disk" inert></i> {{localize "FVEE.Edit.Save"}}
+  </button>
+</div>

@@ -1,0 +1,861 @@
+/* ==========================================================================
+   Scheda accessibile — gerarchia chiara, numeri grandi, bersagli ampi.
+   Tutto in em: con --fvee-scale cresce in proporzione e il layout rifluisce
+   (griglie auto-fit → una colonna quando lo spazio non basta).
+   ========================================================================== */
+
+.fvee-sheet .window-content { padding: var(--fvee-gap); }
+.fvee-app .fvee-sheet__body { gap: var(--fvee-gap); }
+
+.fvee-app .fvee-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.fvee-app .fvee-only-essential { display: none; }
+.fvee-app.fvee-simplify-essential .fvee-only-essential { display: block; }
+
+/* Titoli */
+.fvee-app h2, .fvee-app h3, .fvee-app h4 { margin: 0; border: none; color: var(--fvee-text); font-family: inherit; }
+.fvee-app .fvee-section-title { font-size: 1.1em; font-weight: 700; display: flex; align-items: center; gap: 0.4em; }
+
+/* --- Intestazione --- */
+.fvee-app .fvee-hero { display: flex; align-items: center; gap: var(--fvee-gap); min-width: 0; }
+.fvee-app .fvee-hero__portrait {
+  width: 4.5em; height: 4.5em; flex: 0 0 auto; object-fit: cover; object-position: top;
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: var(--fvee-radius);
+}
+.fvee-app .fvee-hero__text { min-width: 0; }
+.fvee-app .fvee-hero__name { font-size: 1.6em; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.fvee-app .fvee-hero__subtitle { font-size: 1.05em; color: var(--fvee-text-muted); }
+
+/* --- Condizioni --- */
+.fvee-app .fvee-conditions { display: flex; flex-wrap: wrap; gap: 0.5em; list-style: none; margin: 0; padding: 0; }
+.fvee-app .fvee-condition {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0.25em 0.7em;
+  background: var(--fvee-surface-3); border: var(--fvee-border-w) solid var(--fvee-warn);
+  border-radius: 999em; font-weight: 600;
+}
+.fvee-app .fvee-condition img { width: 1.4em; height: 1.4em; border: none; }
+
+/* --- Punti ferita --- */
+.fvee-app .fvee-hp__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--fvee-gap); }
+.fvee-app .fvee-hp__numbers { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.2em; font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-big { font-size: 2.4em; font-weight: 700; line-height: 1; }
+.fvee-app .fvee-hp__sep { font-size: 1.6em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-hp__max { font-size: 1.6em; font-weight: 600; }
+.fvee-app .fvee-bar {
+  height: 1.1em; background: var(--fvee-surface-3);
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: 999em; overflow: hidden;
+}
+.fvee-app .fvee-bar__fill { height: 100%; background: var(--fvee-ok); }
+.fvee-app .fvee-hp--warn .fvee-bar__fill { background: var(--fvee-warn); }
+.fvee-app .fvee-hp--danger .fvee-bar__fill { background: var(--fvee-danger); }
+.fvee-app .fvee-hp--danger { border-color: var(--fvee-danger); }
+.fvee-app .fvee-hp__controls { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: stretch; }
+.fvee-app .fvee-hp__controls .fvee-btn { flex: 1 1 7em; }
+.fvee-app .fvee-hp__controls .fvee-btn--icon { flex: 0 0 var(--fvee-target); font-size: 1.3em; padding: 0; }
+.fvee-app input.fvee-hp__amount {
+  flex: 0 0 4.5em; width: 4.5em; text-align: center; font-size: 1.3em; font-weight: 700;
+  min-height: var(--fvee-target);
+}
+.fvee-app .fvee-death { display: flex; flex-wrap: wrap; gap: var(--fvee-gap); align-items: center; font-size: 1.05em; }
+
+/* --- Statistiche chiave (CA, Velocità, Iniziativa, Competenza) --- */
+.fvee-app .fvee-stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5em, 100%), 1fr));
+  gap: 0.5em; list-style: none; margin: 0; padding: 0;
+}
+.fvee-app .fvee-stat, .fvee-app .fvee-stat__btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1em;
+  padding: 0.5em; background: var(--fvee-surface-2);
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: var(--fvee-radius);
+  color: var(--fvee-text); text-align: center; min-height: 5em;
+}
+.fvee-app .fvee-stat:has(.fvee-stat__btn) { padding: 0; border: none; background: none; display: grid; grid-template-columns: minmax(0, 1fr); }
+/* il pulsante riempie il riquadro: stessa misura degli altri anche in Safari (height:100% lì non vale) */
+.fvee-app .fvee-stat:has(.fvee-stat__btn) > .fvee-stat__btn { align-self: stretch; justify-self: stretch; width: auto; min-width: 0; }
+.fvee-app .fvee-stat__btn { width: 100%; height: 100%; font: inherit; cursor: pointer; }
+.fvee-app .fvee-stat__btn:hover:not(:disabled) { border-color: var(--fvee-accent); }
+.fvee-app .fvee-stat i { font-size: 1.2em; color: var(--fvee-accent); }
+.fvee-app .fvee-stat__btn i { font-size: 1.2em; color: var(--fvee-accent); }
+.fvee-app .fvee-stat__label { font-size: 0.9em; font-weight: 600; color: var(--fvee-text-muted); }
+.fvee-app .fvee-stat__value { font-size: 1.8em; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-stat__value small { font-size: 0.5em; font-weight: 600; }
+
+/* --- Sezioni richiudibili (<details> nativo: tastiera e screen reader già supportati) --- */
+.fvee-app .fvee-section {
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border);
+  border-radius: var(--fvee-radius); padding: 0 var(--fvee-gap) var(--fvee-gap);
+}
+.fvee-app .fvee-section:not([open]) { padding-bottom: 0; }
+.fvee-app .fvee-section__summary {
+  display: flex; align-items: center; gap: 0.5em; min-height: var(--fvee-target);
+  font-size: 1.2em; font-weight: 700; cursor: pointer; list-style: none;
+}
+.fvee-app .fvee-section__summary::-webkit-details-marker { display: none; }
+.fvee-app .fvee-section__summary::after {
+  content: "▸"; margin-left: auto; font-size: 1.1em; transition: transform 0.15s;
+}
+.fvee-app .fvee-section[open] > .fvee-section__summary::after { transform: rotate(90deg); }
+.fvee-app .fvee-section__summary i { color: var(--fvee-accent); width: 1.3em; text-align: center; }
+
+/* --- Gruppi (Azione / Bonus / Reazione) --- */
+.fvee-app .fvee-group { display: flex; flex-direction: column; gap: 0.5em; margin-top: var(--fvee-gap); }
+.fvee-app .fvee-group__title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4em;
+  font-size: 1.05em; font-weight: 700; padding-bottom: 0.2em;
+  border-bottom: var(--fvee-border-w) solid var(--fvee-border);
+}
+.fvee-app .fvee-group__hint { font-size: 0.85em; font-weight: 400; color: var(--fvee-text-muted); }
+.fvee-app .fvee-shape { width: 1.1em; height: 1.1em; flex: 0 0 auto; align-self: center; fill: var(--fvee-text-muted); }
+.fvee-app .fvee-group--action .fvee-shape { fill: var(--fvee-act, var(--fvee-ok)); }
+.fvee-app .fvee-group--bonus .fvee-shape { fill: var(--fvee-bonus, var(--fvee-warn)); }
+.fvee-app .fvee-group--reaction .fvee-shape { fill: var(--fvee-react, var(--fvee-accent)); }
+.fvee-app .fvee-group--action .fvee-action { border-left: 0.3em solid var(--fvee-act, var(--fvee-ok)); }
+.fvee-app .fvee-group--bonus .fvee-action { border-left: 0.3em solid var(--fvee-bonus, var(--fvee-warn)); }
+.fvee-app .fvee-group--reaction .fvee-action { border-left: 0.3em solid var(--fvee-react, var(--fvee-accent)); }
+
+/* --- Righe azione / incantesimo --- */
+.fvee-app .fvee-actions-list, .fvee-app .fvee-resources, .fvee-app .fvee-slots, .fvee-app .fvee-skills, .fvee-app .fvee-abilities {
+  list-style: none; margin: 0; padding: 0;
+}
+.fvee-app .fvee-actions-list { display: flex; flex-direction: column; gap: 0.5em; }
+.fvee-app .fvee-action {
+  display: flex; flex-direction: column; gap: 0.4em; padding: 0.6em;
+  background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8);
+  border: var(--fvee-border-w) solid transparent;
+}
+.fvee-app .fvee-action__head { display: flex; align-items: center; gap: 0.6em; flex-wrap: wrap; min-width: 0; }
+.fvee-app .fvee-action__img {
+  width: 2.4em; height: 2.4em; flex: 0 0 auto; border: none; border-radius: 0.3em; object-fit: cover;
+}
+.fvee-app .fvee-action__name { flex: 1 1 8em; font-size: 1.1em; font-weight: 700; overflow-wrap: anywhere; }
+.fvee-app .fvee-action__buttons { display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+.fvee-app .fvee-action__buttons .fvee-btn { flex: 0 1 auto; margin-left: 0; }
+/* v0.45.2: solo il primo pulsante spinge a destra: «Usa»/«Lancia» sempre allineati in fondo alla riga */
+.fvee-app .fvee-action__buttons > button.fvee-btn:first-of-type { margin-left: auto; }
+
+.fvee-app .fvee-chip {
+  display: inline-flex; align-items: center; gap: 0.35em; padding: 0.2em 0.6em;
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border);
+  border-radius: 999em; font-size: 0.95em; font-variant-numeric: tabular-nums;
+}
+.fvee-app .fvee-chip strong { font-size: 1.1em; }
+.fvee-app .fvee-chip--temp { border-color: var(--fvee-accent); }
+
+.fvee-app .fvee-tag {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.8em;
+  padding: 0.05em 0.45em; font-size: 0.85em; font-weight: 700;
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: 0.3em;
+}
+.fvee-app .fvee-tag--action { border-color: var(--fvee-act, var(--fvee-ok)); }
+.fvee-app .fvee-tag--bonus { border-color: var(--fvee-bonus, var(--fvee-warn)); }
+.fvee-app .fvee-tag--reaction { border-color: var(--fvee-react, var(--fvee-accent)); }
+
+/* Usi: pallini pieni/vuoti + numero (mai solo forma o colore) */
+.fvee-app .fvee-uses { display: inline-flex; align-items: center; gap: 0.25em; flex-wrap: wrap; }
+.fvee-app .fvee-pip {
+  width: 0.9em; height: 0.9em; border-radius: 50%;
+  border: 0.12em solid var(--fvee-text); background: transparent;
+}
+.fvee-app .fvee-pip.is-full { background: var(--fvee-text); }
+.fvee-app .fvee-uses__num { font-weight: 700; font-size: 1.05em; margin-left: 0.25em; font-variant-numeric: tabular-nums; }
+
+/* --- Risorse e slot --- */
+.fvee-app .fvee-resources, .fvee-app .fvee-slots { display: flex; flex-direction: column; gap: 0.4em; margin-top: var(--fvee-gap); }
+.fvee-app .fvee-resource, .fvee-app .fvee-slot {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.6em; padding: 0.5em 0.6em;
+  background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8);
+}
+.fvee-app .fvee-resource__name, .fvee-app .fvee-slot__label { flex: 1 1 8em; font-weight: 600; font-size: 1.05em; }
+.fvee-app .fvee-resource__icon { width: 2.4em; text-align: center; font-size: 1.4em; color: var(--fvee-accent); }
+
+/* --- Caratteristiche --- */
+.fvee-app .fvee-abilities {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11em, 100%), 1fr));
+  gap: 0.5em; margin-top: var(--fvee-gap);
+}
+.fvee-app .fvee-ability {
+  display: flex; flex-direction: column; align-items: center; gap: 0.2em; padding: 0.6em;
+  background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8); text-align: center;
+}
+.fvee-app .fvee-ability__name { font-weight: 700; }
+.fvee-app .fvee-ability__name abbr { text-decoration: none; font-size: 1.1em; }
+.fvee-app .fvee-ability__full { display: block; font-weight: 400; font-size: 0.9em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-ability__mod { font-size: 2em; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-ability__score { font-size: 0.9em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-ability__buttons { display: flex; flex-direction: column; gap: 0.35em; width: 100%; }
+.fvee-app .fvee-ability__buttons .fvee-btn { flex: 1 1 auto; width: 100%; }
+.fvee-app .fvee-btn.is-proficient { border-color: var(--fvee-ok); }
+
+/* --- Abilità (skills) --- */
+.fvee-app .fvee-skills {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15em, 100%), 1fr));
+  gap: 0.4em; margin-top: var(--fvee-gap);
+}
+.fvee-app .fvee-skill__btn {
+  display: flex; align-items: center; gap: 0.5em; width: 100%; min-height: var(--fvee-target);
+  padding: 0.3em 0.6em; font: inherit; font-size: 1em; text-align: left;
+  background: var(--fvee-surface-3); color: var(--fvee-text);
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: calc(var(--fvee-radius) * 0.8);
+  cursor: pointer;
+}
+.fvee-app .fvee-skill__btn:hover:not(:disabled) { border-color: var(--fvee-accent); }
+.fvee-app .fvee-skill__prof { width: 1.2em; color: var(--fvee-ok); flex: 0 0 auto; }
+.fvee-app .fvee-skill__name { flex: 1 1 auto; font-weight: 600; overflow-wrap: anywhere; }
+.fvee-app .fvee-skill__name small { font-weight: 400; color: var(--fvee-text-muted); font-size: 0.85em; }
+.fvee-app .fvee-skill__total { font-size: 1.3em; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* --- Varianti pulsanti --- */
+.fvee-app .fvee-btn--primary { background: var(--fvee-accent); color: var(--fvee-accent-text); border-color: var(--fvee-accent); }
+.fvee-app .fvee-btn--primary:hover { filter: brightness(1.1); }
+.fvee-app .fvee-btn--danger { border-color: var(--fvee-danger); }
+.fvee-app .fvee-btn--danger i { color: var(--fvee-danger); }
+.fvee-app .fvee-btn--ok { border-color: var(--fvee-ok); }
+.fvee-app .fvee-btn--ok i { color: var(--fvee-ok); }
+.fvee-app .fvee-btn--danger:hover i, .fvee-app .fvee-btn--ok:hover i { color: inherit; }
+.fvee-app .fvee-btn:disabled, .fvee-app button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ==========================================================================
+   Informazioni complete (Essenziale / Completo)
+   ========================================================================== */
+.fvee-app .fvee-hero__details { display: flex; flex-wrap: wrap; gap: 0.2em 0.8em; margin: 0.2em 0 0; color: var(--fvee-text-muted); }
+.fvee-app .fvee-hero__details:empty { display: none; }
+.fvee-app .fvee-hero__details > span + span::before { content: "·"; margin-right: 0.8em; }
+
+.fvee-app .fvee-statusbar { display: flex; flex-wrap: wrap; gap: 0.5em; align-items: center; }
+.fvee-app .fvee-stepper {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 0.15em 0.2em 0.15em 0.7em;
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border); border-radius: 999em;
+}
+.fvee-app .fvee-stepper.is-warn { border-color: var(--fvee-warn); }
+.fvee-app .fvee-stepper .fvee-btn--icon { min-width: var(--fvee-target); min-height: var(--fvee-target); padding: 0; font-size: 1.2em; }
+
+/* Interruttori (stato sempre scritto, non solo colore) */
+.fvee-app .fvee-toggle {
+  display: inline-flex; align-items: center; gap: 0.4em; min-height: var(--fvee-target); width: auto;
+  padding: 0.2em 0.8em; border-radius: 999em; cursor: pointer;
+  background: var(--fvee-surface-2); color: var(--fvee-text);
+  border: var(--fvee-border-w) dashed var(--fvee-border); font: inherit;
+}
+.fvee-app .fvee-toggle.is-on { border-style: solid; border-color: var(--fvee-accent); background: color-mix(in srgb, var(--fvee-accent) 18%, transparent); }
+.fvee-app .fvee-toggle:disabled { cursor: default; opacity: 0.75; }
+
+.fvee-app .fvee-spellcasting { display: flex; flex-wrap: wrap; gap: 0.4em; margin: 0 0 0.6em; }
+
+/* Righe semplici (privilegi, oggetti, effetti) */
+.fvee-app .fvee-plainlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5em; }
+.fvee-app .fvee-plainlist__row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em; padding: 0.5em 0.6em;
+  background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8);
+}
+.fvee-app .fvee-plainlist__row.is-off { opacity: 0.7; }
+.fvee-app .fvee-plainlist__row > .fvee-btn, .fvee-app .fvee-plainlist__row > .fvee-toggle { margin-left: auto; }
+
+.fvee-app .fvee-item {
+  display: flex; flex-direction: column; gap: 0.4em; padding: 0.6em;
+  background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8);
+  border-left: 0.3em solid var(--fvee-accent);
+}
+.fvee-app .fvee-item.is-unequipped { border-left-style: dashed; border-left-color: var(--fvee-border); }
+.fvee-app .fvee-item__head { display: flex; align-items: center; gap: 0.6em; flex-wrap: wrap; min-width: 0; }
+.fvee-app .fvee-item__buttons { display: flex; flex-wrap: wrap; gap: 0.4em; justify-content: flex-end; }
+.fvee-app .fvee-item__buttons:empty { display: none; }
+/* Nome su tutta la riga, etichette (quantità, costo, usi, peso) sotto: sul telefono il nome non si schiaccia più */
+.fvee-app .fvee-item__head > .fvee-open { flex: 1 1 100%; }
+.fvee-app .fvee-item__head > .fvee-open ~ * { flex: 0 0 auto; }
+.fvee-app .fvee-item__head > .fvee-open + * { margin-left: calc(2.6em + 0.6em); }
+.fvee-app .fvee-qty { display: inline-flex; align-items: center; min-height: 1.8em; padding: 0 0.55em; border-radius: 999px;
+  font-weight: 800; font-variant-numeric: tabular-nums; color: var(--fvee-text);
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border); white-space: nowrap; }
+.fvee-app .fvee-qty.is-empty { border-color: var(--fvee-danger); color: var(--fvee-danger); }
+.fvee-app .fvee-item__desc > summary { cursor: pointer; min-height: var(--fvee-target); display: flex; align-items: center; font-weight: 700; }
+.fvee-app .fvee-richtext { line-height: var(--fvee-line, 1.5); overflow-wrap: anywhere; }
+.fvee-app .fvee-richtext img { max-width: 100%; height: auto; }
+
+/* Monete e carico */
+.fvee-app .fvee-currency { list-style: none; margin: 0 0 0.6em; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4em; }
+.fvee-app .fvee-coin {
+  display: inline-flex; gap: 0.4em; align-items: baseline; padding: 0.25em 0.7em; border-radius: 999em;
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-border); font-variant-numeric: tabular-nums;
+}
+.fvee-app .fvee-coin abbr { text-decoration: none; font-weight: 700; }
+.fvee-app .fvee-coin--gp { border-color: #e6c35c; }
+.fvee-app .fvee-coin--pp { border-color: #d8e2ec; }
+.fvee-app .fvee-bar--warn .fvee-bar__fill { background: var(--fvee-warn); }
+.fvee-app .fvee-bar--danger .fvee-bar__fill { background: var(--fvee-danger); }
+
+/* Elenco definizioni (tratti, biografia) */
+.fvee-app .fvee-deflist { margin: 0; display: flex; flex-direction: column; gap: 0.5em; }
+.fvee-app .fvee-deflist__row { padding: 0.5em 0.6em; background: var(--fvee-surface-3); border-radius: calc(var(--fvee-radius) * 0.8); }
+.fvee-app .fvee-deflist dt { font-weight: 700; }
+.fvee-app .fvee-deflist dd { margin: 0.2em 0 0; }
+
+/* v0.28: azioni finite → «Usa» spento con il motivo; filtro della lista dai gettoni */
+.fvee-app .fvee-blocked { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.2em 0.6em; border-radius: 1em;
+  font-size: 0.85em; font-weight: 600; color: #ffb4b4; background: rgba(229, 72, 77, 0.16); border: 1px solid rgba(229, 72, 77, 0.45); }
+.fvee-app .fvee-eco__slot.is-picked { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+.fvee-app button.fvee-eco__slot { cursor: pointer; }
+.fvee-app .fvee-actfilter { display: flex; flex-wrap: wrap; gap: 0.4em; margin-bottom: 0.6em; }
+.fvee-app .fvee-actfilter__chip { display: inline-flex; align-items: center; gap: 0.4em; width: auto; min-height: 2.4em; padding: 0 0.8em;
+  border-radius: 1.2em; border: 1px solid var(--fvee-border, rgba(127,127,127,0.5)); background: transparent; color: inherit; font-weight: 600; }
+.fvee-app .fvee-actfilter__chip svg { width: 1em; height: 1em; fill: currentColor; }
+.fvee-app .fvee-actfilter__chip.is-action { color: var(--eco-action, #3cb371); }
+.fvee-app .fvee-actfilter__chip.is-bonus { color: var(--eco-bonus, #f39c12); }
+.fvee-app .fvee-actfilter__chip.is-reaction { color: var(--eco-reaction, #a970ff); }
+.fvee-app .fvee-actfilter__chip.is-on { background: currentColor; }
+.fvee-app .fvee-actfilter__chip.is-on > * , .fvee-app .fvee-actfilter__chip.is-on { -webkit-text-fill-color: #111; }
+.fvee-app .fvee-actfilter__chip.is-on svg { fill: #111; }
+.fvee-app .fvee-actfilter__now { display: flex; align-items: center; gap: 0.5em; flex-wrap: wrap; margin: 0 0 0.6em; }
+.fvee-app .fvee-actfilter__now .fvee-btn { width: auto; margin-inline-start: auto; }
+
+/* v0.30: Termina il turno — grande, in fondo alle azioni del turno; il secondo tocco conferma */
+.fvee-app .fvee-endturn { width: 100%; min-height: calc(var(--fvee-target) * 1.25); margin-top: 0.6em; font-weight: 700; font-size: 1.05em;
+  border: 2px solid var(--fvee-accent); color: var(--fvee-text); background: color-mix(in srgb, var(--fvee-accent) 14%, transparent); }
+.fvee-app .fvee-endturn i { color: var(--fvee-accent); }
+.fvee-app .fvee-endturn.is-confirm { background: var(--fvee-accent); color: #111; border-color: var(--fvee-accent); }
+.fvee-app .fvee-endturn.is-confirm i { color: #111; }
+.fvee-app .fvee-eco-panel .fvee-endturn, .fvee-app .fvee-turn .fvee-endturn { flex: 0 0 auto; height: auto; align-self: stretch; }
+
+/* v0.34: Bersaglio nella scheda — righe grandi da toccare; visibili prima, poi non visibili (tratteggiate) */
+.fvee-app .fvee-tgt__now { margin-inline-start: auto; padding: 0.1em 0.6em; border-radius: 1em; background: #e5484d; color: #fff; font-size: 0.8em; }
+.fvee-app .fvee-tgt__group { margin: 0.6em 0 0.3em; font-size: 0.9em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-tgt__group.is-seen { color: #ff8a8d; }
+.fvee-app .fvee-tgt__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4em; }
+.fvee-app .fvee-tgt__row { width: 100%; height: auto; min-height: var(--fvee-target); display: flex; align-items: center; gap: 0.6em;
+  padding: 0.4em 0.6em; text-align: start; border-radius: 0.7em; border: 2px solid var(--fvee-border); background: var(--fvee-surface-2); color: var(--fvee-text); }
+.fvee-app .fvee-tgt__row img { border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: none; }
+.fvee-app .fvee-tgt__name { flex: 1 1 auto; display: flex; flex-direction: column; font-weight: 700; min-width: 0; }
+.fvee-app .fvee-tgt__name small { font-weight: 500; color: var(--fvee-text-muted); }
+.fvee-app .fvee-tgt__mark { flex: 0 0 auto; font-weight: 700; color: var(--fvee-text-muted); }
+.fvee-app .fvee-tgt__row.is-unseen { border-style: dashed; }
+.fvee-app .fvee-tgt__row.is-on { border-color: #e5484d; background: rgba(229, 72, 77, 0.16); }
+.fvee-app .fvee-tgt__row.is-on .fvee-tgt__mark { color: #ff8a8d; }
+
+/* Ultimo tiro (telefono: la chat non si vede). Il numero è grande, l'esito anche a parole, non solo a colori. */
+.fvee-app .fvee-lastroll__main { display: flex; align-items: center; gap: 0.8em; padding: 0.5em 0.7em;
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: var(--fvee-radius); }
+.fvee-app .fvee-lastroll__total { flex: 0 0 auto; min-width: 2.2em; font-size: 2em; line-height: 1; text-align: center; color: var(--fvee-text); }
+.fvee-app .fvee-lastroll__what { display: flex; flex-direction: column; gap: 0.15em; min-width: 0; overflow-wrap: anywhere; }
+.fvee-app .fvee-lastroll__what small { color: var(--fvee-text-muted); }
+.fvee-app .fvee-lastroll__main.is-hit, .fvee-app .fvee-lastroll__main.is-crit { border-color: var(--fvee-ok); }
+.fvee-app .fvee-lastroll__main.is-miss, .fvee-app .fvee-lastroll__main.is-fumble { border-color: var(--fvee-danger); }
+.fvee-app .fvee-lastroll__older { list-style: none; margin: 0.4em 0 0; padding: 0; color: var(--fvee-text-muted); }
+.fvee-app .fvee-lastroll__older b { color: var(--fvee-text); }
+
+/* v0.44.0: azioni preparate sulla scheda */
+.fvee-app .fvee-ready { display: grid; gap: 0.45em; margin: 0.6em 0; padding: 0.65em 0.8em; border-radius: var(--fvee-radius, 0.6em);
+  border: var(--fvee-border-w, 1px) dashed var(--fvee-react, #5fd3e6); background: color-mix(in srgb, var(--fvee-react, #5fd3e6) 10%, transparent); }
+.fvee-app .fvee-ready.is-release { border-style: solid; border-width: 2px; }
+.fvee-app .fvee-ready p { margin: 0; }
+.fvee-app .fvee-ready.is-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
+.fvee-app .fvee-ready__what { font-size: 1.05em; }
+.fvee-app .fvee-ready__btns { display: flex; flex-wrap: wrap; gap: 0.5em; }
+.fvee-app .fvee-ready__btns .fvee-btn, .fvee-app .fvee-ready .fvee-btn { width: auto; min-height: var(--fvee-target, 2.75em); }
+.fvee-app .fvee-ready__start { width: auto; margin: 0.5em 0; min-height: var(--fvee-target, 2.75em); }
+.fvee-app .fvee-chip.is-ready { border-color: var(--fvee-react, #5fd3e6); font-weight: 700; }
+
+/* v0.47.0: scheda Combattimento riordinata (L'Illusionista, L'Aasimar Oracolo) */
+/* «i» = distintivo fisso sull'angolo dell'immagine: non si sposta con pallini, etichette o lunghezza del nome */
+.fvee-app .fvee-open { position: relative; }
+.fvee-app .fvee-open__info {
+  position: absolute; left: calc(0.15em + 2.4em - 0.7em); top: calc(50% + 1.2em - 0.85em);
+  width: 1.05em; height: 1.05em; display: grid; place-items: center; font-size: 0.85em; line-height: 1;
+  border-radius: 50%; background: var(--fvee-surface-2); box-shadow: 0 0 0 0.12em var(--fvee-surface-2); opacity: 1;
+}
+/* «Il tuo turno» */
+.fvee-app .fvee-turn__eco { display: flex; align-items: flex-start; gap: 0.5em; }
+.fvee-app .fvee-turn__eco > .fvee-eco { flex: 1 1 auto; min-width: 0; }
+.fvee-app .fvee-help { flex: 0 0 auto; }
+.fvee-app .fvee-help > summary { list-style: none; cursor: pointer; display: grid; place-items: center;
+  width: var(--fvee-target, 2.75em); height: var(--fvee-target, 2.75em); border-radius: 50%; color: var(--fvee-text-muted); font-size: 1.1em; }
+.fvee-app .fvee-help > summary::-webkit-details-marker { display: none; }
+.fvee-app .fvee-help > summary:hover { color: var(--fvee-text); background: var(--fvee-surface-3); }
+.fvee-app .fvee-help > summary:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+.fvee-app .fvee-help[open] { flex-basis: 100%; order: 9; }
+.fvee-app .fvee-turn__eco:has(> .fvee-help[open]) { flex-wrap: wrap; }
+/* v0.58.2: sul telefono il «?» non ruba spazio ai gettoni (prima Azione / Bonus / Reazione andavano su due righe):
+   chiuso sta in fondo a destra, accanto alla barra del movimento; aperto, la spiegazione va sotto a tutta larghezza */
+.fvee-app.fvee-fullscreen .fvee-turn__eco { display: block; position: relative; }
+.fvee-app.fvee-fullscreen .fvee-turn__eco > .fvee-help:not([open]) { position: absolute; right: 0; bottom: 0; }
+.fvee-app.fvee-fullscreen .fvee-turn__eco:has(> .fvee-help:not([open])) .fvee-eco__move { padding-right: calc(var(--fvee-target, 2.75em) + 0.3em); }
+.fvee-app.fvee-fullscreen .fvee-turn__eco > .fvee-help[open] { margin-top: 0.5em; }
+.fvee-app .fvee-help[open] > summary { margin-left: auto; }
+.fvee-app .fvee-help .fvee-hint { margin: 0.2em 0 0; }
+.fvee-app .fvee-tgtline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; padding: 0.4em 0.6em;
+  border-radius: var(--fvee-radius); background: var(--fvee-surface-3); border: var(--fvee-border-w) solid var(--fvee-border); }
+.fvee-app .fvee-tgtline.is-set { border-color: var(--fvee-danger, #e5484d); }
+.fvee-app .fvee-tgtline__ico { color: var(--fvee-danger, #e5484d); }
+.fvee-app .fvee-tgtline__text { flex: 1 1 10em; min-width: 0; overflow-wrap: anywhere; }
+.fvee-app .fvee-tgtline__none { color: var(--fvee-text-muted); }
+.fvee-app .fvee-tgtline__btn { width: auto; flex: 0 0 auto; min-height: var(--fvee-target, 2.75em); }
+.fvee-app .fvee-turn .fvee-tgt { display: grid; gap: 0.4em; padding: 0.5em; border-radius: var(--fvee-radius); border: var(--fvee-border-w) dashed var(--fvee-border); }
+.fvee-app .fvee-turn__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; padding-top: 0.5em;
+  border-top: var(--fvee-border-w) solid var(--fvee-border); }
+.fvee-app .fvee-turn__foot > .fvee-ready { flex: 1 1 100%; margin: 0; }
+.fvee-app .fvee-turn__foot > .fvee-ready__start, .fvee-app .fvee-turn__foot > .fvee-ready.is-pick { margin: 0; }
+.fvee-app .fvee-turn__foot > .fvee-endturn { margin-left: auto; }
+.fvee-app .fvee-turn__foot:empty { display: none; }
+/* Ultimo tiro compatto (in fondo alla scheda) */
+.fvee-app .fvee-lastmini { padding-block: calc(var(--fvee-gap) * 0.5); }
+.fvee-app .fvee-lastmini__sum { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em 0.5em;
+  min-height: var(--fvee-target, 2.75em); border-left: 0.3em solid transparent; padding-left: 0.5em; border-radius: 0.3em; }
+.fvee-app .fvee-lastmini__sum::-webkit-details-marker { display: none; }
+.fvee-app .fvee-lastmini__sum:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+.fvee-app .fvee-lastmini__sum.is-ok { border-left-color: var(--fvee-ok, #3fb950); }
+.fvee-app .fvee-lastmini__sum.is-ko { border-left-color: var(--fvee-danger, #e5484d); }
+.fvee-app .fvee-lastmini__ico { color: var(--fvee-accent); }
+.fvee-app .fvee-lastmini__label { color: var(--fvee-text-muted); font-weight: 600; }
+.fvee-app .fvee-lastmini__total { font-size: 1.25em; }
+.fvee-app .fvee-lastmini__what { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; }
+.fvee-app .fvee-lastmini__out { font-weight: 700; padding: 0.05em 0.5em; border-radius: 1em; border: 1px solid currentColor; }
+.fvee-app .fvee-lastmini__out.is-ok { color: #7ee2a0; }
+.fvee-app .fvee-lastmini__out.is-ko { color: #ffb4b4; }
+.fvee-app .fvee-lastmini__chev { color: var(--fvee-text-muted); font-size: 0.8em; }
+.fvee-app .fvee-lastmini:not([open]) .fvee-lastmini__chev { transform: rotate(-90deg); }
+.fvee-app .fvee-lastmini__formula { margin: 0.2em 0 0 0.8em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-lastmini__older { margin: 0.3em 0 0 0.8em; padding: 0; list-style: none; display: grid; gap: 0.2em; color: var(--fvee-text-muted); }
+/* Riposo sotto i Punti ferita */
+.fvee-app .fvee-hp__rest { display: grid; grid-template-columns: repeat(auto-fit, minmax(8em, 1fr)); gap: 0.4em; margin-top: 0.5em; }
+.fvee-app .fvee-hp__rest .fvee-btn { width: 100%; font-size: 0.9em; }
+
+/* v0.48.0: banner del turno, «Non è il tuo turno» una volta, Reazioni in cima, righe basse, scheda Vitalità
+   Colori: solo variabili del tema scelto (accento del giocatore o del Master) */
+.fvee-app .fvee-sheet__body { display: flex; flex-direction: column; }
+.fvee-app .fvee-sheet__body > .fvee-sheet__layout { flex: 1 1 auto; min-height: 0; height: auto; }
+.fvee-app .fvee-notturn { margin: 0; display: flex; align-items: center; gap: 0.5em; padding: 0.35em 0.6em;
+  border-radius: var(--fvee-radius); background: var(--fvee-surface-3); color: var(--fvee-text); font-weight: 600; }
+.fvee-app .fvee-notturn > i { color: var(--fvee-text-muted); }
+/* Fuori turno: Azione e Bonus restano leggibili (niente trasparenze), solo il titolo dice «nel tuo turno» */
+.fvee-app .fvee-group.is-notnow > .fvee-group__title { color: var(--fvee-text-muted); }
+.fvee-app .fvee-group.is-notnow > .fvee-group__title .fvee-group__hint { font-style: italic; }
+/* Righe più basse: nome, dati e «Usa» sulla stessa riga quando c'è spazio; altrimenti vanno a capo */
+.fvee-app .fvee-action { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.8em; }
+.fvee-app .fvee-action > .fvee-action__head { flex: 1 1 13em; }
+.fvee-app .fvee-action > .fvee-action__buttons { flex: 999 1 auto; justify-content: flex-end; }
+/* Scheda Vitalità: Stato e Riposo dentro i Punti ferita, separati da una linea */
+.fvee-app .fvee-vital__status { padding-top: 0.6em; border-top: var(--fvee-border-w) solid var(--fvee-border); }
+.fvee-app .fvee-vital__sub { margin: 0; display: flex; align-items: center; gap: 0.4em; font-size: 0.95em; font-weight: 700; color: var(--fvee-text-muted); }
+.fvee-app .fvee-vital__sub i { color: var(--fvee-accent); }
+.fvee-app .fvee-vital .fvee-insp { min-height: var(--fvee-target); padding: 0.3em 0.6em; }
+.fvee-app .fvee-vital .fvee-hp__rest { padding-top: 0.6em; border-top: var(--fvee-border-w) solid var(--fvee-border); }
+
+/* v0.48.2: banner del turno. Stessa misura in ogni stato: cambia solo il colore.
+   Il nome di chi è di turno usa il font dei titoli e il colore d'accento dello stile
+   (contrasto da 5,95:1 a 11:1 su tutti i 13 stili). Nessuna animazione. */
+.fvee-app .fvee-turnbanner {
+  flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2em 0.6em;
+  min-height: calc(var(--fvee-target) * 1.15); padding: 0.4em var(--fvee-gap); font-size: 1em; line-height: 1.25; text-align: center;
+  /* fondo pieno (niente vetro): il testo resta leggibile qualunque cosa ci sia dietro */
+  background: color-mix(in srgb, var(--fvee-t-base, #262833) 92%, white); color: var(--fvee-text);
+  border-left: 0.35em solid var(--fvee-accent); border-bottom: 0.15em solid var(--fvee-accent);
+}
+.fvee-app .fvee-turnbanner > i { color: var(--fvee-accent); font-size: 1.1em; }
+.fvee-app .fvee-turnbanner__round { color: var(--fvee-text-muted); font-weight: 600; }
+.fvee-app .fvee-turnbanner__who { font-weight: 600; }
+.fvee-app .fvee-turnbanner__name {
+  font-family: var(--fvee-font-head, inherit); font-size: 1.2em; font-weight: 700; letter-spacing: 0.02em;
+  color: var(--fvee-accent); overflow-wrap: anywhere;
+}
+/* Il tuo turno: stesso spazio, sfondo nel colore dello stile */
+.fvee-app .fvee-turnbanner.is-mine { background: var(--fvee-accent); color: var(--fvee-accent-text); border-color: var(--fvee-accent-text); }
+.fvee-app .fvee-turnbanner.is-mine > i,
+.fvee-app .fvee-turnbanner.is-mine .fvee-turnbanner__round,
+.fvee-app .fvee-turnbanner.is-mine .fvee-turnbanner__name { color: var(--fvee-accent-text); }
+/* Telefono: un po' più grande in entrambi gli stati (stessa misura tra i due) */
+.fvee-app.fvee-fullscreen .fvee-turnbanner { font-size: 1.1em; }
+/* Schermi stretti (telefono, zoom alto): round sopra, nome sotto, in entrambi gli stati → stessa altezza */
+@container fvee-sheet (max-width: 34em) {
+  /* Riquadro chiuso, centrato, con margini uguali: non sembra più continuare oltre il bordo destro (v0.49.1) */
+  .fvee-app .fvee-turnbanner {
+    display: grid; grid-template-columns: auto minmax(0, max-content); justify-content: center; column-gap: 0.7em; row-gap: 0;
+    justify-items: start; text-align: left;
+    margin: 0.4em 0.5em 0; border: 0.15em solid var(--fvee-accent); border-radius: var(--fvee-radius);
+  }
+  .fvee-app .fvee-turnbanner.is-mine { border-color: var(--fvee-accent-text); box-shadow: 0 0 0 0.15em var(--fvee-accent); }
+  .fvee-app .fvee-turnbanner > i { grid-row: 1 / span 2; font-size: 1.4em; }
+  .fvee-app .fvee-turnbanner__round { font-size: 0.85em; }
+}
+
+/* v0.49.0: copertura sul proprio personaggio (dentro la scheda Vitalità) e sul bersaglio */
+.fvee-app .fvee-cover { display: flex; flex-direction: column; gap: 0.35em; }
+.fvee-app .fvee-cover__label { display: flex; align-items: center; gap: 0.4em; font-weight: 700; }
+.fvee-app .fvee-cover__btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.2em, 1fr)); gap: 0.3em; }
+.fvee-app .fvee-cover__btn {
+  min-height: var(--fvee-target); margin: 0; padding: 0.2em 0.4em; font: inherit; font-weight: 700; white-space: normal; line-height: 1.15; cursor: pointer;
+  color: var(--fvee-text); background: var(--fvee-surface-3);
+  border: var(--fvee-border-w) solid var(--fvee-border); border-radius: calc(var(--fvee-radius) * 0.7);
+}
+.fvee-app .fvee-cover__btn:hover:not(:disabled) { border-color: var(--fvee-accent); }
+.fvee-app .fvee-cover__btn.is-on { background: var(--fvee-accent); color: var(--fvee-accent-text); border-color: var(--fvee-accent); }
+.fvee-app .fvee-cover__btn:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
+.fvee-app .fvee-cover__hint { color: var(--fvee-text-muted); font-size: 0.85em; line-height: 1.3; }
+.fvee-app .fvee-cover-tag { white-space: nowrap; font-weight: 700; }
+/* Quattro in fila se c'è posto, altrimenti 2×2 (mai 3+1) */
+.fvee-app .fvee-cover { container: fvee-cover / inline-size; }
+.fvee-app .fvee-cover__btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container fvee-cover (min-width: 18em) { .fvee-app .fvee-cover__btns { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ==========================================================================
+   v0.52.0 — Scheda: tiri salvezza rapidi, «Solo pronti ora», carico in cima, intestazione compatta su telefono
+   ========================================================================== */
+/* Tiri salvezza rapidi (Combattimento): 3 per riga, 6 se c'è spazio */
+.fvee-app .fvee-qsaves { container: fvee-qsaves / inline-size; }
+.fvee-app .fvee-qsaves__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4em; }
+@container fvee-qsaves (min-width: 30em) { .fvee-app .fvee-qsaves__list { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.fvee-app .fvee-qsave {
+  width: 100%; min-height: var(--fvee-target); padding: 0.3em 0.2em; position: relative;
+  display: grid; justify-items: center; align-content: center; gap: 0.05em; line-height: 1.15;
+}
+.fvee-app .fvee-qsave__abbr { font-size: 0.8em; font-weight: 700; letter-spacing: 0.04em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-qsave__val { font-size: 1.2em; }
+.fvee-app .fvee-qsave.is-proficient { border-color: var(--fvee-accent); }
+.fvee-app .fvee-qsave__prof { position: absolute; top: 0.3em; right: 0.3em; font-size: 0.7em; color: var(--fvee-accent); }
+
+/* «Solo pronti ora» */
+.fvee-app .fvee-onlyready { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.7em; margin: 0 0 0.6em; }
+.fvee-app .fvee-onlyready__btn { width: auto; flex: none; border-radius: 999em; padding-inline: 0.9em; }
+.fvee-app .fvee-onlyready__btn.is-on { background: var(--fvee-accent); color: var(--fvee-accent-text); border-color: var(--fvee-accent); }
+.fvee-app .fvee-onlyready .fvee-hint { margin: 0; flex: 1 1 12em; }
+
+/* Carico e sintonia: sempre visibili, in cima all'inventario */
+.fvee-app .fvee-load { display: grid; gap: 0.35em; padding-block: 0.6em; }
+.fvee-app .fvee-load__row { display: grid; grid-template-columns: auto minmax(4em, 1fr) auto; align-items: center; gap: 0.6em; }
+.fvee-app .fvee-load__label { font-weight: 600; display: inline-flex; gap: 0.4em; align-items: center; }
+.fvee-app .fvee-load .fvee-bar { margin: 0; }
+.fvee-app .fvee-load__num { white-space: nowrap; }
+.fvee-app .fvee-load__att { margin: 0; color: var(--fvee-text-muted); display: flex; gap: 0.4em; align-items: center; }
+.fvee-app .fvee-load__att strong { color: var(--fvee-text); }
+@container fvee-sheet (max-width: 23em) {
+  .fvee-app .fvee-load__row { grid-template-columns: minmax(0, 1fr) auto; }
+  .fvee-app .fvee-load .fvee-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Intestazione compatta su telefono: ritratto piccolo accanto al nome, dettagli d'origine nel Profilo, «Modifica» solo icona */
+.fvee-app.fvee-fullscreen .fvee-hero { flex-wrap: nowrap; gap: 0.7em; }
+.fvee-app.fvee-fullscreen .fvee-hero__portrait { width: 3.2em; height: 3.2em; box-shadow: 0 0 0 0.2em color-mix(in srgb, var(--fvee-accent) 22%, transparent); }
+.fvee-app.fvee-fullscreen .fvee-hero__level { min-width: 1.6em; height: 1.6em; font-size: 0.8em; }
+.fvee-app.fvee-fullscreen .fvee-hero__text { flex: 1 1 auto; padding-right: 3.2em; }
+.fvee-app.fvee-fullscreen .fvee-hero__name { font-size: 1.3em; }
+.fvee-app.fvee-fullscreen .fvee-hero__subtitle { font-size: 0.95em; margin: 0; }
+.fvee-app.fvee-fullscreen .fvee-hero__details { display: none; }
+.fvee-app.fvee-fullscreen .fvee-hero__emblem { display: none; }
+.fvee-app.fvee-fullscreen .fvee-hero__edit { padding: 0; width: var(--fvee-target); min-height: var(--fvee-target); height: var(--fvee-target); display: grid; place-items: center; }
+.fvee-app.fvee-fullscreen .fvee-hero__edit-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Barra «Aggiungi»: in riga, il pulsante non si allunga in verticale su telefono (era alto ~12em) */
+.fvee-app .fvee-panel.fvee-addbar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+.fvee-app .fvee-addbar > .fvee-btn { flex: 1 1 100%; height: auto; }
+
+/* ==========================================================================
+   v0.53.0 — Passata UX/UI (L'Illusionista + Il Doppelganger)
+   ========================================================================== */
+/* Lettere e numeri in colonna fissa a destra del nome: A/B/R sempre in fondo, C sempre nello stesso posto */
+.fvee-app .fvee-action__head, .fvee-app .fvee-item__head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 0.6em; flex-wrap: nowrap;
+}
+.fvee-app .fvee-item__head > .fvee-open, .fvee-app .fvee-action__head > .fvee-open { min-width: 0; }
+.fvee-app .fvee-item__head > .fvee-open + * { margin-left: 0; }
+.fvee-app .fvee-meta { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0.35em; flex-wrap: nowrap; white-space: nowrap; }
+.fvee-app .fvee-meta__slot { display: inline-flex; justify-content: center; width: 2.4em; flex: none; }
+.fvee-app .fvee-meta__slot .fvee-tag { min-width: 1.8em; }
+.fvee-app .fvee-tag--conc { border-color: var(--fvee-accent); }
+.fvee-app .fvee-item__weight { margin-right: auto; display: inline-flex; gap: 0.35em; align-items: center; font-size: 0.9em; color: var(--fvee-text-muted); font-variant-numeric: tabular-nums; }
+
+/* Motivo del pulsante spento: una volta nel titolo del gruppo (o in cima agli incantesimi), non su ogni riga */
+.fvee-app .fvee-group__title .fvee-blocked { margin-left: 0.4em; font-size: 0.75em; vertical-align: middle; }
+.fvee-app .fvee-blocked--line { display: flex; width: fit-content; margin: 0 0 0.5em; }
+
+/* Incantesimi: livelli a tendina, slot rimasti a destra del titolo (sempre visibili) */
+.fvee-app .fvee-spellgroup { margin-top: 0.6em; }
+.fvee-app .fvee-spellgroup__head {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.6em; min-height: var(--fvee-target);
+  padding: 0.2em 0.3em; border-bottom: var(--fvee-border-w) solid var(--fvee-border); border-radius: 0.4em 0.4em 0 0;
+}
+.fvee-app .fvee-spellgroup__head::-webkit-details-marker { display: none; }
+.fvee-app .fvee-spellgroup__head:focus-visible { outline: 3px solid var(--fvee-focus, var(--fvee-accent)); outline-offset: 2px; }
+.fvee-app .fvee-spellgroup__title { flex: 1 1 auto; min-width: 0; font-weight: 700; font-size: 1.05em; display: inline-flex; align-items: center; gap: 0.5em; }
+.fvee-app .fvee-spellslots { flex: none; display: inline-flex; align-items: center; gap: 0.35em; padding: 0.15em 0.55em; border-radius: 999em;
+  background: var(--fvee-surface-2); border: var(--fvee-border-w) solid var(--fvee-accent); font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-spellslots.is-empty { border-color: var(--fvee-border); color: var(--fvee-text-muted); }
+.fvee-app .fvee-spellslots__pips { display: inline-flex; gap: 0.2em; }
+.fvee-app .fvee-spellslots .fvee-pip { width: 0.75em; height: 0.75em; border-color: var(--fvee-accent); }
+.fvee-app .fvee-spellslots .fvee-pip.is-full { background: var(--fvee-accent); }
+.fvee-app .fvee-spellslots__pact { font-size: 0.8em; font-weight: 700; }
+.fvee-app .fvee-spellgroup__chev { flex: none; width: 1.2em; text-align: center; color: var(--fvee-text-muted); transition: transform 0.15s; }
+.fvee-app .fvee-spellgroup[open] > summary .fvee-spellgroup__chev { transform: rotate(180deg); }
+.fvee-app .fvee-spellgroup > .fvee-actions-list, .fvee-app .fvee-spellgroup > .fvee-plainlist { margin-top: 0.5em; }
+.fvee-app .fvee-spellgroup > .fvee-hint { margin: 0.4em 0.3em 0; }
+@media (prefers-reduced-motion: reduce) { .fvee-app .fvee-spellgroup__chev { transition: none; } }
+
+/* Barre «Aggiungi»: la spiegazione va a capo dentro il riquadro */
+.fvee-app .fvee-addbar > .fvee-hint, .fvee-app .fvee-addbar > .fvee-chip { flex: 1 1 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.fvee-app .fvee-addbar > .fvee-prepcount { flex: 0 1 auto; }
+
+/* Caratteristiche compatte: valore grande a sinistra, nome e punteggio accanto, Prova e Salvezza affiancate */
+.fvee-app .fvee-abilities { grid-template-columns: repeat(auto-fit, minmax(min(16em, 100%), 1fr)); }
+.fvee-app .fvee-ability {
+  display: grid; grid-template-columns: 3.2em minmax(0, 1fr); grid-template-areas: "mod name" "mod score" "btn btn";
+  align-items: center; column-gap: 0.6em; row-gap: 0.1em; text-align: left;
+}
+.fvee-app .fvee-ability__mod { grid-area: mod; text-align: center; margin: 0; }
+.fvee-app .fvee-ability__name { grid-area: name; margin: 0; }
+.fvee-app .fvee-ability__full { display: inline; margin-left: 0.3em; }
+.fvee-app .fvee-ability__score { grid-area: score; margin: 0; }
+.fvee-app .fvee-ability__buttons { grid-area: btn; flex-direction: row; margin-top: 0.4em; }
+.fvee-app .fvee-ability__buttons .fvee-btn { flex: 1 1 0; width: auto; min-width: 0; }
+.fvee-app .fvee-spellgroup__title .fvee-count { margin-left: 0; }
+/* Oggetti: peso a sinistra, «Equipaggiato» e «Usa» sulla stessa riga a destra */
+.fvee-app .fvee-item__buttons > .fvee-btn, .fvee-app .fvee-item__buttons > .fvee-toggle { flex: 0 1 auto; min-width: 6.5em; }
+/* Spunta della competenza in un posto fisso (bordo sinistro): il testo «Salvezza +n» non si sposta */
+.fvee-app .fvee-ability__buttons .fvee-btn { position: relative; padding-inline: 1.8em; }
+.fvee-app .fvee-ability__buttons .fvee-btn > .fa-circle-check { position: absolute; left: 0.6em; top: 50%; translate: 0 -50%; }
+
+/* v0.53.1 — Nome e colonna delle lettere/usi sempre su una riga intera: la colonna sta sul bordo destro,
+   in ogni riga allo stesso posto, e il nome non viene schiacciato dai pulsanti (era «una lettera per riga») */
+.fvee-app .fvee-action > .fvee-action__head { flex: 1 1 100%; }
+.fvee-app .fvee-action__head > .fvee-meta.fvee-uses { flex-wrap: nowrap; }
+
+/* Combattimento: gruppi Azione / Azione bonus / Reazione / Altro a tendina, con divisori per tipo */
+.fvee-app details.fvee-actgroup { display: block; }
+.fvee-app details.fvee-actgroup > * + * { margin-top: 0.5em; }
+.fvee-app .fvee-actgroup__head { list-style: none; cursor: pointer; min-height: var(--fvee-target); align-items: center; }
+.fvee-app .fvee-actgroup__head::-webkit-details-marker { display: none; }
+.fvee-app .fvee-actgroup__head:focus-visible { outline: 3px solid var(--fvee-focus, var(--fvee-accent)); outline-offset: 2px; border-radius: 0.4em; }
+.fvee-app .fvee-actgroup__head .fvee-count { margin-left: 0; }
+.fvee-app .fvee-actgroup__chev { margin-left: auto; align-self: center; color: var(--fvee-text-muted); transition: transform 0.15s; }
+.fvee-app details.fvee-actgroup[open] > summary .fvee-actgroup__chev { transform: rotate(180deg); }
+.fvee-app .fvee-actgroup__kind {
+  display: flex; align-items: center; gap: 0.5em; margin: 0.7em 0 0; font-size: 0.8em; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--fvee-text-muted);
+}
+.fvee-app .fvee-actgroup__kind::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--fvee-border); }
+@media (prefers-reduced-motion: reduce) { .fvee-app .fvee-actgroup__chev { transition: none; } }
+/* Magia al 200% sul telefono: «Intelligence» sbordava di 6 px; il testo ora va a capo dentro la sua casella */
+.fvee-app .fvee-bigstats > li { min-width: 0; }
+.fvee-app .fvee-bigstats__value--text { overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+
+/* ==========================================================================
+   v0.55.0 — Scelte dal rapporto del Doppelganger v0.54 (N1–N7, tutte le consigliate)
+   ========================================================================== */
+/* N3: «Vai a» su una riga sola che scorre di lato; «Chiudi tutto» fisso in fondo */
+.fvee-app nav.fvee-jump { flex-wrap: nowrap; }
+.fvee-app .fvee-jump__label { flex: none; }
+.fvee-app .fvee-jump__list {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 0.4em; overflow-x: auto; scrollbar-width: thin;
+  padding: 3px; scroll-padding-inline: 0.5em;
+}
+.fvee-app .fvee-jump__list > .fvee-jump__chip { flex: none; white-space: nowrap; }
+.fvee-app nav.fvee-jump > .fvee-jump__all { flex: none; margin-left: 0; white-space: nowrap; }
+/* v0.55.1: la riga finisce con una sfumatura e uno stacco netto: si capisce che scorre e non si accavalla a «Chiudi tutto» */
+.fvee-app .fvee-jump__list.has-more {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3.5em), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3.5em), transparent);
+}
+.fvee-app nav.fvee-jump > .fvee-jump__all { margin-left: 0.75em; position: relative; overflow: visible; }
+.fvee-app nav.fvee-jump > .fvee-jump__all::before {
+  content: ""; position: absolute; left: calc(-0.45em - 2px); top: 15%; bottom: 15%; width: 2px; border-radius: 1px;
+  background: var(--fvee-text-muted); opacity: 0.6; pointer-events: none;
+}
+/* N4: specie e background su due righe, senza «·» che resta da solo a inizio riga */
+.fvee-app .fvee-hero__details { flex-direction: column; gap: 0; }
+.fvee-app .fvee-hero__details > span + span::before { content: none; }
+/* N4 (computer): «Modifica» sopra il ritratto, il nome usa tutta la larghezza della colonna */
+.fvee-app:not(.fvee-fullscreen) .fvee-hero {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "edit text" "portrait text";
+  column-gap: var(--fvee-gap); row-gap: 0.5em; align-items: center;
+}
+.fvee-app:not(.fvee-fullscreen) .fvee-hero__edit { position: static; grid-area: edit; justify-self: center; align-self: end; }
+.fvee-app:not(.fvee-fullscreen) .fvee-hero__portrait-wrap { grid-area: portrait; align-self: start; }
+.fvee-app:not(.fvee-fullscreen) .fvee-hero__text { grid-area: text; padding-right: 0; }
+.fvee-app:not(.fvee-fullscreen) .fvee-hero:not(:has(.fvee-hero__edit)) { grid-template-areas: "portrait text"; }
+/* N6: sul telefono nel titolo della finestra solo l'icona; il nome resta grande nell'intestazione (e per i lettori di schermo) */
+.application.fvee-app.fvee-fullscreen .window-header .window-title {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+/* N7: gettoni Azione / Azione bonus / Reazione alti 44 px sul telefono e sugli schermi touch (anche con accessibilità spenta) */
+.fvee-app.fvee-fullscreen .fvee-eco__slot { min-height: 2.75rem; }
+@media (pointer: coarse) { .fvee-app .fvee-eco__slot { min-height: 2.75rem; } }
+.application.fvee-app.fvee-fullscreen .window-header .window-icon { margin-right: auto; }
+
+/* v0.56.0 (M4): nomi lunghi con il carattere leggibile, un po' più piccolo (il carattere decorativo del tema è largo) */
+.fvee-app .fvee-hero__name.is-long { font-family: var(--fvee-font, inherit); font-size: 1.4em; letter-spacing: 0; }
+.fvee-app.fvee-fullscreen .fvee-hero__name.is-long { font-size: 1.2em; }
+
+/* ==========================================================================
+   v0.58.0 — Fase 7, passo 2: menu rapido ad anello (preferenza del giocatore)
+   ========================================================================== */
+.fvee-app .fvee-radial__fab {
+  position: absolute; right: 1rem; bottom: 1rem; z-index: 9;
+  --fab-k: min(var(--fvee-scale, 1), 1.5);   /* a zoom alto cresce, ma non oltre 1,5× (non copre la scheda) */
+  width: calc(3.6rem * var(--fab-k)); height: calc(3.6rem * var(--fab-k)); min-width: 44px; min-height: 44px;
+  padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: calc(1.5rem * var(--fab-k));
+  background: var(--fvee-accent); color: var(--fvee-accent-text, #111); border: 2px solid color-mix(in srgb, var(--fvee-accent) 60%, white);
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.45);
+}
+.fvee-app .fvee-radial__fab[aria-expanded="true"] { display: none; }
+.fvee-app.fvee-fullscreen .fvee-radial__fab {
+  position: fixed; right: auto; left: 50%; translate: -50% 0;
+  bottom: calc(var(--fvee-target, 44px) + 1.4em + env(safe-area-inset-bottom));
+}
+.fvee-app .fvee-radial__fab:focus-visible, .fvee-app .fvee-radial__item:focus-visible, .fvee-app .fvee-radial__center:focus-visible {
+  outline: 3px solid var(--fvee-focus, var(--fvee-accent)); outline-offset: 3px;
+}
+
+/* Fondo scuro e ruota: misure in base allo spazio (cqmin), così la ruota sta sempre dentro, anche a zoom alto */
+.fvee-app .fvee-radial__ring {
+  position: absolute; inset: 0; z-index: 11; display: grid; place-items: center;
+  background: rgba(0, 0, 0, 0.72); container-type: size;
+}
+.fvee-app.fvee-fullscreen .fvee-radial__ring { position: fixed; }
+.fvee-app .fvee-radial__ring[hidden] { display: none; }
+.fvee-app.fvee-hc .fvee-radial__ring { background: rgba(0, 0, 0, 0.88); }
+
+/* v0.60.0: ruota a spicchi vera. Un disco diviso in fette che si toccano (separate da un filo scuro), foro al centro. */
+.fvee-app .fvee-radial__wheel {
+  --D: min(30em, 94cqmin);
+  position: relative; width: var(--D); height: var(--D); border-radius: 50%;
+  background: #0d0e12; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12), 0 1.2em 3em rgba(0, 0, 0, 0.6);
+  container-type: inline-size;
+  animation: fvee-radial-in 0.14s ease-out;
+}
+.fvee-app .fvee-radial__wheel[hidden] { display: none; }
+@keyframes fvee-radial-in { from { opacity: 0; scale: 0.92; } }
+.fvee-app.fvee-reduce-motion .fvee-radial__wheel { animation: none; }
+
+/* Fetta: copre tutto il disco, ritagliata a spicchio attorno all'angolo --a (ampiezza --span, filo di 0,7°) */
+.fvee-app .fvee-radial__item {
+  --c: var(--fvee-accent);
+  --g: 0.7deg; --a1: calc(var(--a) - var(--span) / 2 + var(--g)); --a2: calc(var(--a) + var(--span) / 2 - var(--g));
+  --q1: calc(var(--a) - var(--span) / 4); --q2: calc(var(--a) + var(--span) / 4);
+  position: absolute; inset: 0; width: auto; height: auto; min-height: 0; margin: 0; padding: 0;
+  border: none; border-radius: 50%; box-shadow: none; transform: none;
+  clip-path: polygon(50% 50%,
+    calc(50% + cos(var(--a1)) * 75%) calc(50% + sin(var(--a1)) * 75%),
+    calc(50% + cos(var(--q1)) * 75%) calc(50% + sin(var(--q1)) * 75%),
+    calc(50% + cos(var(--a)) * 75%) calc(50% + sin(var(--a)) * 75%),
+    calc(50% + cos(var(--q2)) * 75%) calc(50% + sin(var(--q2)) * 75%),
+    calc(50% + cos(var(--a2)) * 75%) calc(50% + sin(var(--a2)) * 75%));
+  background: radial-gradient(circle at 50% 50%, transparent 0 15%, color-mix(in srgb, var(--c) 30%, #17181e) 15% 100%);
+  color: var(--fvee-text, #eee); font: inherit; line-height: 1.12; cursor: pointer;
+}
+.fvee-app .fvee-radial__item.is-action { --c: var(--fvee-act, #8fe39b); }
+.fvee-app .fvee-radial__item.is-bonus { --c: var(--fvee-bonus, #ffc36b); }
+.fvee-app .fvee-radial__item.is-reaction { --c: var(--fvee-react, #c8b3ff); }
+.fvee-app .fvee-radial__item.is-move { --c: #f0d264; }
+.fvee-app .fvee-radial__item.is-spells { --c: #7cc4ff; }
+.fvee-app .fvee-radial__item.is-target { --c: #ff8a7a; }
+.fvee-app .fvee-radial__wheel.is-sub.is-action { --c: var(--fvee-act, #8fe39b); }
+.fvee-app .fvee-radial__wheel.is-sub.is-bonus { --c: var(--fvee-bonus, #ffc36b); }
+.fvee-app .fvee-radial__wheel.is-sub.is-reaction { --c: var(--fvee-react, #c8b3ff); }
+.fvee-app .fvee-radial__wheel.is-sub.is-spells { --c: #7cc4ff; }
+.fvee-app .fvee-radial__wheel.is-sub.is-target { --c: #ff8a7a; }
+.fvee-app .fvee-radial__wheel.is-sub .fvee-radial__item { --c: inherit; }
+
+/* Contenuto al centro della fetta (a metà tra foro e bordo), largo quanto la fetta permette */
+.fvee-app .fvee-radial__body {
+  position: absolute; left: calc(50% + cos(var(--a)) * 32.5%); top: calc(50% + sin(var(--a)) * 32.5%); translate: -50% -50%;
+  width: min(calc(60% * sin(min(var(--span), 180deg) / 2)), 31%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.12em; text-align: center; pointer-events: none;
+  font-size: min(1em, 4.3cqi);
+}
+.fvee-app .fvee-radial__wheel.is-many .fvee-radial__body { font-size: min(0.92em, 3.7cqi); }
+.fvee-app .fvee-radial__icon { font-size: 1.6em; line-height: 1; color: var(--c); }
+.fvee-app .fvee-radial__icon svg { width: 1em; height: 1em; fill: color-mix(in srgb, var(--c) 35%, transparent); stroke: var(--c); stroke-width: 2.2; }
+.fvee-app .fvee-radial__img { width: 2em; height: 2em; border-radius: 0.35em; object-fit: cover; flex: none; border: 1px solid rgba(255, 255, 255, 0.25); }
+.fvee-app .fvee-radial__label {
+  font-weight: 800; font-size: 0.95em; overflow-wrap: anywhere; max-width: 100%;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+}
+.fvee-app .fvee-radial__state {
+  font-size: 0.78em; color: color-mix(in srgb, var(--fvee-text, #eee) 78%, transparent); max-width: 100%;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden;
+}
+
+/* Toccata / con il fuoco: la fetta si accende del suo colore e il testo diventa scuro (contrasto alto).
+   Il contorno del fuoco seguirebbe il riquadro, non la fetta: per questo il segnale è il riempimento. */
+.fvee-app .fvee-radial__item:hover, .fvee-app .fvee-radial__item:focus-visible {
+  outline: none; background: radial-gradient(circle at 50% 50%, transparent 0 15%, var(--c) 15% 100%); color: #111;
+}
+.fvee-app .fvee-radial__item:hover .fvee-radial__icon, .fvee-app .fvee-radial__item:focus-visible .fvee-radial__icon,
+.fvee-app .fvee-radial__item:hover .fvee-radial__state, .fvee-app .fvee-radial__item:focus-visible .fvee-radial__state { color: #111; }
+.fvee-app .fvee-radial__item:focus-visible .fvee-radial__label { text-decoration: underline; text-decoration-thickness: 2px; }
+.fvee-app .fvee-radial__item:active { filter: brightness(1.12); }
+
+/* Già usata / non ora: fetta scura a righe + nome barrato (si capisce anche senza colori) */
+.fvee-app .fvee-radial__item.is-off {
+  background: radial-gradient(circle at 50% 50%, transparent 0 15%, transparent 15% 100%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, #17181e) 0 0.55em, #17181e 0.55em 1.1em);
+}
+.fvee-app .fvee-radial__item.is-off .fvee-radial__label { text-decoration: line-through; text-decoration-thickness: 2px; }
+.fvee-app .fvee-radial__item.is-off .fvee-radial__icon { color: color-mix(in srgb, var(--c) 60%, #777); }
+.fvee-app .fvee-radial__opt:disabled { cursor: not-allowed; opacity: 1; }
+.fvee-app .fvee-radial__opt:disabled:hover { background: radial-gradient(circle at 50% 50%, transparent 0 15%, transparent 15% 100%),
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, #17181e) 0 0.55em, #17181e 0.55em 1.1em); color: var(--fvee-text, #eee); }
+.fvee-app .fvee-radial__opt:disabled .fvee-radial__img { filter: grayscale(1) brightness(0.8); }
+.fvee-app .fvee-radial__item.is-all { --c: #9aa3b5; }
+.fvee-app .fvee-radial__item.is-on .fvee-radial__label::before { content: "◎ "; }   /* bersaglio già scelto */
+
+/* Foro centrale: chiudi (anello 1) o indietro (anello 2), con il nome dell'anello */
+.fvee-app .fvee-radial__center {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 2;
+  width: 29%; height: 29%; min-width: 44px; min-height: 44px; padding: 0.3em; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15em;
+  background: #17181e; color: var(--fvee-text, #eee); border: 3px solid color-mix(in srgb, var(--c, #888) 70%, #17181e);
+  font-size: min(1em, 4cqi); line-height: 1.1; box-shadow: 0 0 0 0.35em #0d0e12;
+}
+.fvee-app .fvee-radial__center > i { font-size: 1.5em; }
+.fvee-app .fvee-radial__center small { font-size: 0.78em; font-weight: 700; max-width: 100%; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.fvee-app .fvee-radial__center:hover, .fvee-app .fvee-radial__center:focus-visible { background: #2a2c35; }
+.fvee-app .fvee-radial__center:focus-visible { outline: 3px solid var(--fvee-focus, var(--fvee-accent)); outline-offset: 3px; }
+
+.fvee-app.fvee-hc .fvee-radial__item { background: radial-gradient(circle at 50% 50%, transparent 0 15%, #000 15% 100%); color: #fff; }
+.fvee-app.fvee-hc .fvee-radial__wheel { background: #fff; }   /* fili bianchi tra le fette */
+.fvee-app.fvee-hc .fvee-radial__item:hover, .fvee-app.fvee-hc .fvee-radial__item:focus-visible { background: radial-gradient(circle at 50% 50%, transparent 0 15%, #ff0 15% 100%); color: #000; }
+.fvee-app.fvee-hc .fvee-radial__center { background: #000; border-color: #fff; }
+
+/* Invito a provarlo (si chiude per sempre con ×) */
+/* v0.58.1: riga sua sotto i gettoni (prima stava accanto e mandava Azione / Bonus / Reazione su due righe) */
+.fvee-app .fvee-radial-invite { display: flex; align-items: center; gap: 0.4em; margin: 0.5em 0 0; }
+.fvee-app .fvee-radial-invite__try { flex: 1 1 auto; justify-content: center; border-style: dashed; white-space: normal; }
+.fvee-app .fvee-radial-invite__x { flex: none; }
+/* Il pulsante rotondo non copre l'ultimo pulsante della scheda: spazio in fondo alla parte che scorre */
+.fvee-app:has(.fvee-radial) .fvee-sheet__main, .fvee-app.fvee-fullscreen:has(.fvee-radial) .fvee-sheet__layout { padding-bottom: calc(4.6rem * min(var(--fvee-scale, 1), 1.5)); }
+
+
+/* v0.65.0 — «Sali di livello» sotto il ritratto: pulsante largo, PE con barra; si illumina quando i PE bastano */
+.fvee-app .fvee-levelup { display: grid; gap: 0.4rem; margin: 0.5rem 0 0.75rem; }
+.fvee-app .fvee-levelup__xp { display: grid; gap: 0.25rem; }
+.fvee-app .fvee-levelup__xptext { font-size: 0.9em; color: var(--fvee-text-muted); }
+.fvee-app .fvee-levelup__xptext b { color: var(--fvee-text); font-variant-numeric: tabular-nums; }
+.fvee-app .fvee-levelup__bar {
+  display: block; height: 0.5rem; border-radius: 999px; overflow: hidden;
+  background: linear-gradient(90deg, var(--fvee-accent) var(--pct, 0%), var(--fvee-surface-3) var(--pct, 0%));
+  border: 1px solid var(--fvee-border);
+}
+.fvee-app .fvee-levelup__btn { width: 100%; min-height: var(--fvee-target, 2.75rem); justify-content: center; gap: 0.5em; font-weight: 700; }
+.fvee-app .fvee-levelup.is-ready .fvee-levelup__btn { outline: 2px solid var(--fvee-accent); outline-offset: 2px; }
+.fvee-app .fvee-levelup__ready { margin: 0; font-weight: 700; color: var(--fvee-text); }
+.fvee-app .fvee-levelup__ready i { color: var(--fvee-accent); }
+.fvee-app .fvee-leveldown { display: grid; gap: 0.5rem; }
+.fvee-app .fvee-leveldown__btn { min-height: var(--fvee-target, 2.75rem); justify-content: flex-start; }
+/* Scelta della classe: un pulsante grande per riga */
+.application.fvee-levelpick .form-footer { flex-direction: column; align-items: stretch; }
+.application.fvee-levelpick .form-footer button { min-height: 2.75rem; }
+/* Finestra degli avanzamenti di dnd5e (salita di livello) sul telefono: opaca, larga quanto lo schermo, testi più grandi */
+body.fvee-compact .application.advancement.manager {
+  background: var(--fvee-t-base, #1d1e24) !important; backdrop-filter: none; -webkit-backdrop-filter: none;
+  width: min(460px, calc(100vw - 1rem)) !important; left: 50% !important; translate: -50% 0;
+  max-height: calc(100dvh - 1rem); z-index: 200;
+}
+body.fvee-compact .application.advancement.manager .window-content { font-size: 1rem; overflow-y: auto; }
+body.fvee-compact .application.advancement.manager button { min-height: 2.75rem; }
+
+/* v0.66.0 — Attacco extra: scritta «ancora N attacchi» sul gruppo Azione; il Master vede «Usa» forzabile tratteggiato */
+.fvee-app .fvee-attacknote { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.85em; font-weight: 700; color: var(--fvee-ok, #6fd08c); }
+.fvee-app .fvee-btn[data-forced] { border-style: dashed; opacity: 0.85; }
+.fvee-app .fvee-radial__opt[data-forced] .fvee-radial__state { text-decoration: line-through; }
+
+/* v0.67.0 — «Cerca» nella scheda (sotto il ritratto) */
+.fvee-app .fvee-sheet-search { width: 100%; min-height: var(--fvee-target, 2.75rem); justify-content: center; gap: 0.5em; margin-top: 0.5rem; }

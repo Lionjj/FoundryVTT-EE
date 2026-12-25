@@ -1,0 +1,24 @@
+/* Alto contrasto (attivo solo con modalità accessibile + opzione): nero/bianco/giallo, bordi spessi. */
+.fvee-app.fvee-hc,
+.fvee-app.fvee-themed.fvee-glass-off.fvee-hc {
+  --fvee-surface: #000000;
+  --fvee-surface-2: #000000;
+  --fvee-surface-3: #111111;
+  --fvee-text: #ffffff;
+  --fvee-text-muted: #ffffff;
+  --fvee-border: #ffffff;
+  --fvee-accent: #ffff00;
+  --fvee-accent-text: #000000;
+  --fvee-ok: #00ff66;
+  --fvee-warn: #ffff00;
+  --fvee-danger: #ff6b6b;
+  --fvee-focus: #00e5ff;
+  --fvee-border-w: 0.125em;
+  --fvee-act: #00e676;
+  --fvee-bonus: #ffb300;
+  --fvee-react: #d4a8ff;
+}
+.fvee-app.fvee-hc .fvee-hint { font-style: normal; }
+.fvee-app.fvee-hc .is-disabled { opacity: 1; text-decoration: line-through; }
+.fvee-app.fvee-hc .fvee-btn:hover,
+.fvee-app.fvee-hc .fvee-btn:focus-visible { outline-color: var(--fvee-focus); }

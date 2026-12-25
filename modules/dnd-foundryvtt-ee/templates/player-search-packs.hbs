@@ -1,0 +1,27 @@
+{{!-- v0.70.0 Il Master sceglie i compendi della ricerca dei giocatori --}}
+<div class="fvee-pp">
+  <p class="fvee-hint">{{localize "FVEE.PSearch.Packs.Intro"}}</p>
+  <div class="fvee-pp__list">
+    {{#each groups}}
+    <fieldset class="fvee-pp__group" data-pp-group="{{doc}}">
+      <legend>{{label}} <span class="fvee-count">{{on}}/{{packs.length}}</span></legend>
+      <div class="fvee-pp__bulk">
+        <button type="button" class="fvee-btn" data-action="ppAll" data-group="{{doc}}">{{localize "FVEE.PSearch.Packs.All"}}</button>
+        <button type="button" class="fvee-btn" data-action="ppNone" data-group="{{doc}}">{{localize "FVEE.PSearch.Packs.None"}}</button>
+      </div>
+      {{#each packs}}
+      <label class="fvee-pp__pack">
+        <input type="checkbox" data-pack="{{id}}" {{#if on}}checked{{/if}}>
+        <span class="fvee-pp__txt"><strong>{{title}}</strong>
+          <small>{{origin}}{{#if count}} · {{count}}{{/if}}</small>
+          {{#if hiddenByFoundry}}<small class="fvee-pp__warn"><i class="fa-solid fa-eye-slash" inert></i> {{localize "FVEE.PSearch.Packs.HiddenByFoundry"}}</small>{{/if}}
+        </span>
+      </label>
+      {{/each}}
+    </fieldset>
+    {{/each}}
+  </div>
+  <div class="fvee-pp__foot">
+    <button type="button" class="fvee-btn fvee-btn--primary" data-action="ppSave"><i class="fa-solid fa-floppy-disk" inert></i> {{localize "FVEE.PSearch.Packs.Save"}}</button>
+  </div>
+</div>

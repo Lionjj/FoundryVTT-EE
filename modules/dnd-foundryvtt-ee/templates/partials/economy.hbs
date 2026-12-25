@@ -1,0 +1,111 @@
+{{!-- Azioni del turno stile BG3: UNICA fonte di verità (schermo del Master e scheda del giocatore).
+  Parametri: eco (getEconomy), edit (bool: comandi del Master), compact (bool: solo le forme),
+  open (bool: clic sul gettone = filtra la lista del mostro), slots (gettoni degli slot incantesimo), spellFilter (bool) --}}
+{{#if compact}}
+<span class="fvee-eco is-compact" role="img" aria-label="{{localize "FVEE.Economy.Title"}}: {{#each eco.slots}}{{localize label}} {{left}}/{{max}}; {{/each}}">
+  {{#each eco.slots}}<svg class="fvee-eco__dot is-{{key}} {{#if used}}is-used{{/if}}" viewBox="0 0 24 24" aria-hidden="true"><path d="{{shape}}"></path></svg>{{#if multi}}<span class="fvee-eco__dotn">{{left}}</span>{{/if}}{{/each}}
+  {{#if eco.legendary}}<span class="fvee-eco__legmini" aria-hidden="true">{{eco.legendary.left}}◆</span>{{/if}}
+</span>
+{{else}}
+<div class="fvee-eco" role="group" aria-label="{{localize "FVEE.Economy.Title"}}">
+  <div class="fvee-eco__slots">
+    {{#each eco.slots}}
+    <span class="fvee-eco__token is-{{key}} {{#if used}}is-used{{/if}} {{#if filtered}}is-filtered{{/if}}{{#if ../pick}}{{#if (eq key ../filterKey)}} is-filtered{{/if}}{{/if}}">
+      {{#if ../edit}}<button type="button" class="fvee-eco__slot" data-action="ecoChip" data-key="{{key}}"
+          {{#if ../open}}aria-pressed="{{#if filtered}}true{{else}}false{{/if}}" data-tooltip="{{localize "FVEE.Economy.ShowList"}}"{{else}}data-tooltip="{{localize "FVEE.Economy.MarkOne"}}"{{/if}}>
+      {{else if ../pick}}<button type="button" class="fvee-eco__slot {{#if (eq key ../filterKey)}}is-picked{{/if}}" data-action="actFilter" data-key="{{key}}"
+          aria-pressed="{{#if (eq key ../filterKey)}}true{{else}}false{{/if}}" data-tooltip="{{localize "FVEE.Economy.PickHint"}}">
+      {{else}}<span class="fvee-eco__slot">{{/if}}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{shape}}"></path></svg>
+        <span class="fvee-eco__label">{{localize label}}</span>
+        {{#if multi}}<span class="fvee-eco__count">{{left}}/{{max}}</span>{{/if}}
+        <span class="fvee-visually-hidden">— {{#if used}}{{localize "FVEE.Economy.Used"}}{{else}}{{localize "FVEE.Economy.Available"}}{{/if}}</span>
+      {{#if ../edit}}</button>{{else if ../pick}}</button>{{else}}</span>{{/if}}
+      {{#if ../edit}}{{#if some}}<button type="button" class="fvee-eco__undo" data-action="ecoRelease" data-key="{{key}}"
+          aria-label="{{localize "FVEE.Economy.GiveBack"}}: {{localize label}}" data-tooltip="{{localize "FVEE.Economy.GiveBack"}}"><i class="fa-solid fa-rotate-left" inert></i></button>{{/if}}{{/if}}
+    </span>
+    {{/each}}
+    {{#if eco.legendary}}
+    <span class="fvee-eco__token is-legendary {{#unless eco.legendary.left}}is-used{{/unless}} {{#if legFilter}}is-filtered{{/if}}">
+      {{#if edit}}<button type="button" class="fvee-eco__slot" data-action="ecoChip" data-key="legendary"
+          {{#if open}}aria-pressed="{{#if legFilter}}true{{else}}false{{/if}}" data-tooltip="{{localize "FVEE.Economy.ShowList"}}"{{/if}}>
+      {{else}}<span class="fvee-eco__slot">{{/if}}
+        {{#unless edit}}<span class="fvee-eco__pips" aria-hidden="true">{{#each eco.legendary.pips}}<svg class="{{#if used}}is-used{{/if}}" viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z"></path></svg>{{/each}}</span>{{/unless}}
+        <span class="fvee-eco__label">{{localize "FVEE.Economy.LegendaryShort"}} {{eco.legendary.left}}/{{eco.legendary.max}}</span>
+      {{#if edit}}</button>{{else}}</span>{{/if}}
+      {{!-- v0.80.6: tocca un rombo pieno per usare un'azione leggendaria, uno vuoto per rimetterla --}}
+      {{#if edit}}<span class="fvee-eco__pips fvee-pipbtns">{{#each eco.legendary.pips}}<button type="button" class="fvee-pipbtn {{#if used}}is-used{{/if}}" data-action="legPip" data-used="{{#if used}}1{{else}}0{{/if}}"
+          aria-label="{{#if used}}{{localize "FVEE.Economy.PipRestore"}}{{else}}{{localize "FVEE.Economy.PipSpend"}}{{/if}}" data-tooltip="{{#if used}}{{localize "FVEE.Economy.PipRestore"}}{{else}}{{localize "FVEE.Economy.PipSpend"}}{{/if}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z"></path></svg></button>{{/each}}</span>{{/if}}
+    </span>
+    {{/if}}
+    {{#if edit}}
+    <details class="fvee-eco__more">
+      <summary><i class="fa-solid fa-sliders" inert></i> {{localize "FVEE.Economy.More"}}</summary>
+      <div class="fvee-eco__menu">
+        <h5>{{localize "FVEE.Economy.ExtraTitle"}}</h5>
+        <p>{{localize "FVEE.Economy.ExtraHint"}}</p>
+        {{#each eco.slots}}
+        <span class="fvee-eco__menurow"><span>{{localize label}}</span>
+          <button type="button" class="fvee-eco__mini" data-action="ecoExtra" data-key="{{key}}" data-step="-1" {{#unless multi}}disabled{{/unless}} aria-label="{{localize "FVEE.Economy.ExtraRemove"}}: {{localize label}}">−</button>
+          <b class="fvee-eco__menunum">{{max}}</b>
+          <button type="button" class="fvee-eco__mini" data-action="ecoExtra" data-key="{{key}}" data-step="1" aria-label="{{localize "FVEE.Economy.ExtraAdd"}}: {{localize label}}">+</button>
+        </span>
+        {{/each}}
+        <h5>{{localize "FVEE.Economy.ResetTitle"}}</h5>
+        <p>{{localize "FVEE.Economy.ResetHint"}}</p>
+        <button type="button" class="fvee-eco__mini is-wide" data-action="ecoReset"><i class="fa-solid fa-rotate-left" inert></i> {{localize "FVEE.Economy.Reset"}}</button>
+      </div>
+    </details>
+    {{/if}}
+  </div>
+
+  {{#if slots.length}}
+  <div class="fvee-eco__spells">
+    {{#if edit}}{{#if open}}<button type="button" class="fvee-eco__spellbtn {{#if spellFilter}}is-filtered{{/if}}" data-action="ecoChip" data-key="spell" aria-pressed="{{#if spellFilter}}true{{else}}false{{/if}}" data-tooltip="{{localize "FVEE.Economy.ShowList"}}">
+      <i class="fa-solid fa-wand-sparkles" inert></i> {{localize "FVEE.Monster.Spells"}}</button>{{/if}}{{/if}}
+    {{#each slots}}
+    <span class="fvee-eco__slotlvl" {{#unless ../edit}}data-tooltip="{{localize "FVEE.GM.Slots"}} {{label}}: {{value}}/{{max}}"{{/unless}}>
+      <b>{{label}}</b>{{#each pips}}{{#if ../../edit}}<button type="button" class="fvee-pipbtn {{#if used}}is-used{{/if}}" data-action="slotPip" data-key="{{../key}}" data-used="{{#if used}}1{{else}}0{{/if}}"
+          aria-label="{{localize "FVEE.GM.Slots"}} {{../label}}: {{#if used}}{{localize "FVEE.Economy.PipRestore"}}{{else}}{{localize "FVEE.Economy.PipSpend"}}{{/if}}" data-tooltip="{{localize "FVEE.GM.Slots"}} {{../label}} {{../value}}/{{../max}} · {{#if used}}{{localize "FVEE.Economy.PipRestore"}}{{else}}{{localize "FVEE.Economy.PipSpend"}}{{/if}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path></svg></button>{{else}}<svg class="{{#if used}}is-used{{/if}}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path></svg>{{/if}}{{/each}}
+      <span class="fvee-visually-hidden">{{value}}/{{max}}</span>
+    </span>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="fvee-eco__move">
+    {{#if eco.move.modes.length}}
+    <span class="fvee-eco__modes" role="group" aria-label="{{localize "FVEE.Economy.MoveType"}}" {{#if eco.move.multiMode}}data-tooltip="{{localize "FVEE.Economy.ModeShared"}}"{{/if}}>
+      {{#each eco.move.modes}}
+        {{#if ../edit}}<button type="button" class="fvee-eco__mode {{#if active}}is-on{{/if}} {{#unless left}}is-out{{/unless}}" data-action="ecoMode" data-mode="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}" data-tooltip="{{localize label}}: {{localize "FVEE.Economy.ModeLeft"}} {{left}} / {{speed}} {{../eco.move.unit}}">
+        {{else}}<span class="fvee-eco__mode {{#if active}}is-on{{/if}} {{#unless left}}is-out{{/unless}}" data-tooltip="{{localize label}}: {{localize "FVEE.Economy.ModeLeft"}} {{left}} / {{speed}} {{../eco.move.unit}}">{{/if}}
+          <i class="fa-solid {{icon}}" inert></i><span class="fvee-visually-hidden">{{localize label}}</span>{{#if ../eco.move.multiMode}}<span class="fvee-eco__modeleft">{{left}}</span>{{/if}}
+        {{#if ../edit}}</button>{{else}}</span>{{/if}}
+      {{/each}}
+    </span>
+    {{/if}}
+    {{!-- v0.77.0: per il Master la barra è un pulsante — toccandola compaiono −1 / +1 / Scatto (meno pulsanti a vista) --}}
+    {{#if edit}}<button type="button" class="fvee-eco__movebtn {{#if moveOpen}}is-open{{/if}}" data-action="ecoMoveTools" aria-expanded="{{#if moveOpen}}true{{else}}false{{/if}}"
+      data-tooltip="{{localize "FVEE.Economy.MoveToolsHint"}}">{{/if}}
+    <span class="fvee-eco__movebar" role="meter" aria-valuemin="0" aria-valuemax="{{eco.move.max}}" aria-valuenow="{{eco.move.left}}"
+          aria-label="{{localize "FVEE.Economy.MoveLeft"}}"><span style="width: {{eco.move.pct}}%"></span></span>
+    <span class="fvee-eco__movetxt"><b>{{eco.move.left}}</b>/{{eco.move.max}} {{eco.move.unit}}{{#if eco.move.dash}} · {{localize "FVEE.Economy.Dash"}}{{/if}}
+      {{#if eco.move.auto}}<i class="fa-solid fa-wand-magic-sparkles fvee-eco__auto" inert data-tooltip="{{localize "FVEE.Economy.AutoMove"}}"></i>{{/if}}</span>
+    {{#if edit}}<i class="fa-solid fa-sliders fvee-eco__movechev" inert></i></button>{{/if}}
+    {{#if eco.move.canUndo}}{{#if (or edit undoMove)}}
+    <button type="button" class="fvee-eco__mini is-wide fvee-eco__undomove" data-action="ecoUndoMove"
+            data-tooltip="{{localize "FVEE.Economy.UndoMoveHint"}}"><i class="fa-solid fa-arrow-rotate-left" inert></i> {{localize "FVEE.Economy.UndoMove"}} ({{eco.move.lastMove}} {{eco.move.unit}})</button>
+    {{/if}}{{/if}}
+    {{#if edit}}
+    <span class="fvee-eco__tools">
+      {{#if eco.move.prone}}<button type="button" class="fvee-eco__mini is-wide is-warn" data-action="ecoStand" data-tooltip="{{localize "FVEE.Economy.StandHint"}}"><i class="fa-solid fa-person-arrow-up-from-line" inert></i> {{localize "FVEE.Economy.Stand"}}</button>{{/if}}
+      {{#if moveOpen}}
+      <button type="button" class="fvee-eco__mini" data-action="ecoMove" data-step="-1" aria-label="{{localize "FVEE.Economy.MoveBack"}}" data-tooltip="{{localize "FVEE.Economy.MoveBack"}}">−1</button>
+      <button type="button" class="fvee-eco__mini" data-action="ecoMove" data-step="1" aria-label="{{localize "FVEE.Economy.MoveStep"}}" data-tooltip="{{localize "FVEE.Economy.MoveStep"}}">+1</button>
+      <button type="button" class="fvee-eco__mini is-wide {{#if eco.move.dash}}is-on{{/if}}" data-action="ecoDash" aria-pressed="{{#if eco.move.dash}}true{{else}}false{{/if}}" data-tooltip="{{localize "FVEE.Economy.DashHint"}}">{{localize "FVEE.Economy.Dash"}}</button>
+      {{/if}}
+    </span>
+    {{/if}}
+  </div>
+</div>
+{{/if}}

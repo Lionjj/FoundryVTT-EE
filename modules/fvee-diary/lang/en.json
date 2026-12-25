@@ -1,0 +1,77 @@
+{
+  "FVEE": {
+    "Diary": {
+      "JournalName": "Summaries",
+      "PageName": "Session {n} — {date}",
+      "Date": "Date",
+      "Present": "Present",
+      "Master": "GM",
+      "Places": "Places",
+      "People": "NPCs",
+      "Happened": "What happened",
+      "Remember": "To remember",
+      "Today": "Today's session (Summaries)",
+      "TodayHint": "Opens today's page in the group journal «Summaries», ready with date, attendees and sections. If it exists, opens it.",
+      "NeedGm": "The «Summaries» journal doesn't exist yet: a connected GM is needed to create it the first time. Try again when they're online.",
+      "NotOwner": "You can't add pages to the «Summaries» journal: ask the GM for Owner permission.",
+      "QuickNote": "Quick note",
+      "QuickNoteTip": "Write one line: it goes at the end of today's page with the time (and the round, in combat). The Journal doesn't open.",
+      "QuickNotePlaceholder": "What happened? (Enter to save)",
+      "QuickNoteHint": "Goes at the end of today's page in the «Summaries» journal, under «Quick notes».",
+      "QuickNoteSave": "Add",
+      "QuickNoteDone": "Note added to «{page}».",
+      "QuickNotes": "Quick notes",
+      "Round": "Round {n}",
+      "QuickNoteKey": "Journal quick note",
+      "QuickNoteKeyHint": "Opens the quick note (the «Journal: Quick note» helper must be on in Quick settings).",
+      "IndexNpc": "NPCs",
+      "IndexPlaces": "Places",
+      "IndexHint": "Updated automatically: lists the NPCs and places mentioned with «@» in the sessions. Manual edits here are overwritten.",
+      "IndexEmptyNpc": "No NPC mentioned yet. Type «@» and a name in a session.",
+      "IndexEmptyPlaces": "No place mentioned yet. Type «@» and a name in a session.",
+      "SessionShort": "Session",
+      "MentionedIn": "Mentioned in",
+      "LastTime": "Last time",
+      "LastTimeFrom": "To remember from {name}",
+      "LastTimeOpen": "Open the previous session",
+      "Timeline": "Timeline",
+      "TimelineHint": "Updated automatically: one line per session, with who was there and the places and NPCs mentioned with «@». Manual edits here are overwritten.",
+      "TimelineEmpty": "No sessions yet."
+    },
+    "Mention": {
+      "Person": "Person",
+      "Place": "Place",
+      "Item": "Item",
+      "Journal": "Journal",
+      "Open": "Click to open",
+      "Missing": "The link points to something that no longer exists or that you cannot see.",
+      "Character": "Character",
+      "Npc": "NPC",
+      "NewNpc": "New NPC",
+      "NewPlace": "New place",
+      "NoIndex": "Cannot write to the diary index: you must own «Summaries»."
+    },
+    "Settings": {
+      "diarySessionPage": {
+        "name": "Journal: «Today's session»",
+        "hint": "Adds a button to the Journal that opens today's session page in the group journal «Summaries», ready (date, number, attendees, Places · People · What happened · To remember). This device only."
+      },
+      "diaryQuickNote": {
+        "name": "Journal: «Quick note»",
+        "hint": "Adds «Quick note» to the Journal: write one line, Enter, and it goes at the end of today's page with the time (and the round, in combat). You can also give it a key in Configure Controls. This device only."
+      },
+      "diaryReadable": {
+        "name": "More readable «Summaries» journal",
+        "hint": "When you read the «Summaries» journal: larger, airy text on lines that aren't too long, coloured sections with icons, date and attendees in a box, quick notes lined up like a timeline. Only the look changes, on this device; the text doesn't."
+      },
+      "diaryLinks": {
+        "name": "Journal: «@» links",
+        "hint": "In journal pages type «@» and a few letters: a menu shows characters, places, items and journals. Pick with the arrows and Enter (or tap) and it becomes a link. Only on this device."
+      },
+      "diaryLastTime": {
+        "name": "Diary: «Last time»",
+        "hint": "At the top of each «Summaries» session you see the previous session's «To remember», to read at the start of play. Only shown while reading, the page is not changed. Only on this device."
+      }
+    }
+  }
+}

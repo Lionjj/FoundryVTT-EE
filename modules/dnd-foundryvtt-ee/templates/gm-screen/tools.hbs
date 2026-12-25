@@ -1,0 +1,67 @@
+<section class="fvee-gm-col {{#if active}}is-active{{/if}}" data-col="tools" id="fvee-gm-col-tools" role="tabpanel">
+  <h3 class="fvee-gm-col__title"><i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.GM.Col.tools"}}</h3>
+  <div class="fvee-gm-col__body">
+
+    {{!-- Tiri segreti di gruppo --}}
+    <section class="fvee-gm-tool" aria-labelledby="fvee-gm-t-roll">
+      <h4 id="fvee-gm-t-roll"><i class="fa-solid fa-eye-slash" inert></i> {{localize "FVEE.GM.SecretRoll"}} <span class="fvee-tb__info fvee-gm-info" tabindex="0" role="note" aria-label="{{localize "FVEE.GM.SecretHint"}}" data-tooltip="{{localize "FVEE.GM.SecretHint"}}"><i class="fa-solid fa-circle-info" inert></i></span></h4>
+      <div class="fvee-gm-tool__row">
+        <label class="fvee-visually-hidden" for="fvee-gm-roll-what">{{localize "FVEE.GM.RollWhat"}}</label>
+        <select id="fvee-gm-roll-what" class="fvee-gm-roll-what">
+          <optgroup label="{{localize "FVEE.GM.Skills"}}">
+            {{#each choices.skills}}<option value="{{value}}" {{#if (eq value ../defaultChoice)}}selected{{/if}}>{{label}}</option>{{/each}}
+          </optgroup>
+          <optgroup label="{{localize "FVEE.GM.Saves"}}">
+            {{#each choices.saves}}<option value="{{value}}">{{label}}</option>{{/each}}
+          </optgroup>
+        </select>
+        <label class="fvee-gm-dcbox"><span>{{localize "FVEE.GM.DC"}}</span>
+          <input type="number" class="fvee-gm-roll-dc" min="1" max="40" step="1" inputmode="numeric" placeholder="—">
+        </label>
+        <button type="button" class="fvee-gm-primary" data-gm-tool="roll"><i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.GM.Roll"}}</button>
+      </div>
+      <ol class="fvee-gm-rollout" aria-live="polite"></ol>
+      <details class="fvee-gm-rollhist" hidden>
+        <summary><i class="fa-solid fa-clock-rotate-left" inert></i> {{localize "FVEE.GM.SecretHistory"}} <span class="fvee-gm-rollhist__n"></span></summary>
+        <ol class="fvee-gm-rollhist__list"></ol>
+      </details>
+    </section>
+
+    {{!-- CD --}}
+    <section class="fvee-gm-tool" aria-labelledby="fvee-gm-t-dc">
+      <h4 id="fvee-gm-t-dc"><i class="fa-solid fa-bullseye" inert></i> {{localize "FVEE.GM.DCGen"}}</h4>
+      <div class="fvee-gm-dcs">
+        {{#each dcs}}
+        <button type="button" data-gm-tool="dc" data-dc="{{dc}}" data-tooltip="{{localize "FVEE.GM.UseDC"}}"><b>{{dc}}</b><span>{{label}}</span></button>
+        {{/each}}
+      </div>
+    </section>
+
+    {{!-- Nomi --}}
+    <section class="fvee-gm-tool" aria-labelledby="fvee-gm-t-names">
+      <h4 id="fvee-gm-t-names"><i class="fa-solid fa-signature" inert></i> {{localize "FVEE.GM.Names"}}</h4>
+      <div class="fvee-gm-tool__row">
+        <label class="fvee-visually-hidden" for="fvee-gm-name-style">{{localize "FVEE.GM.NameStyle"}}</label>
+        <select id="fvee-gm-name-style" class="fvee-gm-name-style">
+          {{#each nameStyles}}<option value="{{id}}">{{label}}</option>{{/each}}
+        </select>
+        <button type="button" class="fvee-gm-primary" data-gm-tool="names"><i class="fa-solid fa-shuffle" inert></i> {{localize "FVEE.GM.Generate"}}</button>
+      </div>
+      <ul class="fvee-gm-names" aria-live="polite"></ul>
+    </section>
+
+    {{!-- Tesoro --}}
+    <section class="fvee-gm-tool" aria-labelledby="fvee-gm-t-loot">
+      <h4 id="fvee-gm-t-loot"><i class="fa-solid fa-gem" inert></i> {{localize "FVEE.GM.Treasure"}}</h4>
+      <div class="fvee-gm-tool__row">
+        <label class="fvee-visually-hidden" for="fvee-gm-loot-tier">{{localize "FVEE.GM.TierCR"}}</label>
+        <select id="fvee-gm-loot-tier" class="fvee-gm-loot-tier">
+          {{#each tiers}}<option value="{{id}}">{{localize "FVEE.GM.TierCR"}} {{label}}</option>{{/each}}
+        </select>
+        <button type="button" data-gm-tool="loot" data-mode="individual">{{localize "FVEE.GM.Individual"}}</button>
+        <button type="button" class="fvee-gm-primary" data-gm-tool="loot" data-mode="hoard">{{localize "FVEE.GM.Hoard"}}</button>
+      </div>
+      <div class="fvee-gm-lootout" aria-live="polite"></div>
+    </section>
+  </div>
+</section>

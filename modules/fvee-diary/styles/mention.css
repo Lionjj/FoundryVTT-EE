@@ -1,0 +1,19 @@
+/* v0.82.0 — menu dei collegamenti «@» nei diari: voci grandi, scelta ben visibile anche senza colore */
+#autocomplete.fvee-mention { font-size: 1rem; min-width: 16em; max-width: min(28em, 90vw); padding: 0.3em; }
+#autocomplete.fvee-mention li {
+  display: flex; align-items: center; min-height: 2.6em; padding: 0.35em 0.75em; border-radius: 0.4em; cursor: pointer; line-height: 1.25;
+  border: 2px solid transparent;
+}
+#autocomplete.fvee-mention li.active { background: color-mix(in srgb, var(--color-warm-2, #e8c77a) 35%, transparent); border-color: var(--color-warm-2, #e8c77a); font-weight: 700; }
+/* v0.82.1 — nell'editor dei diari il collegamento si vede come un nome con icona (il codice resta nel testo, nascosto) */
+.ProseMirror .fvee-mlink-hide { display: none; }
+.ProseMirror .fvee-mlink {
+  cursor: pointer; padding: 0.05em 0.35em; border-radius: 0.3em; white-space: nowrap;
+  color: inherit; font-weight: 600; background: color-mix(in srgb, #4fa3ff 16%, transparent); border: 1px solid color-mix(in srgb, #4fa3ff 60%, transparent);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em;
+}
+.ProseMirror .fvee-mlink::before { font-family: var(--font-awesome, "Font Awesome 6 Pro"), "Font Awesome 6 Free"; font-weight: 900; margin-right: 0.3em; content: "\f0c1"; text-decoration: none; display: inline-block; }
+.ProseMirror .fvee-mlink[data-type="Actor"]::before { content: "\f007"; }
+.ProseMirror .fvee-mlink[data-type="Scene"]::before { content: "\f279"; }
+.ProseMirror .fvee-mlink[data-type="Item"]::before { content: "\f290"; }
+.ProseMirror .fvee-mlink[data-type="JournalEntry"]::before, .ProseMirror .fvee-mlink[data-type="JournalEntryPage"]::before { content: "\f02d"; }

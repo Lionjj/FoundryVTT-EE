@@ -1,0 +1,30 @@
+<section class="fvee-gm-col {{#if active}}is-active{{/if}}" data-col="search" id="fvee-gm-col-search" role="tabpanel">
+  <h3 class="fvee-gm-col__title"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "FVEE.GM.Col.search"}}</h3>
+  <div class="fvee-gm-filter">
+    <label class="fvee-visually-hidden" for="fvee-gm-search-q">{{localize "FVEE.GM.SearchPlaceholder"}}</label>
+    <i class="fa-solid fa-magnifying-glass" inert></i>
+    <input type="search" id="fvee-gm-search-q" class="fvee-gm-search-q" placeholder="{{localize "FVEE.GM.SearchPlaceholder"}}" autocomplete="off">
+  </div>
+  {{!-- v0.80.5: stesso aspetto delle schede del personaggio (pillola, icona; i nomi delle scelte non attive nel suggerimento se manca posto) --}}
+  <div class="fvee-gm-kinds fvee-pillbar fvee-pillbar--fit" role="radiogroup" aria-label="{{localize "FVEE.GM.Kinds"}}">
+    {{#each kinds}}
+    <button type="button" class="fvee-gm-kind fvee-pillbar__tab" role="radio" data-kind="{{id}}" aria-checked="{{#if active}}true{{else}}false{{/if}}" data-tooltip="{{label}}"><i class="{{icon}}" inert></i><span class="fvee-pillbar__label">{{label}}</span></button>
+    {{/each}}
+  </div>
+  <div class="fvee-gm-col__body">
+    <p class="fvee-gm-search-status fvee-gm-empty" role="status" aria-live="polite"></p>
+    {{!-- Senza parole: ricerche recenti e mostri della scena (v0.51.0, li scrive gm-screen.js) --}}
+    <div class="fvee-gm-search-start">
+      <section class="fvee-gm-search-start__recent" hidden>
+        <h4><i class="fa-solid fa-clock-rotate-left" inert></i> {{localize "FVEE.GM.Search.Recent"}}</h4>
+        <div class="fvee-gm-search-start__chips"></div>
+      </section>
+      <section class="fvee-gm-search-start__scene" hidden>
+        <h4><i class="fa-solid fa-dragon" inert></i> {{localize "FVEE.GM.Search.Scene"}}</h4>
+        <ul class="fvee-gm-results"></ul>
+      </section>
+    </div>
+    <ul class="fvee-gm-results"></ul>
+    <div class="fvee-gm-detail" hidden></div>
+  </div>
+</section>

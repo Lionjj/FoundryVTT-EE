@@ -1,0 +1,86 @@
+/* v0.71.1 — Tracker dei turni essenziale: cerchi con il ritratto uniti da una linea sottile, nessun riquadro.
+ * In basso una riga sottile con le azioni. Unità relative alla scala del giocatore; niente animazioni né sfocature. */
+.fvee-tt, .fvee-tbar {
+  --tt-s: calc(var(--fvee-scale, 1) * var(--tt-size, 1));
+  --tt-ally: #e8c77a; --tt-enemy: #e0604f; --tt-neutral: #b8b0a0; --tt-gold: #f2d58f; --tt-ink: #f6eedd;
+  pointer-events: auto; font-family: var(--fvee-font, "Signika", sans-serif); color: var(--tt-ink);
+}
+.fvee-tt :where(ol), .fvee-tbar :where(ul) { list-style: none; margin: 0; padding: 0; }
+.fvee-tt { max-width: 100%; margin-top: calc(0.35rem * var(--tt-s)); }
+.fvee-tt__row {
+  position: relative; display: flex; align-items: center; gap: calc(0.7rem * var(--tt-s)); max-width: 100%;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: calc(0.4rem * var(--tt-s)) 0.4rem calc(1.1rem * var(--tt-s));
+}
+/* la linea che unisce i ritratti */
+.fvee-tt__row::before { content: ""; position: absolute; left: 1rem; right: 1rem; top: calc(50% - 0.3rem); height: 1px; background: rgba(242, 213, 143, 0.55); }
+.fvee-tt__slot, .fvee-tt__round, .fvee-tt__divider, .fvee-tt__more { position: relative; flex: none; }
+.fvee-tt__round { display: grid; place-items: center; width: calc(1.9rem * var(--tt-s)); aspect-ratio: 1; border-radius: 50%;
+  background: #1a1510; border: 1px solid var(--tt-gold); font-size: calc(0.8rem * var(--tt-s)); }
+.fvee-tt__divider { color: var(--tt-gold); font-size: calc(0.75rem * var(--tt-s)); background: #1a1510; border-radius: 50%; padding: 0.2rem; }
+.fvee-tt__more { font-size: calc(0.8rem * var(--tt-s)); background: #1a1510; border-radius: 999px; padding: 0 0.4rem; }
+.fvee-tt__card { all: unset; box-sizing: border-box; position: relative; display: grid; justify-items: center; cursor: pointer; border-radius: 50%; }
+.fvee-tt__pic { display: grid; place-items: center; width: calc(2.75rem * var(--tt-s)); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+  background: #2a2118; border: 2px solid var(--tt-side); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6); }
+.fvee-tt__pic img { width: 100%; height: 100%; object-fit: cover; border: none; }
+.fvee-tt__ini { font-weight: 700; font-size: calc(0.9rem * var(--tt-s)); }
+.fvee-tt__card.is-ally { --tt-side: var(--tt-ally); }
+.fvee-tt__card.is-enemy { --tt-side: var(--tt-enemy); }
+.fvee-tt__card.is-neutral { --tt-side: var(--tt-neutral); }
+.fvee-tt__card.is-current .fvee-tt__pic { width: calc(3.6rem * var(--tt-s)); border-width: 3px; box-shadow: 0 0 0 2px #1a1510, 0 0 0 4px var(--tt-side), 0 2px 6px rgba(0, 0, 0, 0.7); }
+.fvee-tt__card.is-next .fvee-tt__pic { border-width: 3px; }
+.fvee-tt__card.is-done { opacity: 0.55; }
+.fvee-tt__card.is-defeated .fvee-tt__pic img, .fvee-tt__card.is-defeated .fvee-tt__ini { filter: grayscale(1); opacity: 0.5; }
+.fvee-tt__card.is-hidden .fvee-tt__pic { border-style: dashed; }
+.fvee-tt__card:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.fvee-tt__dead { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); color: #fff; text-shadow: 0 0 3px #000; font-size: calc(0.9rem * var(--tt-s)); }
+/* PF: una linea sottile sotto il cerchio (alleati in numeri; nemici solo a gradini) */
+.fvee-tt__hp { position: absolute; bottom: calc(-0.45rem * var(--tt-s)); left: 15%; right: 15%; height: 3px; border-radius: 2px; background: rgba(0, 0, 0, 0.65); overflow: hidden; }
+.fvee-tt__hp > span { display: block; height: 100%; background: #7fd68f; }
+.fvee-tt__card.is-enemy .fvee-tt__hp > span { background: #e8a25f; }
+.fvee-tt__hp.is-low > span { background: #ef5b4f; }
+.fvee-tt__name { position: absolute; top: calc(100% + 0.5rem * var(--tt-s)); white-space: nowrap; font-size: calc(0.75rem * var(--tt-s)); font-weight: 700;
+  letter-spacing: 0.04em; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+
+/* Riga delle azioni in basso: testo piccolo maiuscolo, pallini colorati, nessun riquadro */
+.fvee-tbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(0.9rem * var(--tt-s));
+  margin-bottom: calc(0.35rem * var(--tt-s)); font-size: calc(0.72rem * var(--tt-s)); letter-spacing: 0.08em; text-transform: uppercase;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.fvee-tbar__eco { display: flex; gap: calc(0.9rem * var(--tt-s)); }
+.fvee-tbar__a { display: inline-flex; align-items: center; gap: 0.4em; }
+.fvee-tbar__a i { width: 0.65em; height: 0.65em; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px #000; }
+.fvee-tbar__a.is-action { --dot: #6fcf8a; }
+.fvee-tbar__a.is-bonus { --dot: #6fb4ff; }
+.fvee-tbar__a.is-reaction { --dot: #b48cff; }
+.fvee-tbar__a.is-used { opacity: 0.45; text-decoration: line-through; }
+.fvee-tbar__a.is-used i { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+.fvee-tbar__move.is-used { opacity: 0.45; }
+.fvee-tbar__end { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 0.45em; min-height: 2.75rem; padding: 0 0.6em; cursor: pointer;
+  color: var(--tt-gold); font-weight: 700; letter-spacing: 0.08em; border-radius: 0.4rem; }
+.fvee-tbar__end:hover { color: #fff; }
+.fvee-tbar__end:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* v0.72.0 — Condizioni: icone piccole sul bordo in basso a destra del cerchio; azione preparata = clessidra */
+.fvee-tt__conds { position: absolute; right: calc(-0.35rem * var(--tt-s)); bottom: calc(-0.2rem * var(--tt-s)); display: flex; gap: 1px; pointer-events: none; }
+.fvee-tt__conds img { width: calc(0.95rem * var(--tt-s)); height: calc(0.95rem * var(--tt-s)); border: 1px solid #000; border-radius: 50%; background: #1a1510; padding: 1px; box-sizing: border-box; }
+.fvee-tt__cmore, .fvee-tt__ready { display: grid; place-items: center; min-width: calc(0.95rem * var(--tt-s)); height: calc(0.95rem * var(--tt-s)); border-radius: 999px;
+  background: #1a1510; border: 1px solid #000; font-size: calc(0.55rem * var(--tt-s)); font-weight: 700; color: var(--tt-ink); }
+.fvee-tt__ready { color: #7fd0e0; }
+/* «Sei il prossimo»: anello bianco fisso attorno al tuo ritratto (nessuna animazione) */
+.fvee-tt__card.is-mine-next .fvee-tt__pic { box-shadow: 0 0 0 2px #1a1510, 0 0 0 4px #fff, 0 1px 4px rgba(0, 0, 0, 0.6); }
+
+/* Alto contrasto: contorni netti e testo su fondo nero */
+.fvee-tt.fvee-hc { --tt-ally: #ffe08a; --tt-enemy: #ff7a6a; --tt-ink: #fff; }
+.fvee-tt.fvee-hc .fvee-tt__row::before { background: #fff; height: 2px; }
+.fvee-tt.fvee-hc .fvee-tt__pic { border-width: 3px; }
+.fvee-tbar.fvee-hc { background: #000; padding: 0.2rem 0.8rem; border-radius: 999px; font-size: calc(0.85rem * var(--tt-s)); }
+
+/* Schermo stretto (telefono): in alto a tutta larghezza; le azioni sotto la fila */
+@media (max-width: 40rem) {
+  .fvee-tt { position: fixed; top: 0.25rem; left: 0.25rem; right: 0.25rem; margin: 0; z-index: 60; }
+  .fvee-tbar { position: fixed; top: 4.9rem; left: 0.25rem; right: 0.25rem; margin: 0; z-index: 60; gap: 0.5rem; font-size: 0.62rem; letter-spacing: 0.03em; }
+  .fvee-tbar__eco { gap: 0.5rem; }
+  .fvee-tbar__end { min-height: 2.75rem; }
+}
+
+/* v0.75.0: con lo Schermo del Master aperto la riga delle azioni non si vede attraverso il pannello */
+body:has(#fvee-gm-screen.is-open) #fvee-turn-bar { visibility: hidden; }

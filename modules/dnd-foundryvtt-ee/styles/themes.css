@@ -1,0 +1,351 @@
+/* ==========================================================================
+   Temi "liquid glass" di classe — D&D FoundryVTT-EE
+   Le variabili --fvee-t-* di ogni tema sono generate da scripts/themes.js.
+   Ordine di priorità garantito dall'ordine dei file in module.json:
+   tokens → base → sheet → THEMES → high-contrast → readable-font.
+   ========================================================================== */
+
+@font-face { font-family: "FVEE Cinzel"; src: url("../fonts/Cinzel-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "FVEE Fraunces"; src: url("../fonts/Fraunces-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+/* Forme dell'economia d'azione (sempre forma + colore + testo) */
+.fvee-app {
+  --fvee-act: #8fe39b;
+  --fvee-bonus: #ffc36b;
+  --fvee-react: #c8b3ff;
+}
+
+/* Titoli: carattere del tema (sostituito da Atkinson in modalità font leggibile) */
+.fvee-app .fvee-hero__name,
+.fvee-app .fvee-section__summary,
+.fvee-app .fvee-card > legend,
+.application.fvee-app .window-header .window-title {
+  font-family: var(--fvee-font-head, inherit);
+}
+
+/* ---------------------------------------------------------------------------
+   1. FINESTRE DEL MODULO con tema
+   --------------------------------------------------------------------------- */
+.fvee-app.fvee-themed {
+  --fvee-font-head: var(--fvee-t-head);
+  --fvee-surface: color-mix(in srgb, var(--fvee-t-base) 70%, transparent);
+  --fvee-surface-2: rgba(255, 255, 255, 0.08);
+  --fvee-surface-3: rgba(255, 255, 255, 0.12);
+  --fvee-text: #ffffff;
+  --fvee-text-muted: color-mix(in srgb, #ffffff 84%, var(--fvee-t-accent));
+  --fvee-border: rgba(255, 255, 255, 0.30);
+  --fvee-accent: var(--fvee-t-accent);
+  --fvee-accent-text: var(--fvee-t-accent-text);
+  --fvee-radius: 0.9em;
+}
+.application.fvee-app.fvee-themed {
+  background: var(--fvee-surface);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 1em;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 0.8em 2.4em rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.application.fvee-app.fvee-themed .window-header {
+  background: color-mix(in srgb, var(--fvee-t-base) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--fvee-t-accent) 70%, transparent);
+}
+.application.fvee-app.fvee-themed .window-content { background: transparent; }
+.fvee-app.fvee-themed .fvee-card,
+.fvee-app.fvee-themed .fvee-section,
+.fvee-app.fvee-themed .fvee-stat,
+.fvee-app.fvee-themed .fvee-stat__btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.fvee-launcher.fvee-themed,
+.fvee-launcher-menu.fvee-themed {
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* Emblema di classe in filigrana nell'intestazione della scheda */
+.fvee-app .fvee-hero { position: relative; }
+.fvee-app .fvee-hero__emblem {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  width: 5em; height: 5em; opacity: 0.22; pointer-events: none;
+  fill: none; stroke: var(--fvee-accent); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Vetro disattivato: modalità accessibile o "Riduci effetti vetro" → superfici piene */
+.fvee-app.fvee-themed.fvee-glass-off {
+  --fvee-surface: color-mix(in srgb, var(--fvee-t-base) 88%, black);
+  --fvee-surface-2: color-mix(in srgb, var(--fvee-t-base) 92%, white);
+  --fvee-surface-3: color-mix(in srgb, var(--fvee-t-base) 84%, white);
+  --fvee-border: color-mix(in srgb, var(--fvee-t-base) 40%, white);
+}
+.application.fvee-app.fvee-themed.fvee-glass-off,
+.fvee-launcher.fvee-themed.fvee-glass-off,
+.fvee-launcher-menu.fvee-themed.fvee-glass-off {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.fvee-app.fvee-glass-off .fvee-hero__emblem,
+.fvee-app.fvee-hc .fvee-hero__emblem { display: none; }
+
+/* ---------------------------------------------------------------------------
+   2. INTERA INTERFACCIA DI FOUNDRY (solo se il giocatore lo sceglie)
+   Ridefiniamo le variabili di colore primitive di Foundry v14: tutti i
+   componenti core le usano, quindi si ricolorano senza toccare il loro CSS.
+   --------------------------------------------------------------------------- */
+body.fvee-themed-ui {
+  --fvee-ui-a90: 66%;
+  --fvee-ui-a75: 58%;
+  --fvee-ui-a50: 44%;
+  --fvee-ui-a25: 24%;
+  background: linear-gradient(180deg, var(--fvee-t-sky1), var(--fvee-t-sky2) 55%, var(--fvee-t-sky3));
+}
+body.fvee-themed-ui.fvee-ui-opaque {
+  --fvee-ui-a90: 97%;
+  --fvee-ui-a75: 95%;
+  --fvee-ui-a50: 92%;
+  --fvee-ui-a25: 85%;
+}
+body.fvee-themed-ui,
+body.fvee-themed-ui .application,
+body.fvee-themed-ui .themed {
+  --color-cool-5: color-mix(in srgb, var(--fvee-t-base) 85%, black);
+  --color-cool-5-90: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a90), transparent);
+  --color-cool-5-75: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a75), transparent);
+  --color-cool-5-50: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a50), transparent);
+  --color-cool-5-25: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a25), transparent);
+  --color-cool-4: color-mix(in srgb, var(--fvee-t-base) 90%, white);
+  --color-cool-3: color-mix(in srgb, var(--fvee-t-base) 78%, white);
+  --color-warm-1: var(--fvee-t-accent);
+  --color-warm-2: color-mix(in srgb, var(--fvee-t-accent) 55%, var(--fvee-t-base));
+  --color-warm-3: color-mix(in srgb, var(--fvee-t-accent) 30%, var(--fvee-t-base));
+  --color-light-1: #ffffff;
+  --color-light-2: #f4f4f4;
+  --color-light-3: color-mix(in srgb, #ffffff 86%, var(--fvee-t-accent));
+  --color-light-4: color-mix(in srgb, #ffffff 74%, var(--fvee-t-accent));
+  --color-light-5: color-mix(in srgb, #ffffff 62%, var(--fvee-t-base));
+  --color-light-6: color-mix(in srgb, #ffffff 48%, var(--fvee-t-base));
+  --dnd5e-color-gold: var(--fvee-t-accent);
+}
+body.fvee-themed-ui .application {
+  --color-border: rgba(255, 255, 255, 0.24);
+  --color-header-background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a75), transparent);
+}
+
+/* Vetro sulle superfici principali (solo se il vetro è attivo) */
+body.fvee-themed-ui:not(.fvee-ui-opaque) .application,
+body.fvee-themed-ui:not(.fvee-ui-opaque) #sidebar,
+body.fvee-themed-ui:not(.fvee-ui-opaque) #players,
+body.fvee-themed-ui:not(.fvee-ui-opaque) #hotbar {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+body.fvee-themed-ui .application {
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+/* Le finestre di dnd5e hanno un'intestazione con titolo grande che "sborda": non la tocchiamo */
+body.fvee-themed-ui .application:not(.dnd5e2) .window-header {
+  border-bottom: 1px solid color-mix(in srgb, var(--fvee-t-accent) 60%, transparent);
+}
+body.fvee-themed-ui .application:not(.dnd5e2) .window-header .window-title {
+  font-family: var(--fvee-t-head);
+  letter-spacing: 0.02em;
+}
+
+/* Focus da tastiera sempre ben visibile nell'interfaccia a tema */
+body.fvee-themed-ui :focus-visible {
+  outline: 2px solid var(--fvee-t-accent);
+  outline-offset: 2px;
+}
+
+/* Alto contrasto su tutta l'interfaccia (modalità accessibile + alto contrasto) */
+body.fvee-themed-ui.fvee-ui-hc {
+  --fvee-t-base: #000000;
+  --fvee-t-accent: #ffe600;
+  --fvee-t-accent-text: #000000;
+  --fvee-t-sky1: #000000;
+  --fvee-t-sky2: #000000;
+  --fvee-t-sky3: #000000;
+  --fvee-t-head: "FVEE Readable", Verdana, sans-serif;
+  --fvee-ui-a90: 100%;
+  --fvee-ui-a75: 100%;
+  --fvee-ui-a50: 100%;
+  --fvee-ui-a25: 100%;
+}
+body.fvee-themed-ui.fvee-ui-hc,
+body.fvee-themed-ui.fvee-ui-hc .application,
+body.fvee-themed-ui.fvee-ui-hc .themed {
+  --color-light-3: #ffffff;
+  --color-light-4: #ffffff;
+  --color-light-5: #ffffff;
+  --color-light-6: #ffffff;
+  --color-border: #ffffff;
+}
+body.fvee-themed-ui.fvee-ui-hc .application { box-shadow: none; border: 2px solid #ffffff; }
+body.fvee-themed-ui.fvee-ui-hc :focus-visible { outline: 3px solid #00e5ff; }
+
+/* Movimento ridotto del sistema operativo: niente sfocature animate */
+@media (prefers-reduced-motion: reduce) {
+  body.fvee-themed-ui * { transition-duration: 0s !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   3. CHAT E FINESTRE DI TIRO (v0.7.0) — solo con il tema su tutta l'interfaccia
+   --------------------------------------------------------------------------- */
+body.fvee-themed-ui .chat-log .chat-message {
+  --chat-message-background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a75), transparent);
+  --chat-message-border-color: rgba(255, 255, 255, 0.22);
+  --dnd5e-color-card: rgba(255, 255, 255, 0.07);
+  color: var(--color-light-1);
+  border-width: 1px;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+body.fvee-themed-ui:not(.fvee-ui-opaque) .chat-log .chat-message {
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+body.fvee-themed-ui .chat-log .chat-message .message-header .message-sender {
+  color: var(--fvee-t-accent);
+  font-family: var(--fvee-t-head);
+}
+body.fvee-themed-ui .chat-log .chat-message .message-header .message-metadata,
+body.fvee-themed-ui .chat-log .chat-message .message-header .flavor-text { color: var(--color-light-4); }
+/* Sussurri e tiri nascosti: riconoscibili anche senza colore (bordo tratteggiato) */
+body.fvee-themed-ui .chat-log .chat-message.whisper,
+body.fvee-themed-ui .chat-log .chat-message.blind { border-style: dashed; border-color: var(--fvee-t-accent); }
+/* Totale dei dadi: grande e leggibile */
+body.fvee-themed-ui .chat-log .chat-message .dice-roll .dice-total {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  color: var(--color-light-1);
+}
+body.fvee-themed-ui .chat-log .chat-message .dice-roll .dice-formula,
+body.fvee-themed-ui .chat-log .chat-message .dice-roll .dice-tooltip {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+body.fvee-themed-ui .chat-log .chat-message .dnd5e2 .chat-card .description,
+body.fvee-themed-ui .chat-log .chat-message .dnd5e2 .card-header {
+  border-color: color-mix(in srgb, var(--fvee-t-accent) 55%, transparent);
+  border-radius: 8px;
+}
+
+/* Finestre di dialogo di dnd5e (Tiro per colpire, uso attività, riposo…): vetro invece della texture.
+   Le schede (.sheet) e le finestre in tema chiaro restano come sono, per non perdere leggibilità. */
+body.fvee-themed-ui .dnd5e2.application {
+  --dnd5e-application-background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-read, 86%), transparent);
+  --dnd5e-border-gold: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+}
+body.fvee-themed-ui .dnd5e2.application fieldset {
+  border-color: rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+body.fvee-themed-ui .dnd5e2.application .form-footer button,
+body.fvee-themed-ui .dnd5e2.application .dialog-buttons button {
+  border-radius: 10px;
+}
+
+/* Alto contrasto: chat e dialoghi pieni, bordi bianchi */
+body.fvee-themed-ui.fvee-ui-hc .chat-log .chat-message {
+  --chat-message-background: #000000;
+  --chat-message-border-color: #ffffff;
+  --dnd5e-color-card: #000000;
+  border-width: 2px;
+  box-shadow: none;
+}
+body.fvee-themed-ui.fvee-ui-hc .dnd5e2.application {
+  --dnd5e-application-background: #000000;
+  --dnd5e-border-gold: 2px solid #ffffff;
+}
+
+/* ---------------------------------------------------------------------------
+   4. COPERTURA COMPLETA (v0.7.1)
+   --------------------------------------------------------------------------- */
+body.fvee-themed-ui { --fvee-ui-read: 86%; }             /* superfici con molto testo: vetro più pieno */
+body.fvee-themed-ui.fvee-ui-opaque { --fvee-ui-read: 98%; }
+body.fvee-themed-ui.fvee-ui-hc { --fvee-ui-read: 100%; }
+
+/* Chat: dnd5e dipinge ogni messaggio a pergamena con una regola molto specifica (#chat-log).
+   Questa la supera solo quando il tema è attivo. */
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message {
+  background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-read), transparent);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  color: var(--color-light-1);
+}
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message::before { background: none; }
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message.emote { background-color: color-mix(in srgb, var(--fvee-t-accent) 12%, var(--fvee-t-base)); }
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message.whisper,
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message.blind {
+  background-color: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-read), transparent);
+  border-style: dashed; border-color: var(--fvee-t-accent);
+}
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message .message-header .message-sender .name-stacked .title,
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message .message-header .message-sender .title {
+  color: var(--fvee-t-accent);
+}
+body.fvee-themed-ui :is(.chat-popout, #chat-log, .chat-log) .message .message-content { color: var(--color-light-2); }
+body.fvee-themed-ui.fvee-ui-hc :is(.chat-popout, #chat-log, .chat-log) .message { background: #000; border: 2px solid #fff; }
+
+/* dnd5e: schede, dialoghi, diario, browser dei compendi, tooltip ricchi → vetro al posto della texture */
+body.fvee-themed-ui .dnd5e2,
+body.fvee-themed-ui :is(#tooltip, .locked-tooltip).dnd5e-tooltip {
+  --dnd5e-application-background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-read), transparent);
+  --dnd5e-color-gold: var(--fvee-t-accent);
+  --dnd5e-border-gold: 1px solid color-mix(in srgb, var(--fvee-t-accent) 60%, transparent);
+}
+body.fvee-themed-ui :is(#tooltip, .locked-tooltip).dnd5e-tooltip { border-radius: 10px; }
+
+/* Tooltip semplici di Foundry */
+body.fvee-themed-ui #tooltip,
+body.fvee-themed-ui .locked-tooltip {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+/* Diario: pagina di lettura più piena (testo lungo) */
+body.fvee-themed-ui .sheet.journal-entry {
+  background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-a90), transparent);
+  border-radius: 12px;
+}
+body.fvee-themed-ui .sheet.journal-entry .journal-entry-content {
+  background: color-mix(in srgb, var(--fvee-t-base) var(--fvee-ui-read), transparent);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+body.fvee-themed-ui .sheet.journal-entry .journal-entry-page :is(h1, h2, h3, h4) {
+  font-family: var(--fvee-t-head);
+  color: var(--color-light-1);
+  border-bottom-color: color-mix(in srgb, var(--fvee-t-accent) 50%, transparent);
+}
+body.fvee-themed-ui .sheet.journal-entry .journal-entry-page a.content-link,
+body.fvee-themed-ui .sheet.journal-entry .journal-entry-page a.inline-roll {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--color-light-1);
+}
+
+/* Menu contestuali e notifiche */
+body.fvee-themed-ui #context-menu {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+body.fvee-themed-ui:not(.fvee-ui-opaque) #context-menu,
+body.fvee-themed-ui:not(.fvee-ui-opaque) #notifications > .notification,
+body.fvee-themed-ui:not(.fvee-ui-opaque) #scene-navigation,
+body.fvee-themed-ui:not(.fvee-ui-opaque) #scene-controls {
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+body.fvee-themed-ui #notifications > .notification { border-radius: 10px; }
+
+/* Link a documenti e tiri in linea ovunque (chat, descrizioni) */
+body.fvee-themed-ui :is(.chat-log, .application) :is(a.content-link, a.inline-roll) {
+  border-radius: 4px;
+}

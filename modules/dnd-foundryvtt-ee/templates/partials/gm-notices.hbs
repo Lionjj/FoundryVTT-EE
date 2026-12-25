@@ -1,0 +1,60 @@
+{{!-- Avvisi del Master (una sola fascia). Parametro: notices (noticesFor in gm-combat.js) --}}
+<details class="fvee-gm-notices" {{#unless notices.folded}}open{{/unless}}>
+  <summary class="fvee-gm-notices__title"><i class="fa-solid fa-bell" inert></i> {{localize "FVEE.Notices.Title"}} <span class="fvee-gm-notices__n">{{notices.count}}</span>
+    <i class="fa-solid fa-chevron-down fvee-gm-notices__chev" inert></i></summary>
+  <div class="fvee-gm-notices__list" role="status">
+  {{#each notices.ready}}
+  <div class="fvee-gm-notice is-ready" data-ready-id="{{combatantId}}" {{#if releasing}}data-sel-id="{{combatantId}}" data-item-id="{{itemId}}" data-activity-id="{{activityId}}"{{/if}}>
+    <i class="fa-solid fa-hourglass-start fvee-gm-notice__ico" inert></i>
+    {{#if img}}<img class="fvee-gm-notice__img" src="{{img}}" alt="" width="24" height="24">{{/if}}
+    <p><b>{{who}}</b> {{localize "FVEE.Ready.Has"}} <b>{{name}}</b>{{#if spell}} <small>({{#if spell.level}}{{localize "FVEE.Ready.SpellSlot"}} {{spell.level}}, {{/if}}{{localize "FVEE.Ready.SpellConc"}})</small>{{/if}}.
+      {{#if (and releasing isPC)}}<b class="fvee-gm-notice__now">{{localize "FVEE.Ready.NowPC"}}</b>{{else if releasing}}<b class="fvee-gm-notice__now">{{localize "FVEE.Ready.Now"}}</b>{{#if target}} {{localize "FVEE.Monster.Target"}}: <b>{{target}}</b> <small>({{localize "FVEE.Ready.ChangeTarget"}})</small>{{/if}}{{else if canRelease}}{{localize "FVEE.Ready.UsesReaction"}}{{else}}<span class="fvee-warn-text">{{localize "FVEE.Ready.NoReaction"}}</span>{{/if}}</p>
+    <div class="fvee-gm-notice__btns">
+      {{#if releasing}}
+      {{#unless isPC}}<button type="button" class="fvee-gm-hpbtn is-main" data-action="kitRoll" data-mode="normal" {{#if @root.cb.sel.kit.busy}}disabled{{/if}}><i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.Monster.Roll"}}</button>{{/unless}}
+      <button type="button" class="fvee-gm-hpbtn" data-action="kitMark"><i class="fa-solid fa-check" inert></i> {{localize "FVEE.Monster.MarkOnly"}}</button>
+      <button type="button" class="fvee-gm-hpbtn" data-action="releaseCancel">{{localize "FVEE.Ready.NotNow"}}</button>
+      {{else}}<button type="button" class="fvee-gm-hpbtn is-main" data-action="readyRelease" {{#unless canRelease}}disabled{{/unless}}><i class="fa-solid fa-bolt" inert></i> {{localize "FVEE.Ready.Release"}}</button>{{/if}}
+      <button type="button" class="fvee-gm-hpbtn" data-action="readyDrop">{{localize "FVEE.Ready.Drop"}}</button>
+    </div>
+  </div>
+  {{/each}}
+  {{#each notices.resists}}
+  <div class="fvee-gm-notice is-legres" data-message-id="{{messageId}}">
+    <i class="fa-solid fa-shield-halved fvee-gm-notice__ico" inert></i>
+    <p><b>{{name}}</b> · {{localize "FVEE.LegRes.Save"}} {{ability}} <b>{{total}}</b>{{#if known}} {{localize "FVEE.LegRes.VsDC"}} {{dc}} → <b>{{localize "FVEE.LegRes.Failed"}}</b>{{else}} ({{localize "FVEE.LegRes.DcUnknown"}}){{/if}}.
+      {{localize "FVEE.LegRes.Ask"}} <span class="fvee-gm-notice__count">{{left}}/{{max}}</span></p>
+    <div class="fvee-gm-notice__btns">
+      <button type="button" class="fvee-gm-hpbtn is-main" data-action="legresUse"><i class="fa-solid fa-dragon" inert></i> {{localize "FVEE.LegRes.Use"}}</button>
+      <button type="button" class="fvee-gm-hpbtn" data-action="legresNo">{{localize "FVEE.LegRes.No"}}</button>
+    </div>
+  </div>
+  {{/each}}
+  {{#each notices.expired}}
+  <div class="fvee-gm-notice is-expired" data-effect="{{uuid}}">
+    <i class="fa-solid fa-hourglass-end fvee-gm-notice__ico" inert></i>
+    {{#if img}}<img class="fvee-gm-notice__img" src="{{img}}" alt="" width="24" height="24">{{/if}}
+    <p>{{localize "FVEE.Durations.Expired"}} <b>{{name}}</b> {{localize "FVEE.Durations.On"}} <b>{{on}}</b>.
+      {{localize "FVEE.Durations.Ask"}}</p>
+    <div class="fvee-gm-notice__btns">
+      <button type="button" class="fvee-gm-hpbtn is-main" data-action="effExpiredRemove"><i class="fa-solid fa-xmark" inert></i> {{localize "FVEE.Durations.Remove"}}</button>
+      <button type="button" class="fvee-gm-hpbtn" data-action="effExpiredKeep" data-tooltip="{{localize "FVEE.Durations.KeepHint"}}">{{localize "FVEE.Durations.Keep"}}</button>
+    </div>
+  </div>
+  {{/each}}
+  {{#each notices.cover}}
+  <div class="fvee-gm-notice is-info" data-cover-news="{{key}}">
+    <i class="fa-solid {{#if moved}}fa-person-walking{{else}}fa-shield-halved{{/if}} fvee-gm-notice__ico" inert></i>
+    <p>{{text}}</p>
+    <div class="fvee-gm-notice__btns"><button type="button" class="fvee-gm-hpbtn" data-action="coverNewsOk">{{localize "FVEE.Cover.Ok"}}</button></div>
+  </div>
+  {{/each}}
+  {{#with notices.recharge}}
+  <div class="fvee-gm-notice is-info">
+    <i class="fa-solid fa-rotate fvee-gm-notice__ico" inert></i>
+    <p><b>{{who}}</b> · {{localize "FVEE.Recharge.News"}}
+      {{#each list}}<span class="fvee-gm-kit__rc {{#if ok}}is-ok{{else}}is-ko{{/if}}">{{name}}{{#if manual}} · {{localize "FVEE.Recharge.Manual"}}{{else}} · {{total}} → {{#if ok}}{{localize "FVEE.Recharge.Ok"}}{{else}}{{localize "FVEE.Recharge.Ko"}}{{/if}}{{/if}}</span>{{/each}}</p>
+  </div>
+  {{/with}}
+  </div>
+</details>

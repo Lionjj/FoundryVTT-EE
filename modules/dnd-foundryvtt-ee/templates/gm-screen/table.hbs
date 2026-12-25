@@ -1,0 +1,156 @@
+<section class="fvee-gm-col {{#if active}}is-active{{/if}}" data-col="table" id="fvee-gm-col-table" role="tabpanel">
+  <h3 class="fvee-gm-col__title"><span class="fvee-gm-col__name"><i class="fa-solid fa-chess-board" inert></i> {{localize "FVEE.GM.Col.table"}}</span></h3>
+  <div class="fvee-gm-col__body fvee-gm-table fvee-tb">
+
+    {{!-- Stato del Tavolo e ciò che sta mostrando adesso --}}
+    <header class="fvee-tb__status {{#if table.active}}is-on{{else}}is-off{{/if}}" aria-live="polite">
+      <span class="fvee-tb__dot" aria-hidden="true"></span>
+      <span class="fvee-tb__who">
+        {{#if table}}<b>{{table.name}}</b> <small>{{#if table.active}}{{localize "FVEE.Table.Connected"}}{{else}}{{localize "FVEE.Table.NotConnected"}}{{/if}}</small>
+        {{else}}<b>{{localize "FVEE.Table.None"}}</b>{{/if}}
+      </span>
+      <span class="fvee-tb__now">
+        {{#if imageShown}}<i class="fa-solid fa-image" inert></i> {{localize "FVEE.Table.NowImage"}}
+        {{else}}<i class="fa-solid fa-map" inert></i> {{localize "FVEE.Table.NowMap"}}{{/if}}
+        {{#if effectiveFixed}} · <i class="fa-solid fa-ruler-combined" inert></i> {{localize "FVEE.Table.ModeFixed"}}{{/if}}
+      </span>
+      {{#if imageShown}}
+        <button type="button" class="fvee-tb__btn is-primary" data-action="hideImage"><i class="fa-solid fa-map" inert></i> {{localize "FVEE.Table.BackToMap"}}</button>
+      {{/if}}
+      <button type="button" class="fvee-tb__btn fvee-tb__setup" data-action="setup" data-tooltip="{{localize "FVEE.Table.SetupTip"}}"><i class="fa-solid fa-gear" inert></i> {{localize "FVEE.Table.MenuShort"}}</button>
+    </header>
+
+    {{!-- v0.75.0 — Tre gruppi: 1) durante la partita, sempre a vista; 2) preparazione e all'occorrenza, a tendina;
+         3) configurazione rara → finestra «Configura tavolo» (utente, permessi, calibrazione, aspetto dell'ordine di iniziativa). --}}
+    <div class="fvee-tb__tabs fvee-pillbar" role="tablist" aria-label="{{localize "FVEE.GM.Col.table"}}">
+      <button type="button" role="tab" id="fvee-tb-tab-play" aria-controls="fvee-tb-play" class="fvee-tb__tab fvee-pillbar__tab {{#unless prepTab}}is-on{{/unless}}" aria-selected="{{#if prepTab}}false{{else}}true{{/if}}" data-action="tableTab" data-tab="play">
+        <i class="fa-solid fa-dice-d20" inert></i> {{localize "FVEE.Table.GroupPlay"}}</button>
+      <button type="button" role="tab" id="fvee-tb-tab-prep" aria-controls="fvee-tb-prep" class="fvee-tb__tab fvee-pillbar__tab {{#if prepTab}}is-on{{/if}}" aria-selected="{{#if prepTab}}true{{else}}false{{/if}}" data-action="tableTab" data-tab="prep">
+        <i class="fa-solid fa-scroll" inert></i> {{localize "FVEE.Table.GroupPrep"}}</button>
+    </div>
+    <div class="fvee-tb__grid" id="fvee-tb-play" role="tabpanel" aria-labelledby="fvee-tb-tab-play" {{#if prepTab}}hidden{{/if}}>
+
+      {{!-- Inquadratura --}}
+      <section class="fvee-tb__card">
+        <h4 class="fvee-tb__title"><i class="fa-solid fa-display" inert></i> {{localize "FVEE.Table.ViewSection"}}</h4>
+        <div class="fvee-tb__tiles">
+          <button type="button" class="fvee-tb__tile" data-action="showMine"><i class="fa-solid fa-eye" inert></i><span>{{localize "FVEE.Table.ShowMine"}}</span></button>
+          <button type="button" class="fvee-tb__tile" data-action="showToken"><i class="fa-solid fa-crosshairs" inert></i><span>{{localize "FVEE.Table.ShowToken"}}</span></button>
+          <button type="button" class="fvee-tb__tile" data-action="fit"><i class="fa-solid fa-expand" inert></i><span>{{localize "FVEE.Table.Fit"}}</span></button>
+        </div>
+        <div class="fvee-tb__row">
+          <span class="fvee-tb__label">{{localize "FVEE.Table.Zoom"}}{{#if effectiveFixed}} <span class="fvee-tb__info" tabindex="0" role="note" aria-label="{{localize "FVEE.Table.ZoomLocked"}}" data-tooltip="{{localize "FVEE.Table.ZoomLocked"}}"><i class="fa-solid fa-circle-info" inert></i></span>{{/if}}</span>
+          <span class="fvee-tb__seg" role="group" aria-label="{{localize "FVEE.Table.Zoom"}}">
+            <button type="button" data-action="zoomOut" {{disabled effectiveFixed}} aria-label="{{localize "FVEE.Table.ZoomOut"}}" data-tooltip="{{localize "FVEE.Table.ZoomOut"}}"><i class="fa-solid fa-minus" inert></i></button>
+            <button type="button" data-action="zoomIn" {{disabled effectiveFixed}} aria-label="{{localize "FVEE.Table.ZoomIn"}}" data-tooltip="{{localize "FVEE.Table.ZoomIn"}}"><i class="fa-solid fa-plus" inert></i></button>
+          </span>
+        </div>
+      </section>
+
+      {{#if hasScene}}
+      {{!-- Svelare e nascondere zone --}}
+      <section class="fvee-tb__card">
+        <h4 class="fvee-tb__title"><i class="fa-solid fa-lightbulb" inert></i> {{localize "FVEE.Table.RevealSection"}}
+          <span class="fvee-tb__info" tabindex="0" role="note" aria-label="{{localize "FVEE.Table.Step1"}} {{localize "FVEE.Table.Step2"}} {{localize "FVEE.Table.Step3"}}" data-tooltip="1. {{localize "FVEE.Table.Step1"}}&#10;2. {{localize "FVEE.Table.Step2"}}&#10;3. {{localize "FVEE.Table.Step3"}}"><i class="fa-solid fa-circle-info" inert></i></span></h4>
+        <div class="fvee-tb__row">
+          <span class="fvee-tb__label">{{localize "FVEE.Table.RevealRadiusShort"}}</span>
+          <span class="fvee-tb__seg" role="radiogroup" aria-label="{{localize "FVEE.Table.RevealRadius"}}">
+            {{#each radii}}<button type="button" class="{{#if selected}}is-on{{/if}}" role="radio" aria-checked="{{#if selected}}true{{else}}false{{/if}}" data-action="setRadius" data-radius="{{value}}">{{value}}</button>{{/each}}
+          </span>
+          <button type="button" class="fvee-tb__toggle {{#if walls}}is-on{{/if}}" data-action="toggleWalls" aria-pressed="{{#if walls}}true{{else}}false{{/if}}" data-tooltip="{{localize "FVEE.Table.RevealWallsHint"}}">
+            <i class="fa-solid fa-wall-brick" inert></i> {{localize "FVEE.Table.RevealWalls"}}</button>
+        </div>
+        <button type="button" class="fvee-tb__btn is-primary is-wide" data-action="reveal"><i class="fa-solid fa-hand-pointer" inert></i> {{localize "FVEE.Table.RevealClick"}}</button>
+        {{#if zones.length}}
+        <div class="fvee-tb__chips" role="list" aria-label="{{localize "FVEE.Table.Zones"}}">
+          {{#each zones}}
+          <span class="fvee-tb__chip" role="listitem">{{localize "FVEE.Table.Zone"}} {{index}}{{#if squares}} <small>· {{squares}} ▢</small>{{/if}}
+            <button type="button" data-action="removeZone" data-zone="{{id}}" aria-label="{{localize "FVEE.Table.ZoneHide"}} {{index}}" data-tooltip="{{localize "FVEE.Table.ZoneHideHint"}}"><i class="fa-solid fa-eye-slash" inert></i></button>
+          </span>
+          {{/each}}
+        </div>
+        <button type="button" class="fvee-tb__btn is-danger is-small" data-action="clearZones"><i class="fa-solid fa-cloud" inert></i> {{localize "FVEE.Table.ClearAll"}}</button>
+        {{else}}<p class="fvee-tb__note">{{localize "FVEE.Table.NoZones"}}</p>
+        {{/if}}
+      </section>
+      {{/if}}
+
+      {{!-- Immagine a sorpresa --}}
+      <section class="fvee-tb__card">
+        <h4 class="fvee-tb__title"><i class="fa-solid fa-image" inert></i> {{localize "FVEE.Table.ImageSection"}}</h4>
+        {{#if imageShown}}
+        <figure class="fvee-tb__preview">
+          <img src="{{imageShown.src}}" alt="">
+          {{#if imageShown.caption}}<figcaption>{{imageShown.caption}}</figcaption>{{/if}}
+        </figure>
+        {{/if}}
+        <input class="fvee-tb__input" name="imageCaption" type="text" maxlength="80" value="{{imageShown.caption}}" placeholder="{{localize "FVEE.Table.ImageCaption"}}" aria-label="{{localize "FVEE.Table.ImageCaption"}}">
+        <div class="fvee-tb__tiles is-two">
+          <button type="button" class="fvee-tb__tile" data-action="pickImage"><i class="fa-solid fa-folder-open" inert></i><span>{{localize "FVEE.Table.PickImage"}}</span></button>
+          <button type="button" class="fvee-tb__tile" data-action="tokenImage"><i class="fa-solid fa-user-secret" inert></i><span>{{localize "FVEE.Table.TokenImage"}}</span></button>
+        </div>
+      </section>
+
+      {{!-- Ordine di iniziativa sul Tavolo (l'aspetto si sceglie in «Configura tavolo») --}}
+      <section class="fvee-tb__card">
+        <h4 class="fvee-tb__title"><i class="fa-solid fa-swords" inert></i> {{localize "FVEE.Table.CombatSection"}}
+          <span class="fvee-tb__badge {{#if combat}}is-on{{/if}}" data-tooltip="{{#if combat}}{{localize "FVEE.Table.CombatOn"}}{{else}}{{localize "FVEE.Table.CombatOff"}}{{/if}}">{{#if combat}}{{localize "FVEE.Table.CombatBadgeOn"}}{{else}}{{localize "FVEE.Table.CombatBadgeOff"}}{{/if}}</span></h4>
+        <button type="button" class="fvee-tb__tile is-switch {{#if tracker}}is-on{{/if}}" data-action="toggleSetting" data-setting="tableTracker" aria-pressed="{{#if tracker}}true{{else}}false{{/if}}">
+          <i class="fa-solid fa-list-ol" inert></i><span>{{localize "FVEE.Table.Tracker"}}</span><small>{{#if tracker}}<i class="fa-solid fa-eye" inert></i> {{localize "FVEE.Table.OnTable"}}{{else}}<i class="fa-solid fa-eye-slash" inert></i> {{localize "FVEE.Table.OffTable"}}{{/if}}</small></button>
+      </section>
+    </div>
+
+    {{!-- 2. Preparazione e all'occorrenza: atmosfera, griglia, scala --}}
+      <div class="fvee-tb__grid" id="fvee-tb-prep" role="tabpanel" aria-labelledby="fvee-tb-tab-prep" {{#unless prepTab}}hidden{{/unless}}>
+        {{#if hasScene}}
+        <section class="fvee-tb__card">
+          <h4 class="fvee-tb__title"><i class="fa-solid fa-cloud-sun" inert></i> {{localize "FVEE.Table.AtmoSection"}}</h4>
+          <div class="fvee-tb__weather" role="radiogroup" aria-label="{{localize "FVEE.Table.Weather"}}">
+            {{#each weather}}
+            <button type="button" class="fvee-tb__wx {{#if selected}}is-on{{/if}}" role="radio" aria-checked="{{#if selected}}true{{else}}false{{/if}}" data-action="setWeather" data-weather="{{id}}">
+              <i class="fa-solid {{icon}}" inert></i><span>{{label}}</span></button>
+            {{/each}}
+          </div>
+          <label class="fvee-tb__range">
+            <span class="fvee-tb__label"><i class="fa-solid fa-moon" inert></i> {{localize "FVEE.Table.Darkness"}}</span>
+            <input name="darkness" type="range" min="0" max="100" step="5" value="{{darkness}}" aria-label="{{localize "FVEE.Table.Darkness"}}" data-tooltip="{{localize "FVEE.Table.DarknessLive"}}">
+            <output class="fvee-tb__val" data-for="darkness">{{darkness}}%</output>
+          </label>
+        </section>
+
+        <section class="fvee-tb__card">
+          <h4 class="fvee-tb__title"><i class="fa-solid fa-border-all" inert></i> {{localize "FVEE.Table.GridTitle"}}{{#if grid.scene}}
+            <span class="fvee-tb__info" tabindex="0" role="note" aria-label="{{localize "FVEE.Table.GridSceneHint"}}" data-tooltip="{{localize "FVEE.Table.GridSceneHint"}}"><i class="fa-solid fa-circle-info" inert></i></span>{{/if}}</h4>
+          <div class="fvee-tb__seg" role="radiogroup" aria-label="{{localize "FVEE.Table.GridTitle"}}">
+            <button type="button" role="radio" aria-checked="{{#if grid.scene}}false{{else}}true{{/if}}" class="{{#unless grid.scene}}is-on{{/unless}}" data-action="gridMode" data-mode="strong">{{localize "FVEE.Table.GridStrong"}}</button>
+            <button type="button" role="radio" aria-checked="{{#if grid.scene}}true{{else}}false{{/if}}" class="{{#if grid.scene}}is-on{{/if}}" data-action="gridMode" data-mode="scene">{{localize "FVEE.Table.GridScene"}}</button>
+          </div>
+          {{#unless grid.scene}}
+          <label class="fvee-tb__range">
+            <span class="fvee-tb__label">{{localize "FVEE.Table.GridAlpha"}}</span>
+            <input name="gridAlpha" type="range" min="10" max="100" step="5" value="{{grid.alpha}}">
+            <output class="fvee-tb__val" data-for="gridAlpha">{{grid.alpha}}%</output>
+          </label>
+          <div class="fvee-tb__row">
+            <span class="fvee-tb__label">{{localize "FVEE.Table.GridThick"}}</span>
+            <div class="fvee-tb__seg" role="radiogroup" aria-label="{{localize "FVEE.Table.GridThick"}}">
+              {{#each grid.thick}}<button type="button" role="radio" aria-checked="{{#if selected}}true{{else}}false{{/if}}" class="{{#if selected}}is-on{{/if}}" data-action="gridThick" data-thick="{{value}}">{{value}}</button>{{/each}}
+            </div>
+          </div>
+          {{/unless}}
+        </section>
+        {{/if}}
+
+        <section class="fvee-tb__card">
+          <h4 class="fvee-tb__title"><i class="fa-solid fa-ruler-combined" inert></i> {{localize "FVEE.Table.ScaleSection"}}</h4>
+          <span class="fvee-tb__seg" role="radiogroup" aria-label="{{localize "FVEE.Table.ScaleSection"}}">
+            <button type="button" class="{{#if fixed}}is-on{{/if}}" role="radio" aria-checked="{{#if fixed}}true{{else}}false{{/if}}" data-action="setMode" data-mode="fixed" data-tooltip="{{localize "FVEE.Table.ModeFixedHint"}}">
+              <i class="fa-solid fa-ruler-combined" inert></i> {{localize "FVEE.Table.ModeFixedShort"}}</button>
+            <button type="button" class="{{#unless fixed}}is-on{{/unless}}" role="radio" aria-checked="{{#if fixed}}false{{else}}true{{/if}}" data-action="setMode" data-mode="free" data-tooltip="{{localize "FVEE.Table.ModeFreeHint"}}">
+              <i class="fa-solid fa-up-right-and-down-left-from-center" inert></i> {{localize "FVEE.Table.ModeFreeShort"}}</button>
+          </span>
+          {{#if fixed}}{{#unless calibrated}}<p class="fvee-tb__hint is-warn"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "FVEE.Table.NeedCalibration"}}</p>{{/unless}}{{/if}}
+        </section>
+      </div>
+  </div>
+</section>

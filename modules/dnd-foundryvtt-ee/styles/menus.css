@@ -1,0 +1,455 @@
+/* ===========================================================================
+   Menu ordinati e a scomparsa (Fase 1) — attivo solo con body.fvee-menus-on
+   - Due "binari" in vetro ai bordi: MAPPA (sinistra) e DOCUMENTI (destra).
+     Chiusi: solo icone, gruppi separati da una linea sottile.
+     Aperti (☰): icona + nome su una riga, titoli dei gruppi.
+   - Barra delle macro nascosta dietro una linguetta in basso.
+   =========================================================================== */
+body.fvee-menus-on {
+  --fvee-menu-s: var(--fvee-menu-scale, 1);
+  --fvee-rail-btn: calc(40px * var(--fvee-menu-s));
+  --fvee-rail-open: calc(184px * var(--fvee-menu-s));
+  --fvee-rail-bg: color-mix(in srgb, var(--fvee-t-base, #1c1c22) 78%, transparent);
+  --fvee-rail-line: rgba(255, 255, 255, 0.16);
+  --fvee-rail-accent: var(--fvee-t-accent, #c9a14a);
+}
+
+/* ---------- I due binari: contenitore in vetro ---------- */
+body.fvee-menus-on #scene-controls-layers,
+body.fvee-menus-on #scene-controls-tools:not(:empty),
+body.fvee-menus-on #sidebar-tabs > menu {
+  padding: 6px;
+  gap: 2px;
+  border-radius: 14px;
+  background: var(--fvee-rail-bg);
+  border: 1px solid var(--fvee-rail-line);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  pointer-events: all;
+  height: auto;
+  max-height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  align-self: flex-start;
+}
+body.fvee-menus-on.fvee-ui-opaque :is(#scene-controls-layers, #scene-controls-tools, #sidebar-tabs > menu) {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: color-mix(in srgb, var(--fvee-t-base, #1c1c22) 97%, transparent);
+}
+/* La colonna di sinistra si adatta alla larghezza dei binari */
+body.fvee-menus-on #ui-left #ui-left-column-1 { width: auto; }
+body.fvee-menus-on #scene-controls { gap: 8px; }
+body.fvee-menus-on #scene-controls #scene-controls-tools { flex-wrap: nowrap; }
+body.fvee-menus-on #sidebar-tabs { padding: 16px 12px 16px 0; }
+
+/* ---------- Pulsanti: chiusi = icona quadrata ---------- */
+body.fvee-menus-on :is(#scene-controls-layers, #scene-controls-tools) button.control,
+body.fvee-menus-on #sidebar-tabs button[data-action="tab"],
+body.fvee-menus-on #sidebar-tabs button.collapse,
+body.fvee-menus-on .fvee-menu-toggle > button {
+  width: var(--fvee-rail-btn);
+  height: var(--fvee-rail-btn);
+  min-height: var(--fvee-rail-btn);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: calc(15px * var(--fvee-menu-s));
+  transition: width 0.2s ease, background-color 0.15s ease;
+}
+body.fvee-menus-on :is(#scene-controls-layers, #scene-controls-tools, #sidebar-tabs) button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+body.fvee-menus-on :is(#scene-controls-layers, #scene-controls-tools, #sidebar-tabs) button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--fvee-rail-accent) 30%, transparent);
+  border-color: var(--fvee-rail-accent);
+}
+body.fvee-menus-on .fvee-menu-label { display: none; }
+body.fvee-menus-on .fvee-menu-hidden { display: none !important; }
+
+/* Pulsante ☰ */
+body.fvee-menus-on .fvee-menu-toggle { list-style: none; }
+body.fvee-menus-on .fvee-menu-toggle > button {
+  color: var(--color-light-1, #fff);
+  margin-bottom: 2px;
+}
+
+/* Gruppi chiusi: solo una linea sottile */
+body.fvee-menus-on .fvee-menu-head {
+  list-style: none;
+  height: 1px;
+  margin: 5px 6px;
+  background: var(--fvee-rail-line);
+  pointer-events: none;
+}
+body.fvee-menus-on .fvee-menu-head > span { display: none; }
+/* Impostazioni sempre in fondo, staccate */
+body.fvee-menus-on .fvee-menu-tail { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--fvee-rail-line); }
+
+/* ---------- Binario APERTO: icona + nome ---------- */
+body.fvee-menus-left-open :is(#scene-controls-layers, #scene-controls-tools) button.control,
+body.fvee-menus-left-open #scene-controls-layers .fvee-menu-toggle > button,
+body.fvee-menus-right-open #sidebar-tabs button[data-action="tab"],
+body.fvee-menus-right-open #sidebar-tabs .fvee-menu-toggle > button,
+body.fvee-menus-right-open #sidebar-tabs button.collapse {
+  width: var(--fvee-rail-open);
+  justify-content: flex-start;
+  padding: 0 10px;
+}
+body.fvee-menus-left-open :is(#scene-controls-layers, #scene-controls-tools) .fvee-menu-label,
+body.fvee-menus-right-open #sidebar-tabs .fvee-menu-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-body, sans-serif);
+  font-size: calc(13px * var(--fvee-menu-s));
+  font-weight: 600;
+  text-align: start;
+  color: var(--color-light-1, #fff);
+}
+body.fvee-menus-left-open #scene-controls-layers .fvee-menu-head,
+body.fvee-menus-right-open #sidebar-tabs .fvee-menu-head {
+  height: auto;
+  margin: 8px 4px 2px;
+  padding: 0 6px 3px;
+  background: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--fvee-rail-accent) 55%, transparent);
+}
+body.fvee-menus-left-open #scene-controls-layers .fvee-menu-head > span,
+body.fvee-menus-right-open #sidebar-tabs .fvee-menu-head > span {
+  display: block;
+  font-size: calc(10.5px * var(--fvee-menu-s));
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fvee-rail-accent);
+}
+/* Strumento attivo riconoscibile anche senza colore */
+body.fvee-menus-on button[aria-pressed="true"] .fvee-menu-label { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Barra delle macro a scomparsa ---------- */
+body.fvee-menus-on #hotbar {
+  transition: height 0.25s ease, opacity 0.2s ease, margin 0.25s ease;
+  margin-bottom: 6px;
+}
+
+.fvee-hotbar-handle {
+  flex: none;
+  pointer-events: all;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin: 0 0 10px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: calc(12px * var(--fvee-menu-s, 1));
+  font-weight: 600;
+  color: var(--color-light-1, #fff);
+  background: var(--fvee-rail-bg, rgba(20, 20, 26, 0.8));
+  border: 1px solid var(--fvee-rail-line, rgba(255, 255, 255, 0.16));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.fvee-hotbar-handle .fvee-menu-label { display: inline !important; }
+.fvee-hotbar-handle i { transition: transform 0.2s ease; }
+.fvee-hotbar-handle[aria-expanded="true"] i { transform: rotate(180deg); }
+.fvee-hotbar-handle:hover { background: color-mix(in srgb, var(--fvee-rail-accent, #c9a14a) 30%, var(--fvee-rail-bg, #1c1c22)); }
+
+/* ---------- Accessibilità ---------- */
+body.fvee-menus-on :is(#scene-controls, #sidebar-tabs, #ui-bottom) button:focus-visible {
+  outline: 3px solid var(--fvee-rail-accent);
+  outline-offset: 1px;
+}
+body.fvee-menus-hc :is(#scene-controls-layers, #scene-controls-tools, #sidebar-tabs > menu) {
+  background: #000;
+  border: 2px solid #fff;
+  backdrop-filter: none;
+}
+body.fvee-menus-hc .fvee-menu-head { background: #fff; }
+body.fvee-menus-hc .fvee-menu-head > span,
+body.fvee-menus-hc .fvee-menu-label { color: #fff !important; }
+body.fvee-menus-hc :is(#scene-controls-layers, #scene-controls-tools, #sidebar-tabs) button[aria-pressed="true"] {
+  background: #fff;
+  color: #000;
+}
+body.fvee-menus-hc :is(#scene-controls-layers, #scene-controls-tools, #sidebar-tabs) button[aria-pressed="true"] .fvee-menu-label { color: #000 !important; }
+body.fvee-menus-hc .fvee-hotbar-handle { background: #000; border: 2px solid #fff; }
+@media (prefers-reduced-motion: reduce) {
+  body.fvee-menus-on :is(#hotbar, button, .fvee-hotbar-handle i) { transition: none !important; }
+}
+
+/* Modalità telefono: tutto nascosto comunque */
+body.fvee-compact .fvee-hotbar-handle { display: none; }
+
+/* ===========================================================================
+   Elementi in basso e in alto (v0.8.1) — stesso vetro dei binari
+   =========================================================================== */
+body.fvee-menus-on {
+  --fvee-glass-card: var(--fvee-rail-bg);
+  --fvee-glass-blur: blur(14px) saturate(140%);
+}
+body.fvee-menus-on.fvee-ui-opaque { --fvee-glass-blur: none; --fvee-glass-card: color-mix(in srgb, var(--fvee-t-base, #1c1c22) 97%, transparent); }
+
+/* ---------- Barra delle macro: un vassoio unico ---------- */
+body.fvee-menus-on #hotbar {
+  --hotbar-size: calc(50px * var(--fvee-menu-s));
+  height: auto;
+  padding: 6px 8px;
+  gap: 6px;
+  align-items: center;
+  border-radius: 16px;
+  background: var(--fvee-glass-card);
+  border: 1px solid var(--fvee-rail-line);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  backdrop-filter: var(--fvee-glass-blur);
+  -webkit-backdrop-filter: var(--fvee-glass-blur);
+  pointer-events: all;
+}
+body.fvee-menus-on #hotbar #action-bar { gap: 6px; height: auto; }
+body.fvee-menus-on #hotbar #action-bar .slot {
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+body.fvee-menus-on #hotbar #action-bar .slot:not(.full) { border-style: dashed; }
+body.fvee-menus-on #hotbar #action-bar .slot.full { border-color: color-mix(in srgb, var(--fvee-rail-accent) 50%, transparent); }
+body.fvee-menus-on #hotbar #action-bar .slot:hover { border-color: var(--fvee-rail-accent); background: rgba(255, 255, 255, 0.1); }
+body.fvee-menus-on #hotbar #action-bar .slot .key {
+  font-size: calc(10px * var(--fvee-menu-s));
+  opacity: 0.75;
+}
+body.fvee-menus-on #hotbar .hotbar-controls { opacity: 0.75; gap: 2px; }
+body.fvee-menus-on #hotbar .hotbar-controls:hover,
+body.fvee-menus-on #hotbar .hotbar-controls:focus-within { opacity: 1; }
+body.fvee-menus-on #hotbar .hotbar-controls .ui-control { border-radius: 8px; }
+
+/* ---------- Casella "Inserisci messaggio": un unico riquadro ---------- */
+/* Testo, poi sotto una fila con i modi del messaggio (pubblico, sussurro, ecc.) */
+body.fvee-menus-on #chat-notifications {
+  grid-template-rows: 1fr auto auto;
+  row-gap: 0;
+}
+body.fvee-menus-on #chat-notifications #chat-message > .editor-container {
+  min-height: 44px;
+  border-radius: 14px 14px 0 0;
+  border: 1px solid var(--fvee-rail-line);
+  border-bottom: none;
+  background: var(--fvee-glass-card);
+  backdrop-filter: var(--fvee-glass-blur);
+  -webkit-backdrop-filter: var(--fvee-glass-blur);
+  color: var(--color-light-1);
+}
+body.fvee-menus-on #chat-notifications #chat-message > .editor-container:focus-within {
+  border-color: var(--fvee-rail-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fvee-rail-accent) 40%, transparent);
+}
+body.fvee-menus-on #chat-notifications #chat-controls {
+  position: static;
+  inset: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 0 0 14px 14px;
+  border: 1px solid var(--fvee-rail-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--fvee-glass-card);
+  backdrop-filter: var(--fvee-glass-blur);
+  -webkit-backdrop-filter: var(--fvee-glass-blur);
+  pointer-events: all;
+}
+body.fvee-menus-on #chat-notifications #chat-controls :is(#message-modes, .control-buttons) {
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+}
+body.fvee-menus-on #chat-notifications #chat-controls .ui-control {
+  width: calc(30px * var(--fvee-menu-s));
+  height: calc(30px * var(--fvee-menu-s));
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+}
+body.fvee-menus-on #chat-notifications #chat-controls .ui-control[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--fvee-rail-accent) 30%, transparent);
+  border-color: var(--fvee-rail-accent);
+}
+
+/* ---------- Giocatori connessi: scheda compatta ---------- */
+body.fvee-menus-on #players :is(#players-active, #players-inactive) {
+  width: auto;
+  min-width: calc(170px * var(--fvee-menu-s));
+  max-width: calc(220px * var(--fvee-menu-s));
+  border-radius: 14px;
+  padding: 8px 10px;
+  background: var(--fvee-glass-card);
+  border: 1px solid var(--fvee-rail-line);
+  backdrop-filter: var(--fvee-glass-blur);
+  -webkit-backdrop-filter: var(--fvee-glass-blur);
+  font-size: calc(12.5px * var(--fvee-menu-s));
+}
+body.fvee-menus-on #players .player { line-height: 1.6; gap: 8px; align-items: center; }
+body.fvee-menus-on #players .player::before { width: 10px; height: 10px; box-shadow: 0 0 6px var(--player-color); }
+/* Latenza e FPS solo quando si espande la lista (servono di rado) */
+body.fvee-menus-on #players:not(.expanded) #performance-stats :is(#latency, #fps) { display: none; }
+body.fvee-menus-on #players #performance-stats {
+  justify-content: flex-end;
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+body.fvee-menus-on #players #players-expand { border-radius: 8px; }
+
+/* ---------- Scene visibili (in alto a sinistra): pillole in vetro ---------- */
+body.fvee-menus-on #scene-navigation { gap: 6px; }
+body.fvee-menus-on #scene-navigation .scene-navigation-menu { gap: 4px; }
+body.fvee-menus-on #scene-navigation .scene-navigation-menu .scene {
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: calc(12.5px * var(--fvee-menu-s));
+  background: var(--fvee-glass-card);
+  border: 1px solid var(--fvee-rail-line);
+  backdrop-filter: var(--fvee-glass-blur);
+  -webkit-backdrop-filter: var(--fvee-glass-blur);
+  pointer-events: all;
+}
+body.fvee-menus-on #scene-navigation .scene-navigation-menu .scene:hover { border-color: var(--fvee-rail-accent); }
+/* Scena che stai guardando: bordo e barra a sinistra nel colore del tema (riconoscibile anche senza colore: grassetto) */
+body.fvee-menus-on #scene-navigation .scene-navigation-menu .scene.view {
+  border-color: var(--fvee-rail-accent);
+  box-shadow: inset 3px 0 0 var(--fvee-rail-accent);
+  font-weight: 700;
+}
+body.fvee-menus-on #scene-navigation .scene-navigation-menu .scene.active:not(.view) {
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.6);
+}
+body.fvee-menus-on #scene-navigation #scene-navigation-expand {
+  border-radius: 8px;
+  background: var(--fvee-glass-card);
+  border: 1px solid var(--fvee-rail-line);
+}
+
+/* ---------- Alto contrasto ---------- */
+body.fvee-menus-hc :is(#hotbar, #players #players-active, #players #players-inactive, #scene-navigation .scene,
+  #chat-notifications #chat-controls, #chat-notifications #chat-message > .editor-container) {
+  background: #000;
+  border: 2px solid #fff;
+  backdrop-filter: none;
+  color: #fff;
+}
+body.fvee-menus-hc #scene-navigation .scene.view { background: #fff; color: #000; }
+
+
+/* Macro nascoste (dopo lo stile del vassoio, così vince) */
+body.fvee-hotbar-hidden #hotbar {
+  height: 0 !important;
+  padding: 0 !important;
+  border-width: 0 !important;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* v0.56.1: un binario non supera mai l'altezza dello schermo; se le voci non ci stanno, scorre (rotella o dito).
+   Prima a zoom alto il binario del Master era più alto dello schermo e le ultime voci (Impostazioni…) non si raggiungevano. */
+body.fvee-menus-on #sidebar-tabs > menu { max-height: calc(100dvh - 32px); overscroll-behavior: contain; }
+body.fvee-menus-on :is(#scene-controls-layers, #scene-controls-tools:not(:empty)) { max-height: calc(100dvh - 32px); overscroll-behavior: contain; }
+/* v0.56.1: nel binario aperto i nomi lunghi («Incontri di Combattimento») vanno a capo invece di finire con «…» */
+body.fvee-menus-left-open :is(#scene-controls-layers, #scene-controls-tools) .fvee-menu-label,
+body.fvee-menus-right-open #sidebar-tabs .fvee-menu-label { white-space: normal; text-overflow: clip; overflow-wrap: break-word; line-height: 1.15; }
+
+/* v0.78.0 — «Mappa essenziale» (impostazione per dispositivo «mapLean»: classe body.fvee-maplean) */
+
+/* 7. Chat: il campo per scrivere e i suoi pulsanti restano chiusi finché non tocchi il pulsante */
+body.fvee-maplean:not(.fvee-chat-open) #chat-notifications > #chat-message,
+body.fvee-maplean:not(.fvee-chat-open) #chat-notifications > #chat-controls { display: none; }
+body.fvee-maplean:not(.fvee-chat-open) #chat-notifications:has(> #chat-message) { grid-template-rows: 1fr; }
+.fvee-chat-toggle { display: none; }
+body.fvee-maplean #ui-right-column-1:has(#chat-notifications > #chat-message) > .fvee-chat-toggle {
+  display: inline-flex; align-items: center; justify-content: center; align-self: flex-end; flex: none; pointer-events: all; order: 100;
+  width: 2.75rem; height: 2.75rem; margin: 0.4rem 0 0; padding: 0; border-radius: 50%; font-size: 1.1rem;
+  background: var(--background-color, #1b1d24); border: 1px solid var(--border-color, #555); color: inherit;
+}
+body.fvee-maplean.fvee-chat-open .fvee-chat-toggle { border-color: var(--color-warm-2, #ff6400); }
+.fvee-chat-toggle:focus-visible { outline: 3px solid var(--color-warm-2, #ff6400); outline-offset: 2px; }
+
+/* 8. Giocatori connessi: solo pallini colorati in fila, nome e ruolo nel suggerimento */
+body.fvee-maplean #players #players-active, body.fvee-maplean #players #players-inactive { width: auto; max-width: 200px; }
+body.fvee-maplean #players .players-list { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+body.fvee-maplean #players .player { flex: none; padding: 3px; }
+body.fvee-maplean #players .player::before { width: 16px; height: 16px; }
+body.fvee-maplean #players .player.self::before { outline: 2px solid var(--player-name-self-color, #fff); outline-offset: 1px; }
+body.fvee-maplean #players .player .player-name {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+body.fvee-maplean #players #performance-stats #latency, body.fvee-maplean #players #performance-stats #fps { display: none; }
+
+/* 9. Nome della scena: nascosto ai giocatori */
+body.fvee-maplean:not(.fvee-user-gm) #scene-navigation { display: none; }
+
+/* 10. «Gioco in pausa»: un'etichetta piccola in alto, sotto il tracker dei turni */
+body.fvee-maplean #pause.paused {
+  display: flex !important; top: 5.2rem; left: 50%; width: auto; height: auto; transform: translateX(-50%);
+  padding: 0.35rem 1rem; border-radius: 999px; animation: none; gap: 0.5rem;
+  background: rgba(15, 15, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.25);
+}
+body.fvee-maplean #pause.paused img { display: none; }
+body.fvee-maplean #pause.paused > div { position: static; inset: auto; animation: none; display: flex; }
+body.fvee-maplean #pause.paused figcaption {
+  font-size: 1rem; line-height: 1.2; letter-spacing: 0.08em; text-shadow: none; font-family: inherit; font-weight: 700;
+}
+
+/* v0.79.0 — Menu radiale della pedina: il menu di Foundry resta (i suoi pulsanti fanno il lavoro) ma non si vede */
+#token-hud.fvee-hud-radial, #token-hud.fvee-hud-radial * { visibility: hidden !important; pointer-events: none !important; }
+.fvee-trad {
+  --s: var(--fvee-scale, 1); --item: calc(3rem * var(--s));
+  position: fixed; left: var(--x, 50vw); top: var(--y, 50vh); width: 0; height: 0; z-index: 60; pointer-events: none;
+}
+.fvee-trad__ring { position: absolute; inset: 0; }
+.fvee-trad__item, .fvee-trad__center {
+  pointer-events: auto; position: absolute; left: 0; top: 0; margin: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer;
+  color: #f3ead8; background: rgba(22, 20, 26, 0.94); border: 2px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0.15rem 0.5rem rgba(0, 0, 0, 0.55);
+}
+.fvee-trad__item {
+  width: var(--item); height: var(--item); font-size: calc(1.25rem * var(--s));
+  transform: translate(-50%, -50%) rotate(var(--a)) translateX(calc(var(--r) * var(--s))) rotate(calc(-1 * var(--a)));
+}
+.fvee-trad__item img { width: 72%; height: 72%; object-fit: contain; border: none; pointer-events: none; }
+.fvee-trad__item b { font-size: 0.95em; }
+.fvee-trad__item:hover, .fvee-trad__item:focus-visible { border-color: #e8b04a; background: rgba(60, 44, 20, 0.96); }
+.fvee-trad__item:focus-visible, .fvee-trad__center:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+.fvee-trad__item.is-on { border-color: #e8b04a; background: rgba(120, 84, 24, 0.95); }
+.fvee-trad__item.is-warn { border-color: #e06a5a; }
+.fvee-trad__item.has-sub::after {
+  content: ""; position: absolute; right: 0.4rem; bottom: 0.4rem; width: 0.32rem; height: 0.32rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: 0.7;
+}
+.fvee-trad__badge {
+  position: absolute; top: -0.3rem; right: -0.3rem; min-width: 1.3rem; height: 1.3rem; padding: 0 0.25rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; line-height: 1.3rem; text-align: center; background: #e8b04a; color: #1b1408;
+}
+.fvee-trad__center {
+  width: calc(4.6rem * var(--s)); height: calc(4.6rem * var(--s)); transform: translate(-50%, -50%);
+  flex-direction: column; gap: 0.15rem; font-size: calc(1rem * var(--s)); background: rgba(14, 12, 18, 0.55); text-shadow: 0 1px 2px #000;
+}
+.fvee-trad__title {
+  max-width: 100%; padding: 0 0.3rem; font-size: 0.68em; font-weight: 700; line-height: 1.1; text-align: center;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;
+}
+body.fvee-ui-hc .fvee-trad__item, body.fvee-ui-hc .fvee-trad__center { background: #000; border-color: #fff; color: #fff; }

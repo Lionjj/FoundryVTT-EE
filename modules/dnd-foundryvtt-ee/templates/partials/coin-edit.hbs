@@ -1,0 +1,31 @@
+{{!-- Pannello monete: aggiungi o spendi senza fare calcoli --}}
+<div class="fvee-detail__bar">
+  <button type="button" class="fvee-btn fvee-detail__back" data-action="closeDetail">
+    <i class="fa-solid fa-arrow-left" inert></i> {{localize "FVEE.Detail.Back"}}
+  </button>
+</div>
+<div class="fvee-detail__scroll">
+  <header class="fvee-coinhead fvee-coin--{{coin.key}}">
+    <span class="fvee-coinhead__abbr" aria-hidden="true">{{coin.abbr}}</span>
+    <div>
+      <h3 class="fvee-detail__name" id="{{appId}}-detail-title">{{coin.label}}</h3>
+      <p class="fvee-coinhead__now">{{localize "FVEE.Edit.YouHave"}} <strong>{{coin.value}}</strong> {{coin.abbr}}</p>
+    </div>
+  </header>
+
+  <div class="fvee-field">
+    <label for="{{appId}}-coinAmount">{{localize "FVEE.Edit.HowMany"}}</label>
+    <input type="number" id="{{appId}}-coinAmount" name="coinAmount" value="1" min="1" inputmode="numeric" class="fvee-bigsearch" data-autofocus>
+  </div>
+  <div class="fvee-presets" role="group" aria-label="{{localize 'FVEE.Edit.Presets'}}">
+    {{#each presets}}<button type="button" class="fvee-toggle" data-action="coinPreset" data-value="{{this}}">{{this}}</button>{{/each}}
+  </div>
+</div>
+<div class="fvee-detail__actions">
+  <button type="button" class="fvee-btn fvee-btn--ok" data-action="coinApply" data-coin="{{coin.key}}" data-sign="1" {{disabled (not canEdit)}}>
+    <i class="fa-solid fa-circle-plus" inert></i> {{localize "FVEE.Edit.CoinAdd"}}
+  </button>
+  <button type="button" class="fvee-btn fvee-btn--danger" data-action="coinApply" data-coin="{{coin.key}}" data-sign="-1" {{disabled (not canEdit)}}>
+    <i class="fa-solid fa-circle-minus" inert></i> {{localize "FVEE.Edit.CoinSpend"}}
+  </button>
+</div>

@@ -1,0 +1,24 @@
+/* Font ad alta leggibilità: Atkinson Hyperlegible (Braille Institute, licenza SIL OFL 1.1 — vedi fonts/).
+   Incluso nel modulo: nessuna richiesta a CDN esterni. Fallback: Verdana. */
+@font-face {
+  font-family: "FVEE Readable";
+  src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "FVEE Readable";
+  src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.fvee-app.fvee-readable {
+  --fvee-font: "FVEE Readable", Verdana, Tahoma, sans-serif;
+  --fvee-line: 1.6;
+  --fvee-font-head: "FVEE Readable", Verdana, Tahoma, sans-serif;
+  letter-spacing: 0.03em;
+  word-spacing: 0.08em;
+}
+.fvee-app.fvee-readable .fvee-hint { font-style: normal; }

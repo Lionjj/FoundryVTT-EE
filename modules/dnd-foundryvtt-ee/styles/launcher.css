@@ -1,0 +1,43 @@
+/* Pulsante "EE" flottante: grande, trascinabile, sempre raggiungibile. */
+.fvee-launcher.fvee-app {
+  position: fixed;
+  z-index: 100;
+  left: 1em;
+  bottom: 7em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-width: var(--fvee-target);
+  min-height: var(--fvee-target);
+  width: auto;
+  padding: 0.3em 0.7em;
+  font-size: calc(1rem * var(--fvee-scale));
+  font-weight: 700;
+  background: var(--fvee-surface-2);
+  color: var(--fvee-text);
+  border: 0.125em solid var(--fvee-accent);
+  border-radius: 999em;
+  box-shadow: 0 0.2em 0.6em rgb(0 0 0 / 0.5);
+  cursor: pointer;
+  touch-action: none;
+}
+.fvee-launcher.fvee-app:hover { background: var(--fvee-accent); color: var(--fvee-accent-text); }
+.fvee-launcher.fvee-app i { font-size: 1.2em; }
+.fvee-launcher.is-dragging { cursor: grabbing; opacity: 0.85; }
+
+/* Menu rapido del pulsante EE */
+.fvee-launcher-menu.fvee-app {
+  position: fixed;
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+  min-width: 14em;
+  padding: 0.5em;
+  font-size: calc(1rem * var(--fvee-scale));
+  background: var(--fvee-surface);
+  border: 0.125em solid var(--fvee-accent);
+  border-radius: var(--fvee-radius);
+  box-shadow: 0 0.3em 1em rgb(0 0 0 / 0.6);
+}
+.fvee-launcher-menu .fvee-launcher-menu__item { flex: 0 0 auto; justify-content: flex-start; }

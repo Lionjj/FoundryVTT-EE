@@ -1,0 +1,45 @@
+{{!-- Pannello "Aggiungi oggetto" --}}
+<div class="fvee-detail__bar">
+  <button type="button" class="fvee-btn fvee-detail__back" data-action="closeDetail">
+    <i class="fa-solid fa-arrow-left" inert></i> {{localize "FVEE.Detail.Back"}}
+  </button>
+</div>
+<div class="fvee-detail__scroll">
+  <h3 class="fvee-detail__name" id="{{appId}}-detail-title"><i class="fa-solid {{icon}}" inert></i> {{localize title}}</h3>
+
+  {{#if isSpell}}
+  <div class="fvee-addfilters" role="group" aria-label="{{localize "FVEE.Edit.SpellLevelFilter"}}">
+    {{#each levels}}<button type="button" class="fvee-addfilter {{#if on}}is-on{{/if}}" data-action="addLevel" data-level="{{value}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">{{localize label}}</button>{{/each}}
+  </div>
+  {{#if hasClass}}
+  <button type="button" class="fvee-btn fvee-addfilter is-wide {{#if classOnly}}is-on{{/if}}" data-action="addClassOnly" aria-pressed="{{#if classOnly}}true{{else}}false{{/if}}">
+    <i class="fa-solid fa-book" inert></i> {{localize "FVEE.Edit.ClassOnly"}}</button>
+  {{/if}}
+  <p class="fvee-hint">{{localize "FVEE.Edit.SpellAddHint"}}</p>
+  {{/if}}
+
+  <div class="fvee-field">
+    <label for="{{appId}}-addQuery">{{localize "FVEE.Edit.SearchLabel"}}</label>
+    <input type="search" id="{{appId}}-addQuery" name="addQuery" value="{{query}}" autocomplete="off"
+           placeholder="{{localize placeholder}}" class="fvee-bigsearch" data-autofocus>
+  </div>
+
+  {{#if isItem}}
+  <div class="fvee-qtybox" role="group" aria-labelledby="{{appId}}-addqty-label">
+    <label id="{{appId}}-addqty-label" for="{{appId}}-addQty" class="fvee-qtybox__label">{{localize "FVEE.Edit.Quantity"}}</label>
+    <button type="button" class="fvee-btn fvee-btn--icon" data-action="addQtyStep" data-step="-1" aria-label="{{localize 'FVEE.Sheet.Less'}}">−</button>
+    <input type="number" id="{{appId}}-addQty" name="addQty" value="{{qty}}" min="1" inputmode="numeric" class="fvee-qtybox__input">
+    <button type="button" class="fvee-btn fvee-btn--icon" data-action="addQtyStep" data-step="1" aria-label="{{localize 'FVEE.Sheet.More'}}">+</button>
+  </div>
+  {{/if}}
+
+  <p class="fvee-addstatus" role="status" aria-live="polite"></p>
+
+  <ul class="fvee-results" aria-label="{{localize 'FVEE.Edit.Results'}}"></ul>
+
+  {{#if isItem}}
+  <button type="button" class="fvee-btn fvee-addcustom" data-action="addCustom" hidden>
+    <i class="fa-solid fa-pen-to-square" inert></i> {{localize "FVEE.Edit.CreateCustom"}} «<span class="fvee-addcustom__name"></span>»
+  </button>
+  {{/if}}
+</div>

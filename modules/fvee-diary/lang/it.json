@@ -1,0 +1,77 @@
+{
+  "FVEE": {
+    "Diary": {
+      "JournalName": "Riassunti",
+      "PageName": "Sessione {n} — {date}",
+      "Date": "Data",
+      "Present": "Presenti",
+      "Master": "Master",
+      "Places": "Luoghi",
+      "People": "NPC",
+      "Happened": "Cosa è successo",
+      "Remember": "Da ricordare",
+      "Today": "Sessione di oggi (Riassunti)",
+      "TodayHint": "Apre la pagina di oggi nel diario di gruppo «Riassunti», già pronta con data, presenti e sezioni. Se c'è già, apre quella.",
+      "NeedGm": "Il diario «Riassunti» non c'è ancora: serve il Master collegato per crearlo la prima volta. Riprova quando c'è.",
+      "NotOwner": "Non puoi aggiungere pagine al diario «Riassunti»: chiedi al Master di darti il permesso di Proprietario.",
+      "QuickNote": "Nota veloce",
+      "QuickNoteTip": "Scrivi una riga: va in fondo alla pagina di oggi con l'ora (e il round, in combattimento). Il Diario non si apre.",
+      "QuickNotePlaceholder": "Cosa è successo? (Invio per salvare)",
+      "QuickNoteHint": "Va in fondo alla pagina di oggi nel diario «Riassunti», sotto «Note veloci».",
+      "QuickNoteSave": "Aggiungi",
+      "QuickNoteDone": "Nota aggiunta a «{page}».",
+      "QuickNotes": "Note veloci",
+      "Round": "Round {n}",
+      "QuickNoteKey": "Nota veloce nel Diario",
+      "QuickNoteKeyHint": "Apre la nota veloce (serve l'aiuto «Diario: Nota veloce» acceso nelle Impostazioni rapide).",
+      "IndexNpc": "NPC",
+      "IndexPlaces": "Luoghi",
+      "IndexHint": "Pagina aggiornata da sola: raccoglie gli NPC e i luoghi citati con «@» nelle sessioni. Le modifiche fatte a mano qui vengono riscritte.",
+      "IndexEmptyNpc": "Nessun NPC citato finora. Scrivi «@» e un nome in una sessione.",
+      "IndexEmptyPlaces": "Nessun luogo citato finora. Scrivi «@» e un nome in una sessione.",
+      "SessionShort": "Sessione",
+      "MentionedIn": "Citato in",
+      "LastTime": "La volta scorsa",
+      "LastTimeFrom": "Da ricordare della {name}",
+      "LastTimeOpen": "Apri la sessione precedente",
+      "Timeline": "Linea del tempo",
+      "TimelineHint": "Pagina aggiornata da sola: una riga per sessione, con chi c'era e i luoghi e gli NPC citati con «@». Le modifiche fatte a mano qui vengono riscritte.",
+      "TimelineEmpty": "Ancora nessuna sessione."
+    },
+    "Mention": {
+      "Person": "Persona",
+      "Place": "Luogo",
+      "Item": "Oggetto",
+      "Journal": "Diario",
+      "Open": "Clic per aprire",
+      "Missing": "Il collegamento punta a qualcosa che non esiste più o che non puoi vedere.",
+      "Character": "Personaggio",
+      "Npc": "NPC",
+      "NewNpc": "Nuovo NPC",
+      "NewPlace": "Nuovo luogo",
+      "NoIndex": "Non riesco a scrivere nell'indice del diario: serve essere Proprietari di «Riassunti»."
+    },
+    "Settings": {
+      "diarySessionPage": {
+        "name": "Diario: «Sessione di oggi»",
+        "hint": "Nel Diario compare un pulsante che apre la pagina della sessione di oggi nel diario di gruppo «Riassunti», già pronta (data, numero, presenti, Luoghi · Persone · Cosa è successo · Da ricordare). Solo su questo dispositivo."
+      },
+      "diaryQuickNote": {
+        "name": "Diario: «Nota veloce»",
+        "hint": "Nel Diario compare «Nota veloce»: scrivi una riga, Invio, e finisce in fondo alla pagina di oggi con l'ora (e il round, in combattimento). Puoi anche darle un tasto in Configura i comandi. Solo su questo dispositivo."
+      },
+      "diaryReadable": {
+        "name": "Diario «Riassunti» più leggibile",
+        "hint": "Quando leggi il diario «Riassunti»: testo più grande e arioso su righe non troppo lunghe, sezioni colorate con l'icona, data e presenti in un riquadro, note veloci in fila come una linea del tempo. Cambia solo l'aspetto su questo dispositivo, non il testo."
+      },
+      "diaryLinks": {
+        "name": "Diario: collegamenti con «@»",
+        "hint": "Nelle pagine dei diari scrivi «@» e qualche lettera: compare un menu con personaggi, luoghi, oggetti e diari. Scegli con le frecce e Invio (o tocca) e diventa un collegamento. Solo su questo dispositivo."
+      },
+      "diaryLastTime": {
+        "name": "Diario: «La volta scorsa»",
+        "hint": "In cima a ogni sessione dei «Riassunti» compare il «Da ricordare» della sessione precedente, da leggere a inizio partita. Si vede solo in lettura e non cambia la pagina. Solo su questo dispositivo."
+      }
+    }
+  }
+}

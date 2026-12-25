@@ -1,0 +1,40 @@
+{{!-- v0.68.0 Ricerca dei giocatori: campo grande, categorie, filtri a lato (telefono: pannello), risultati o dettaglio --}}
+<div class="fvee-psearch__wrap {{#if filtersOpen}}is-filters-open{{/if}}">
+  <div class="fvee-psearch__top">
+    <label class="fvee-visually-hidden" for="fvee-psearch-q">{{localize "FVEE.GM.SearchPlaceholder"}}</label>
+    <div class="fvee-psearch__field">
+      <i class="fa-solid fa-magnifying-glass" inert></i>
+      <input type="search" id="fvee-psearch-q" class="fvee-psearch__q" value="{{query}}" placeholder="{{localize "FVEE.PSearch.Placeholder"}}" autocomplete="off" aria-describedby="fvee-psearch-hint">
+    </div>
+    <p id="fvee-psearch-hint" class="fvee-hint">{{hint}}</p>
+    <div class="fvee-psearch__kinds" role="radiogroup" aria-label="{{localize "FVEE.GM.Kinds"}}">
+      {{#each kinds}}<button type="button" class="fvee-psearch__kind" role="radio" data-action="psKind" data-kind="{{id}}" aria-checked="{{#if active}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
+    </div>
+    <div class="fvee-psearch__tools">
+      <button type="button" class="fvee-btn fvee-psearch__filtersbtn" data-action="psFilters" aria-controls="fvee-psearch-facets" aria-expanded="{{#if filtersOpen}}true{{else}}false{{/if}}">
+        <i class="fa-solid fa-filter" inert></i> <span>{{localize "FVEE.PSearch.Filters"}}</span></button>
+      <button type="button" class="fvee-btn fvee-psearch__clear" data-action="psClear" hidden><i class="fa-solid fa-filter-circle-xmark" inert></i> {{localize "FVEE.PSearch.Clear"}}</button>
+      <label class="fvee-psearch__sort"><span>{{localize "FVEE.PSearch.SortBy"}}</span>
+        <select data-sort>{{#each sorts}}<option value="{{id}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+    </div>
+  </div>
+  <div class="fvee-psearch__main">
+    <aside class="fvee-psearch__side" id="fvee-psearch-facets" aria-label="{{localize "FVEE.PSearch.Filters"}}">
+      <p class="fvee-hint fvee-psearch__how">{{localize "FVEE.PSearch.HowFilters"}}</p>
+      <div class="fvee-psearch__facets"></div>
+      <button type="button" class="fvee-btn fvee-btn--primary fvee-psearch__done" data-action="psFilters">{{localize "FVEE.PSearch.Filters"}}</button>
+    </aside>
+    <div class="fvee-psearch__body">
+      <div class="fvee-psearch__tray" role="region" aria-label="{{localize "FVEE.PSearch.CompareTray"}}" hidden>
+        <i class="fa-solid fa-code-compare" inert></i>
+        <span class="fvee-psearch__traynames"></span>
+        <button type="button" class="fvee-btn fvee-btn--primary" data-action="psCompareShow" disabled>{{localize "FVEE.PSearch.CompareGo"}}</button>
+        <button type="button" class="fvee-btn" data-action="psCompareClear">{{localize "FVEE.PSearch.CompareClear"}}</button>
+      </div>
+      <p class="fvee-psearch__status" role="status" aria-live="polite">{{localize "FVEE.GM.SearchHint"}}</p>
+      <ul class="fvee-psearch__results"></ul>
+      <button type="button" class="fvee-btn fvee-psearch__more" data-action="psMore" hidden>{{localize "FVEE.PSearch.More"}}</button>
+      <div class="fvee-psearch__detail" hidden></div>
+    </div>
+  </div>
+</div>

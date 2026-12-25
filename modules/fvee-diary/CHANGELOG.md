@@ -1,0 +1,11 @@
+# Changelog · FoundryVTT-EE · Diario
+
+## 1.0.0 — Primo rilascio come modulo a sé
+Nasce dal modulo D&D FoundryVTT-EE (fino alla 0.85.0), con tutto quello che il diario sapeva già fare:
+- diario di gruppo «Riassunti», con la pagina della sessione di oggi pronta e la nota veloce;
+- collegamenti con «@», che si vedono come nomi;
+- pagine NPC, Luoghi e Linea del tempo che si aggiornano da sole;
+- «La volta scorsa» in cima alla sessione;
+- lettura comoda.
+
+Legge i dati salvati col vecchio nome, e il Master li copia una volta sotto il nuovo.

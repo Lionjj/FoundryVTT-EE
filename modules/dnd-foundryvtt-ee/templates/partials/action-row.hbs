@@ -1,0 +1,37 @@
+{{!-- Riga azione: nome grande + pulsanti tiro/danno/usa. Parametri: entry, canEdit, blocked (spegne «Usa»), note (scritta sulla riga), isGM --}}
+<li class="fvee-action">
+  <div class="fvee-action__head">
+<button type="button" class="fvee-open" data-action="showItem" data-item-id="{{entry.itemId}}" data-tooltip="{{localize 'FVEE.Detail.WhatDoes'}}">
+      <img class="fvee-action__img" src="{{entry.img}}" alt="" loading="lazy">
+      <span class="fvee-action__name">{{entry.name}}</span>
+      <i class="fa-solid fa-circle-info fvee-open__info" inert></i>
+    </button>
+    {{#if entry.uses}}
+      <span class="fvee-uses fvee-meta fvee-uses--tag {{#unless entry.uses.value}}is-off{{/unless}}" aria-label="{{localize 'FVEE.Sheet.UsesLeft'}} {{entry.uses.value}} / {{entry.uses.max}}"
+            data-tooltip="{{localize 'FVEE.Sheet.UsesLeft'}}">{{entry.uses.value}}/{{entry.uses.max}}</span>
+    {{/if}}
+  </div>
+  <div class="fvee-action__buttons"><span class="fvee-action__vals">
+    {{#if entry.spellTag}}<span class="fvee-chip fvee-chip--spell"><i class="fa-solid fa-wand-sparkles" inert></i> {{entry.spellTag}}</span>{{/if}}
+    {{#if entry.toHit}}
+      <span class="fvee-chip"><i class="fa-solid fa-crosshairs" inert></i> {{localize "FVEE.Sheet.ToHit"}} <strong>{{entry.toHit}}</strong></span>
+    {{/if}}
+    {{#if entry.save}}
+      <span class="fvee-chip"><i class="fa-solid fa-shield-halved" inert></i> <strong>{{entry.save}}</strong></span>
+    {{/if}}
+    {{#if entry.damage}}
+      <span class="fvee-chip"><i class="fa-solid fa-burst" inert></i> {{localize "FVEE.Sheet.Damage"}} <strong>{{entry.damage}}</strong></span>
+    {{/if}}
+    {{#if entry.readyRelease}}<span class="fvee-chip is-ready"><i class="fa-solid fa-bolt" inert></i> {{localize "FVEE.Ready.UsesReactionShort"}}</span>
+    {{else if entry.free}}<span class="fvee-chip is-ready"><i class="fa-solid fa-khanda" inert></i> {{localize "FVEE.Economy.FreeAttack"}}</span>
+    {{else if note}}<span class="fvee-blocked"><i class="fa-solid fa-ban" inert></i> {{note}}</span>{{/if}}
+    {{#if entry.canPrepare}}<button type="button" class="fvee-btn fvee-btn--primary" data-action="readyPrepare" data-item-id="{{entry.itemId}}" data-activity-id="{{entry.activityId}}">
+      <i class="fa-solid fa-hourglass-start" inert></i> {{localize "FVEE.Ready.Prepare"}}</button>{{/if}}
+    </span>
+    <button type="button" class="fvee-btn fvee-action__use {{#unless entry.canPrepare}}fvee-btn--primary{{/unless}}" data-action="{{#if entry.activityId}}useActivity{{else}}useItem{{/if}}"
+            data-item-id="{{entry.itemId}}" data-activity-id="{{entry.activityId}}" {{disabled (or (not canEdit) (and blocked (not isGM) (not entry.readyRelease) (not entry.free)))}}
+            {{#if (and blocked isGM (not entry.readyRelease) (not entry.free))}}data-forced="1"{{/if}}>
+      <i class="fa-solid fa-dice-d20" inert></i> <span class="fvee-sr">{{localize "FVEE.Sheet.Use"}}: {{entry.name}}</span>
+    </button>
+  </div>
+</li>

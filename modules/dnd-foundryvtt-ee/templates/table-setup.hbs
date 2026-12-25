@@ -1,0 +1,104 @@
+<div class="fvee-stack" data-fvee-tabs="fvee-table-setup">
+  <p class="fvee-intro">{{localize "FVEE.Table.Intro"}}</p>
+
+  <fieldset data-fvee-icon="fa-solid fa-user" class="fvee-card">
+    <legend>{{localize "FVEE.Table.UserSection"}}</legend>
+    {{#if table}}
+      <p aria-live="polite">
+        <strong>{{localize "FVEE.Table.Current"}}:</strong> {{table.name}}
+        — {{#if table.active}}{{localize "FVEE.Table.Connected"}}{{else}}{{localize "FVEE.Table.NotConnected"}}{{/if}}
+      </p>
+      <button type="button" class="fvee-btn" data-action="removeUser">
+        <i class="fa-solid fa-user-minus" inert></i> {{localize "FVEE.Table.Remove"}}
+      </button>
+      <p class="fvee-hint">{{#if table.ours}}{{localize "FVEE.Table.RemoveHintDelete"}}{{else}}{{localize "FVEE.Table.RemoveHintKeep"}}{{/if}}</p>
+    {{else}}
+      <p>{{localize "FVEE.Table.None"}}</p>
+      <button type="button" class="fvee-btn" data-action="createUser">
+        <i class="fa-solid fa-user-plus" inert></i> {{localize "FVEE.Table.Create"}}
+      </button>
+      <p class="fvee-hint">{{localize "FVEE.Table.CreateHint"}}</p>
+    {{/if}}
+
+    {{#if candidates.length}}
+      <div class="fvee-field">
+        <label for="{{appId}}-assign">{{localize "FVEE.Table.UseExisting"}}</label>
+        <select id="{{appId}}-assign" name="assignId">
+          {{#each candidates}}<option value="{{id}}">{{name}}{{#if hasCharacter}} ({{localize "FVEE.Table.HasCharacter"}}){{/if}}</option>{{/each}}
+        </select>
+        <button type="button" class="fvee-btn" data-action="assignUser">{{localize "FVEE.Table.Assign"}}</button>
+      </div>
+    {{/if}}
+  </fieldset>
+
+  {{#if table}}
+  <fieldset data-fvee-icon="fa-solid fa-key" class="fvee-card">
+    <legend>{{localize "FVEE.Table.PermSection"}}</legend>
+    <label class="fvee-switch">
+      <input type="checkbox" name="autoObserve" {{checked autoObserve}} aria-describedby="{{appId}}-auto-hint">
+      <span class="fvee-switch__label">{{localize "FVEE.Table.AutoObserve"}}</span>
+    </label>
+    <p id="{{appId}}-auto-hint" class="fvee-hint">{{localize "FVEE.Table.AutoObserveHint"}}</p>
+    {{#if party.length}}
+      <ul class="fvee-table-party">
+        {{#each party}}
+          <li><i class="fa-solid {{#if ok}}fa-eye{{else}}fa-eye-slash{{/if}}" inert></i>
+            {{name}} <span class="fvee-visually-hidden">— {{#if ok}}{{localize "FVEE.Table.Sees"}}{{else}}{{localize "FVEE.Table.NotSees"}}{{/if}}</span></li>
+        {{/each}}
+      </ul>
+      <button type="button" class="fvee-btn" data-action="grant">{{localize "FVEE.Table.GrantNow"}}</button>
+    {{else}}
+      <p class="fvee-hint">{{localize "FVEE.Table.NoParty"}}</p>
+    {{/if}}
+  </fieldset>
+
+  {{!-- v0.75.0: configurazione che si fa di rado, spostata qui dallo Schermo del Master --}}
+  <fieldset class="fvee-card fvee-tsetup">
+    <legend><i class="fa-solid fa-ruler" inert></i> {{localize "FVEE.Table.CalibSection"}}
+      <span class="fvee-tsetup__badge {{#if calibrated}}is-on{{/if}}">{{#if calibrated}}{{localize "FVEE.Table.CalibDone"}}{{else}}{{localize "FVEE.Table.CalibTodo"}}{{/if}}</span></legend>
+    <ol class="fvee-table-steps">
+      <li>{{localize "FVEE.Table.Calib1"}}</li>
+      <li>{{localize "FVEE.Table.Calib2"}}</li>
+      <li>{{localize "FVEE.Table.Calib3"}}</li>
+    </ol>
+    <button type="button" class="fvee-btn {{#if rulerShown}}is-on{{/if}}" data-action="ruler" aria-pressed="{{#if rulerShown}}true{{else}}false{{/if}}">
+      <i class="fa-solid fa-ruler" inert></i> {{#if rulerShown}}{{localize "FVEE.Table.RulerHide"}}{{else}}{{localize "FVEE.Table.RulerShow"}}{{/if}}</button>
+    <div class="fvee-tsetup__fields">
+      <div class="fvee-field"><label for="{{appId}}-cm">{{localize "FVEE.Table.Measured"}}</label>
+        <input id="{{appId}}-cm" name="measuredCm" type="number" min="1" max="200" step="0.1" value="{{measuredCm}}" inputmode="decimal"></div>
+      <div class="fvee-field"><label for="{{appId}}-sq">{{localize "FVEE.Table.SquareCm"}}</label>
+        <input id="{{appId}}-sq" name="squareCm" type="number" min="0.5" max="10" step="0.1" value="{{squareCm}}" inputmode="decimal" aria-describedby="{{appId}}-sq-hint"></div>
+    </div>
+    <p id="{{appId}}-sq-hint" class="fvee-hint">{{localize "FVEE.Table.SquareCmHint"}}</p>
+    <button type="button" class="fvee-btn is-primary" data-action="saveCalibration"><i class="fa-solid fa-check" inert></i> {{localize "FVEE.Table.SaveCalibration"}}</button>
+  </fieldset>
+
+  <fieldset class="fvee-card fvee-tsetup">
+    <legend><i class="fa-solid fa-list-ol" inert></i> {{localize "FVEE.Table.TT.Section"}}</legend>
+    {{#each ttOpts}}
+    <div class="fvee-tsetup__seg" role="group" aria-label="{{localize label}}">
+      <span class="fvee-tsetup__seglabel">{{localize label}}</span>
+      {{#each values}}
+      <button type="button" class="fvee-tsetup__segbtn {{#if on}}is-on{{/if}}" data-action="tableOpt" data-setting="{{../setting}}" data-value="{{value}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}">
+        <i class="fa-solid {{icon}}" inert></i> {{localize label}}</button>
+      {{/each}}
+    </div>
+    {{/each}}
+    <p class="fvee-hint">{{localize "FVEE.Table.TT.Hint"}}</p>
+  </fieldset>
+
+  <fieldset data-fvee-icon="fa-solid fa-circle-question" class="fvee-card">
+    <legend>{{localize "FVEE.Table.HowSection"}}</legend>
+    <ol class="fvee-table-steps">
+      <li>{{localize "FVEE.Table.Join1"}}</li>
+      <li>{{localize "FVEE.Table.Join2"}}</li>
+      <li>{{localize "FVEE.Table.Join3"}}</li>
+    </ol>
+    <div class="fvee-field">
+      <label for="{{appId}}-url">{{localize "FVEE.Table.Url"}}</label>
+      <input id="{{appId}}-url" name="joinUrl" type="text" value="{{url}}" readonly>
+      <button type="button" class="fvee-btn" data-action="copyUrl"><i class="fa-solid fa-copy" inert></i> {{localize "FVEE.Table.CopyUrl"}}</button>
+    </div>
+  </fieldset>
+  {{/if}}
+</div>
