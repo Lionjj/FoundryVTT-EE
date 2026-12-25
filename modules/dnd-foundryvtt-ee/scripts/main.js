@@ -3,6 +3,7 @@
  * Principio: il modulo NON modifica la UI core di Foundry né i dati degli attori.
  * Tutto ciò che è visivo vive dentro elementi .fvee-app del modulo stesso.
  */
+import { offerActivation } from "./collection.js";
 import { MODULE_ID } from "./constants.js";
 import { registerSettings } from "./settings.js";
 import { registerKeybindings } from "./keybindings.js";
@@ -83,6 +84,7 @@ Hooks.once("setup", () => TableClient.init());
 
 Hooks.once("ready", () => {
   checkCompatibility();
+  offerActivation().catch(err => console.warn("dnd-foundryvtt-ee | raccolta", err));   // v0.86.1: moduli della raccolta spenti
   PowerSaver.init(); // risparmio batteria (solo questo dispositivo; mai sul Tavolo in automatico)
   if (TableClient.active) return; // sul Tavolo niente pulsanti né pannelli del modulo
   Launcher.render();

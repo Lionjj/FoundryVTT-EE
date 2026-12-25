@@ -10,8 +10,8 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each part can be used on i
 
 | Module | ID | What it does | Status |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs every module below. It still contains the parts that are not split out yet. | 0.86.0 |
-| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.0.0 · separate |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs every module below. It still contains the parts that are not split out yet. | 0.86.1 |
+| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.0.1 · separate |
 | Core | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver | in the collection, being split |
 | 5e Rules | `fvee-rules` | Action economy (action, bonus action, reaction, movement), concentration, cover, durations, recharge, legendary actions, readied actions | in the collection, being split |
 | Sheet | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration | in the collection, being split |
@@ -49,3 +49,7 @@ modules/fvee-diary/          Diary module
 ```
 
 Each module has its own `CHANGELOG.md`.
+
+## License
+
+[MIT](LICENSE). The fonts in `modules/dnd-foundryvtt-ee/fonts/` keep their own SIL Open Font License (see the `OFL-*` files there).

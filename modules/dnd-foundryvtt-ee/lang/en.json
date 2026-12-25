@@ -1506,6 +1506,13 @@
       "thunder": "thunder",
       "healing": "healing",
       "temphp": "temp HP"
+    },
+    "Collection": {
+      "Title": "FoundryVTT-EE modules to turn on",
+      "Body": "These modules of the collection are installed but off in this world:",
+      "Hint": "Turning them on reloads the world. You can also do it later from «Manage Modules».",
+      "Activate": "Turn on and reload",
+      "Later": "Not now"
     }
   }
 }

@@ -1544,6 +1544,13 @@
       "thunder": "tuono",
       "healing": "cura",
       "temphp": "PF temporanei"
+    },
+    "Collection": {
+      "Title": "Moduli di FoundryVTT-EE da attivare",
+      "Body": "Questi moduli della raccolta sono installati ma spenti in questo mondo:",
+      "Hint": "Attivandoli, il mondo si ricarica. Puoi farlo anche più tardi da «Gestisci moduli».",
+      "Activate": "Attiva e ricarica",
+      "Later": "Non ora"
     }
   }
 }

@@ -3,7 +3,7 @@
 Modulo per Foundry VTT **v14** e sistema **dnd5e 5.3.x**. Offre un'interfaccia accessibile e guidata, pensata anche per il gioco dal vivo con lo schermo-mappa appoggiato sul tavolo.
 
 - **ID:** `dnd-foundryvtt-ee`
-- **Versione:** 0.86.0 (il diario diventa il modulo separato `fvee-diary`) — storico in [CHANGELOG.md](CHANGELOG.md)
+- **Versione:** 0.86.1 (avviso per attivare i moduli della raccolta, licenza MIT) — storico in [CHANGELOG.md](CHANGELOG.md)
 
 ## Principi
 - **Le preferenze sono per singolo dispositivo** (`scope: "client"`). Accessibilità, ingrandimento, contrasto e semplificazione cambiano solo per chi le imposta.

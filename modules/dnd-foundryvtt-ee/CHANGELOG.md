@@ -3,6 +3,12 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.86.1 — Moduli della raccolta da attivare, licenza
+- **Avviso al Master:** se un modulo della raccolta, per esempio il Diario, è installato ma spento nel mondo, all'apertura compare «Moduli di FoundryVTT-EE da attivare», con «Attiva e ricarica» o «Non ora». Senza il clic non cambia niente.
+  - Serviva perché Foundry propone i moduli richiesti solo quando si accende il modulo principale: chi l'aveva già acceso non vedeva il Diario.
+- **Il Diario si chiama «D&D FoundryVTT-EE · Diario»,** così in «Gestisci moduli» compare subito sotto questo modulo.
+- **Licenza MIT** (file `LICENSE` in ogni modulo). I font mantengono la loro licenza SIL OFL.
+
 ## 0.86.0 — Raccolta di moduli: il Diario diventa un modulo a sé
 - **Il diario è ora il modulo separato «FoundryVTT-EE · Diario» (`fvee-diary`, 1.0.0).** Funziona anche da solo, senza questo modulo e perfino senza D&D. Questo modulo lo richiede, quindi Foundry li installa e li attiva insieme.
 - **Niente si perde:**

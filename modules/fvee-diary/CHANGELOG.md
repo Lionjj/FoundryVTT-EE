@@ -1,5 +1,9 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.0.1 — Nome e licenza
+- Il modulo si chiama «D&D FoundryVTT-EE · Diario», così nella lista dei moduli sta vicino al modulo principale.
+- Licenza MIT.
+
 ## 1.0.0 — Primo rilascio come modulo a sé
 Nasce dal modulo D&D FoundryVTT-EE (fino alla 0.85.0), con tutto quello che il diario sapeva già fare:
 - diario di gruppo «Riassunti», con la pagina della sessione di oggi pronta e la nota veloce;

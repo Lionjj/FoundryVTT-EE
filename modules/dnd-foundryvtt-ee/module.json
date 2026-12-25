@@ -2,7 +2,7 @@
   "id": "dnd-foundryvtt-ee",
   "title": "D&D FoundryVTT-EE (Enhanced Edition)",
   "description": "Interfaccia accessibile e guidata per D&D 5e: preferenze di accessibilità per singolo giocatore, scheda semplificata, assistente di turno, suggerimenti tattici e vista rapida per il Master. Pensato anche per il gioco dal vivo con schermo-mappa sul tavolo.",
-  "version": "0.86.0",
+  "version": "0.86.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.360",
@@ -68,5 +68,6 @@
   ],
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.86.0/dnd-foundryvtt-ee.zip"
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.86.1/dnd-foundryvtt-ee.zip",
+  "license": "LICENSE"
 }
