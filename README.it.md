@@ -45,7 +45,7 @@ Italiano (principale) e inglese.
 ```
 modules/dnd-foundryvtt-ee/   modulo raccolta (e le parti non ancora separate)
 modules/fvee-diary/          modulo Diario
-.github/workflows/           prepara il rilascio: uno .zip e un manifesto per ogni modulo
+rilasci (GitHub)             uno .zip e un manifesto per ogni modulo, per ogni versione
 ```
 
 Ogni modulo ha il suo `CHANGELOG.md`.

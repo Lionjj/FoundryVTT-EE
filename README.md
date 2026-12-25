@@ -45,7 +45,7 @@ Italian (main) and English.
 ```
 modules/dnd-foundryvtt-ee/   collection module (and the parts not split out yet)
 modules/fvee-diary/          Diary module
-.github/workflows/           builds the release: one .zip and one manifest per module
+releases (GitHub)            one .zip and one manifest per module, for every version
 ```
 
 Each module has its own `CHANGELOG.md`.
