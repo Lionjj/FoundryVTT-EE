@@ -14,7 +14,7 @@
  * "auto" = acceso sui dispositivi touch con schermo piccolo; mai sul Tavolo (è alimentato).
  */
 import { MODULE_ID } from "./constants.js";
-import { PHONE_BREAKPOINT } from "./ui/compact-mode.js";
+import { PHONE_BREAKPOINT, isPhone } from "./ui/compact-mode.js";
 
 const L = k => game.i18n.localize(k);
 const core = k => game.settings.get("core", k);
@@ -30,7 +30,7 @@ function profile() {
 }
 const RELOAD_KEYS = new Set(["performanceMode", "pixelRatioResolutionScaling", "noCanvas"]);
 
-const isSmallTouch = () => (window.matchMedia?.("(pointer: coarse)").matches ?? false)
+const isSmallTouch = () => isPhone() || (window.matchMedia?.("(pointer: coarse)").matches ?? false)
   && Math.min(window.screen?.width ?? 9999, window.innerWidth) <= PHONE_BREAKPOINT;
 
 export const PowerSaver = {

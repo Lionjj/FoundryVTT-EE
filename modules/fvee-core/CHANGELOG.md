@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.2.1 — Telefono: dritti alla scheda
+- Sul telefono non si apre più la configurazione utente davanti alla scheda (Foundry la mostra a chi non ha un personaggio assegnato, quando la pagina è ancora bloccata).
+- La mappa si spegne anche sui telefoni che dichiarano al browser un puntatore «da mouse»: prima non erano riconosciuti e la caricavano lo stesso.
+
 ## 1.2.0 — Telefono più veloce
 - **Telefono: la scheda si apre in meno della metà del tempo** (da 16,2 a 7,3 secondi su un telefono simulato). La mappa è spenta di base, prima che Foundry la carichi: niente domanda e niente ricarica. Si riaccende in «Le mie preferenze» → «Solo scheda, senza mappa». Vale solo per i telefoni: PC, tablet, Master e Tavolo restano com'erano.
 - L'avviso «serve uno schermo più grande» sparisce già all'avvio; finché la scheda non è pronta si legge «Apro la scheda…».

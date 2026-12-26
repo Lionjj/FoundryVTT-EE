@@ -102,7 +102,7 @@ let starting = false;
 let mapJustOff = false;
 
 /** Telefono vero (tocco e lato corto ≤ 600 px): i tablet, che girati mostrano la mappa, restano con la domanda. */
-const isPhone = () => (window.matchMedia?.("(pointer: coarse)").matches ?? false)
+export const isPhone = () => (["(pointer: coarse)", "(any-pointer: coarse)"].some(q => window.matchMedia?.(q).matches) || navigator.maxTouchPoints > 0)   // v0.90.1: alcuni telefoni dichiarano un puntatore «fine»
   && Math.min(window.screen?.width ?? 9999, window.screen?.height ?? 9999) <= 600;
 
 /** «Apro la scheda…» finché la scheda non c'è: lo schermo non resta vuoto e i pannelli di Foundry non lampeggiano. */
@@ -112,6 +112,20 @@ function showLoading() {
   box.setAttribute("role", "status");
   box.textContent = game.i18n.localize("FVEE.Phone.Loading");
   document.body.append(box);
+}
+/**
+ * v0.90.1 — Senza un personaggio assegnato Foundry apre la configurazione utente mentre la pagina è ancora bloccata.
+ * Sul telefono la scheda si apre comunque (primo personaggio del giocatore): quella finestra copre soltanto. Si chiude quella
+ * dell'avvio, una volta, senza salvare niente; il personaggio si assegna come sempre dal computer.
+ */
+function skipUserConfig() {
+  if (game.user.character) return;
+  const id = Hooks.on("renderUserConfig", app => {
+    if (!app.document?.isSelf) return;
+    Hooks.off("renderUserConfig", id);
+    app.element.style.display = "none";
+    app.close({ animate: false });
+  });
 }
 const hideLoading = () => document.getElementById("fvee-phone-loading")?.remove();
 
@@ -209,6 +223,7 @@ export const CompactMode = {
     starting = true;
     document.body.classList.add("fvee-compact");
     showLoading();
+    skipUserConfig();
     hideResolutionWarning();
     if (!isPhone() || game.settings.get(MODULE_ID, "phoneMapDefaulted")) return;
     mapJustOff = !game.settings.get("core", "noCanvas");
