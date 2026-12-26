@@ -91,6 +91,8 @@ export function setupSections() {
     btn.type = "button";
     btn.setAttribute("aria-controls", panel.id);
     btn.append(...title.childNodes);
+    // il testo del titolo in un elemento suo: va a capo nella riga invece di spostarsi tutto sotto l'icona (titoli lunghi, telefono, 250%)
+    for (const n of [...btn.childNodes]) if (n.nodeType === 3 && n.textContent.trim()) { const s = mk("span", "fvee-panel__label"); n.replaceWith(s); s.append(n); }
     const peek = (panel.dataset.peek ?? "").replace(/\s+/g, " ").replace(/^[\s·]+|[\s·]+$/g, "").trim();
     if (peek) { const p = mk("span", "fvee-panel__peek"); p.textContent = peek; btn.append(p); }
     const chev = mk("i", "fa-solid fa-chevron-down fvee-panel__chev"); chev.setAttribute("inert", ""); btn.append(chev);

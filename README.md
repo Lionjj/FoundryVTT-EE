@@ -10,16 +10,18 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each module works with the
 
 | Module | ID | What it does | Version |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.89.0 |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.89.1 |
 | **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.1.0 |
 | **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.1 |
-| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.0.1 |
+| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.0.2 |
 | **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.0 |
 | **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.0 |
 | **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.0.1 |
-| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.1.0 |
+| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.1.1 |
 
 ## What's new in 0.89.0
+
+*0.89.1: on a phone and at 250% zoom, long sheet section titles and the journal search no longer get cut off.*
 
 The Diary now opens on the sessions as cards, newest first, with who was there, «To remember», NPCs and Places. NPCs and Places become a gallery with portraits: open one to see which sessions it appears in, with the sentence around its name. Each session shows «On this page» beside it, and the search box colours the words it finds («1 of 3», Enter for the next one). On a phone the diary fills the screen and the EE button has «Journal» and «Quick note». Each player can turn the new view off in «My preferences»; nothing new is saved in the world.
 

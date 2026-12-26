@@ -393,7 +393,7 @@ body.fvee-compact .application:not(.fvee-sheet) { max-width: 100vw; }
 /* v0.46.0: sezioni a tendina e indice «Vai a» (L'Illusionista, L'Aasimar Oracolo; niente animazioni: Il Golem di Ferro) */
 .fvee-app .fvee-panel__title:has(> .fvee-panel__toggle) { padding-bottom: 0; }
 .fvee-app .fvee-panel__toggle {
-  display: flex; align-items: center; gap: 0.5em; width: 100%; min-height: var(--fvee-target, 2.75em); margin: 0; padding: 0 0.2em 0.35em;
+  display: flex; align-items: center; gap: 0.5em; width: 100%; height: auto; min-height: var(--fvee-target, 2.75em); margin: 0; padding: 0 0.2em 0.35em;
   background: none; border: 0; border-radius: calc(var(--fvee-radius) * 0.6); color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
 .fvee-app .fvee-panel__toggle:hover { background: var(--fvee-surface-3); }
@@ -403,6 +403,7 @@ body.fvee-compact .application:not(.fvee-sheet) { max-width: 100vw; }
 .fvee-app .fvee-panel__toggle .fvee-count ~ .fvee-panel__chev { margin-left: 0.4em; }
 /* Anteprima della sezione chiusa: su una riga sua sotto il titolo, va a capo (mai tagliata) */
 .fvee-app .fvee-panel__toggle { flex-wrap: wrap; }
+.fvee-app .fvee-panel__label { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
 .fvee-app .fvee-panel__peek { display: none; order: 9; flex: 1 0 100%; min-width: 0; overflow-wrap: anywhere;
   font-family: var(--fvee-font, inherit); font-size: 0.72em; font-weight: 600; color: var(--fvee-text-muted); line-height: 1.35; padding-left: 0.1em; }
 .fvee-app .fvee-panel.is-collapsed { gap: 0; padding-block: calc(var(--fvee-gap) * 0.5); }

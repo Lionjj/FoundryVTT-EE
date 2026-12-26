@@ -83,7 +83,7 @@ function bar(app, st) {
     <div class="fvee-dtabs" role="tablist" aria-label="${esc(L("FVEE.Diary.Sections"))}">${tabs}</div>
     <div class="fvee-dfind" role="search">
       <label class="fvee-dfind__box"><i class="fa-solid fa-magnifying-glass" inert></i>
-        <input type="search" class="fvee-dfind__q" value="${esc(st.query)}" autocomplete="off" placeholder="${esc(L("FVEE.Diary.SearchPlaceholder"))}" aria-label="${esc(L("FVEE.Diary.SearchPlaceholder"))}"></label>
+        <input type="search" class="fvee-dfind__q" value="${esc(st.query)}" autocomplete="off" placeholder="${esc(L("FVEE.Diary.SearchShort"))}" aria-label="${esc(L("FVEE.Diary.SearchPlaceholder"))}"></label>
       <span class="fvee-dfind__count" aria-live="polite"></span>
       <button type="button" class="fvee-dfind__step" data-dact="prev" aria-label="${esc(L("FVEE.Diary.SearchPrev"))}" data-tooltip="${esc(L("FVEE.Diary.SearchPrev"))}" hidden><i class="fa-solid fa-chevron-up" inert></i></button>
       <button type="button" class="fvee-dfind__step" data-dact="next" aria-label="${esc(L("FVEE.Diary.SearchNext"))}" data-tooltip="${esc(L("FVEE.Diary.SearchNext"))}" hidden><i class="fa-solid fa-chevron-down" inert></i></button>

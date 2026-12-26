@@ -2,7 +2,7 @@
   "id": "dnd-foundryvtt-ee",
   "title": "D&D FoundryVTT-EE (Enhanced Edition)",
   "description": "Raccolta FoundryVTT-EE: installa e attiva insieme tutti i moduli (Core, Diario e gli altri). Interfaccia accessibile e guidata per D&D 5e, pensata anche per il gioco dal vivo. / FoundryVTT-EE collection: installs and turns on every module together.",
-  "version": "0.89.0",
+  "version": "0.89.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.360",
@@ -102,6 +102,6 @@
   ],
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.89.0/dnd-foundryvtt-ee.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.89.1/dnd-foundryvtt-ee.zip",
   "license": "LICENSE"
 }

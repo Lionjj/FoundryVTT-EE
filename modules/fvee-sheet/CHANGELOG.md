@@ -1,5 +1,8 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.0.2 — Titoli lunghi
+- I titoli lunghi delle sezioni (per esempio «Sensi, lingue, difese e competenze» nel Profilo) vanno a capo accanto all'icona, con la freccia a destra e la linea sotto il testo: prima sul telefono e a 250% si spostavano sotto l'icona e l'ultima riga restava tagliata.
+
 ## 1.0.1 — Stile e codice in ordine
 - Lo stile della scheda è ora in questo modulo (`styles/sheet.css`, `styles/sheet-layout.css`). Aspetto identico.
 - Il codice della scheda è diviso in parti per argomento (`scripts/apps/sheet/`): stesso comportamento.

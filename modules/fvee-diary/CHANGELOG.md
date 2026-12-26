@@ -1,5 +1,8 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.1.1 — Ricerca sul telefono
+- La casella di ricerca dice solo «Cerca»: sul telefono e a 250% la scritta non si taglia più. Il nome completo resta per i lettori di schermo.
+
 ## 1.1.0 — Diario a schede
 - **Si apre sulle sessioni**, dalla più recente: per ognuna presenti, «Da ricordare» e i nomi di NPC e Luoghi. Le altre pagine sono in «Altre pagine»; chi può scrivere ha «Nuova pagina» e «Sessione di oggi».
 - **Schede in alto:** Sessioni, NPC (cerchio viola), Luoghi (quadrato verde), Linea del tempo (rombo oro). L'indice di Foundry a sinistra sparisce.

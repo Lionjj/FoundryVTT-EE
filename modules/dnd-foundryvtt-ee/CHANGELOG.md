@@ -3,6 +3,10 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.89.1 — Scritte tagliate sul telefono
+- Scheda (1.0.2): i titoli lunghi delle sezioni, come «Sensi, lingue, difese e competenze», vanno a capo accanto all'icona e non si tagliano più sul telefono e a 250%.
+- Diario (1.1.1): la casella di ricerca dice «Cerca» e non si taglia più sul telefono.
+
 ## 0.89.0 — Diario a schede
 - Il Diario (1.1.0) si apre sulle sessioni come schede, dalla più recente; NPC e Luoghi diventano una galleria con «visto in» e la frase intorno al nome; accanto a ogni sessione c'è «In questa pagina».
 - Ricerca nel diario che colora le parole trovate, con «1 di 3» e i tasti per andare avanti e indietro.
