@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.6.0 — Compendi della ricerca
+- **Compendi nuovi senza ricaricare:** quando crei, togli o modifichi un compendio, la ricerca se ne accorge da sola e rilegge solo quello.
+- Compendi esclusi dalla ricerca per tutti: valgono anche nello Schermo del Master.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.5.0 — Ricerca nuova
 - Motore di ricerca nuovo: nomi italiani e inglesi, singole pagine delle regole con i nostri riassunti, errori di battitura, doppioni 2014 nascosti, prima risposta immediata con i soli nomi.
 - I nomi italiani si leggono dal modulo «dnd5e-it-translation», se è installato (anche spento), solo alla prima ricerca. Nessun suo file è copiato qui.

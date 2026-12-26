@@ -1,22 +1,26 @@
-{{!-- v0.70.0 Il Master sceglie i compendi della ricerca dei giocatori --}}
+{{!-- v0.94.0 Il Master sceglie i compendi della ricerca: una spunta per i giocatori, una per sé. In testa a ogni colonna: tutti / nessuno --}}
 <div class="fvee-pp">
-  <p class="fvee-hint">{{localize "FVEE.PSearch.Packs.Intro"}}</p>
   <div class="fvee-pp__list">
+    <p class="fvee-hint">{{localize "FVEE.PSearch.Packs.Intro"}}</p>
     {{#each groups}}
     <fieldset class="fvee-pp__group" data-pp-group="{{doc}}">
-      <legend>{{label}} <span class="fvee-count">{{on}}/{{packs.length}}</span></legend>
-      <div class="fvee-pp__bulk">
-        <button type="button" class="fvee-btn" data-action="ppAll" data-group="{{doc}}">{{localize "FVEE.PSearch.Packs.All"}}</button>
-        <button type="button" class="fvee-btn" data-action="ppNone" data-group="{{doc}}">{{localize "FVEE.PSearch.Packs.None"}}</button>
+      <legend>{{label}}</legend>
+      <div class="fvee-pp__row fvee-pp__row--head">
+        <span class="fvee-pp__txt">{{localize "FVEE.PSearch.Packs.AllOf"}}</span>
+        {{#each ../cols}}
+        <label class="fvee-pp__cell"><span class="fvee-pp__col">{{label}}</span><input type="checkbox" data-all="{{id}}" aria-label="{{label}}: {{localize "FVEE.PSearch.Packs.AllOf"}}"></label>
+        {{/each}}
       </div>
       {{#each packs}}
-      <label class="fvee-pp__pack">
-        <input type="checkbox" data-pack="{{id}}" {{#if on}}checked{{/if}}>
+      <div class="fvee-pp__row">
         <span class="fvee-pp__txt"><strong>{{title}}</strong>
           <small>{{origin}}{{#if count}} · {{count}}{{/if}}</small>
           {{#if hiddenByFoundry}}<small class="fvee-pp__warn"><i class="fa-solid fa-eye-slash" inert></i> {{localize "FVEE.PSearch.Packs.HiddenByFoundry"}}</small>{{/if}}
         </span>
-      </label>
+        {{#each cells}}
+        <label class="fvee-pp__cell"><span class="fvee-pp__col">{{label}}</span><input type="checkbox" data-for="{{id}}" data-pack="{{../id}}" aria-label="{{../title}}: {{label}}" {{#if on}}checked{{/if}}></label>
+        {{/each}}
+      </div>
       {{/each}}
     </fieldset>
     {{/each}}

@@ -151,20 +151,35 @@ function folderName(pack, id) {
   return f && !/^(class features|features)$/i.test(f.name) ? f.name.replace(/ Features$/, "") : "";
 }
 
+const searchable = () => [...(game.packs ?? [])].filter(p => p.documentName in FIELDS && p.visible);
+/* v0.94.0 — Righe già lette di ogni compendio; `CHANGED` = modificato dopo la lettura: si rilegge solo quello. */
+const LISTS = new WeakMap(), CHANGED = new WeakSet();
+async function packRows(pack) {
+  if (LISTS.has(pack)) return LISTS.get(pack);
+  const fields = FIELDS[pack.documentName], v = VERSION;
+  // getIndex riusa ciò che ha: dopo una modifica (o un diario aperto, che perde le pagine dall'indice) si chiede di nuovo al server
+  const again = async () => (await pack.documentClass.database.get(pack.documentClass, { query: {}, index: true, indexFields: [...new Set([...pack.indexFields, ...fields])], pack: pack.collection }, game.user))
+    .map(e => ({ ...e, uuid: pack.getUuid(e._id) }));
+  let rows = CHANGED.has(pack) ? await again() : [...await pack.getIndex({ fields })];
+  if (rows.some(e => e.pages && !Array.isArray(e.pages))) rows = await again();
+  if (v === VERSION) { LISTS.set(pack, rows); CHANGED.delete(pack); }
+  return rows;
+}
+
 /** Voci dei compendi. `light`: solo i nomi che Foundry ha già sul dispositivo (nessuna richiesta sul canale dati, utile sul telefono). */
 async function packEntries(light, itOf) {
   const out = [], modern = worldEdition() === "2024";
-  const packs = [...(game.packs ?? [])].filter(p => p.documentName in FIELDS && p.visible);
+  const packs = searchable();
   const lists = await Promise.all(packs.map(async pack => {
     if (light) return pack.index ? [...pack.index] : [];
-    try { return [...await pack.getIndex({ fields: FIELDS[pack.documentName] })]; } catch { return pack.index ? [...pack.index] : []; }
+    try { return await packRows(pack); } catch { return pack.index ? [...pack.index] : []; }
   }));
   packs.forEach((pack, n) => {
     const packId = pack.collection ?? null, is24 = /24$/.test(pack.metadata.name) || pack.metadata.flags?.dnd5e?.sourceBook?.includes?.("2024");
     const base = { source: pack.metadata.label, rank: !!is24 === modern ? 1 : 2, packId, ed: isSystem(packId) ? (is24 ? "2024" : "2014") : null };
     for (const e of lists[n]) {
       if (pack.documentName === "JournalEntry") {
-        const pages = (e.pages ?? []).filter(p => p?.name && !pageHidden(p));
+        const pages = (Array.isArray(e.pages) ? e.pages : []).filter(p => p?.name && !pageHidden(p));
         for (const p of pages) out.push(pageOf(e, p, base));
         if (!pages.length && !e.pages?.length) out.push(entryOf("JournalEntry", { ...e, type: "journal" }, base));
         continue;
@@ -246,11 +261,14 @@ function worldEntries() {
 /* L'indice dei compendi si costruisce una volta (alla prima ricerca); quello del mondo si rifà quando cambia qualcosa. */
 let PACKS = null, BUILDING = null, LIGHT = null, NAMES = null, WORLD = null;
 const names = () => (NAMES ??= italianNames([...(game.packs ?? [])].filter(p => p.visible).map(p => p.collection ?? "")).catch(() => () => null));
-const buildPacks = () => (BUILDING ??= names().then(it => packEntries(false, it))
-  .then(r => { PACKS = r; LIGHT = null; NAMES = null; Hooks.callAll("fveeSearchReady"); return r; }).finally(() => { BUILDING = null; }));
+let VERSION = 0, SEEN = [];   // SEEN = compendi compresi nell'indice (uno nuovo, tolto o nascosto lo fa rifare)
+const samePacks = () => { const now = searchable(); return now.length === SEEN.length && now.every((p, i) => p === SEEN[i]); };
+const buildPacks = () => (BUILDING ??= names().then(it => { const v = VERSION; SEEN = searchable(); return packEntries(false, it).then(r => { if (v === VERSION) PACKS = r; return r; }); })
+  .then(r => { LIGHT = null; NAMES = null; Hooks.callAll("fveeSearchReady"); return r; }).finally(() => { BUILDING = null; }));
 
 /** `quick`: se l'indice completo tarda, bastano per ora i nomi (`partial`); quando è pronto arriva l'avviso «fveeSearchReady». */
 export async function searchIndex({ quick = false } = {}) {
+  if (PACKS && !samePacks()) PACKS = LIGHT = null;
   let list = PACKS, partial = false;
   if (!list) {
     const full = buildPacks();
@@ -263,10 +281,12 @@ export async function searchIndex({ quick = false } = {}) {
   return all;
 }
 const invalidate = () => { WORLD = null; };
+const packChanged = pack => { if (!(pack?.documentName in FIELDS)) return; VERSION++; PACKS = LIGHT = null; LISTS.delete(pack); CHANGED.add(pack); };
+Hooks.on("updateCompendium", packChanged);
 for (const h of ["createActor", "deleteActor", "createItem", "deleteItem", "createJournalEntry", "deleteJournalEntry", "updateActor", "updateItem", "updateJournalEntry"]) {
   Hooks.on(h, doc => { if (!doc.parent) invalidate(); });
 }
-for (const h of ["createJournalEntryPage", "updateJournalEntryPage", "deleteJournalEntryPage"]) Hooks.on(h, doc => { if (!doc.pack) invalidate(); });
+for (const h of ["createJournalEntryPage", "updateJournalEntryPage", "deleteJournalEntryPage"]) Hooks.on(h, doc => { if (doc.pack) packChanged(game.packs.get?.(doc.pack)); else invalidate(); });
 
 /** Gruppi di filtri per categoria (ordine di visualizzazione). */
 export const FACET_GROUPS = {
@@ -418,9 +438,9 @@ export async function ruleEntry(title, { quick = true } = {}) {
 }
 
 /** Parole in qualsiasi ordine, senza accenti; prima chi inizia con la ricerca, poi mondo → regole del mondo → altro. */
-export async function search(q, kind = "all", limit = 40, { kinds = null, quick = false } = {}) {
+export async function search(q, kind = "all", limit = 40, { kinds = null, quick = false, packsOff = excludedPacks() } = {}) {
   if (!norm(q).trim()) return [];
-  const res = await query({ text: q, kind, kinds, limit, quick });
+  const res = await query({ text: q, kind, kinds, limit, quick, packsOff });
   res.results.partial = res.partial;
   return res.results;
 }
@@ -462,12 +482,15 @@ export function facetLabel(group, value) {
  */
 export const PLAYER_KINDS = ["spell", "item", "feature", "journal", "monster"];
 export const PLAYER_KIND_SETTING = k => `playerSearch${k[0].toUpperCase()}${k.slice(1)}`;
-/** v0.70.0 — Compendi che il Master ha tolto alla ricerca dei giocatori (il Master li vede sempre). Nuovi compendi: accesi. */
+/** Compendi fuori dalla ricerca: quelli esclusi dal Master per tutti (`searchPacks`) e, per i giocatori, anche quelli nascosti a loro (`playerSearchPacks`). */
 export function excludedPacks(user = game.user) {
-  if (user?.isGM) return new Set();
-  let cfg = {};
-  try { cfg = game.settings.get("fvee-core", "playerSearchPacks") ?? {}; } catch { cfg = {}; }
-  return new Set(Object.entries(cfg).filter(([, on]) => on === false).map(([k]) => k));
+  const off = new Set();
+  for (const key of user?.isGM ? ["searchPacks"] : ["searchPacks", "playerSearchPacks"]) {
+    let cfg = {};
+    try { cfg = game.settings.get("fvee-core", key) ?? {}; } catch { cfg = {}; }
+    for (const [id, on] of Object.entries(cfg)) if (on === false) off.add(id);
+  }
+  return off;
 }
 
 export function allowedKinds(user = game.user) {

@@ -10,16 +10,23 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each module works with the
 
 | Module | ID | What it does | Version |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.93.0 |
-| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.5.0 |
-| **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.4 |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.94.0 |
+| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.6.0 |
+| **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.5 |
 | **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.1.4 |
 | **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.2 |
 | **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.1 |
-| **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.1.0 |
+| **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.2.0 |
 | **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.1.4 |
 
+## What's new in 0.94.0
+
+- **«Choose compendiums»:** decide which compendiums the search uses, for everyone, and which to hide from players.
+- **New or edited compendiums** show up in the search by themselves, no reload needed.
+
 ## What's new in 0.93.0
+
+*0.93.1: tidier «Filters» panel; in the GM's Rules, «Recently used» keeps at most 3 entries and can be cleared.*
 
 - **Rulebook search redesigned:** results and reading side by side, tiles to browse, «Quick rules». On a phone, one thing at a time.
 - **Italian and English names:** «palla di fuoco» and «fireball» find the same entry, typos included. Italian names come from the [dnd5e-it-translation](https://foundryvtt.com/packages/dnd5e-it-translation) module, if installed (even when turned off).

@@ -13,6 +13,7 @@ export const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036
  * Regole: sezioni a tendina (aperte/chiuse ricordate su questo dispositivo), indice «Vai a», voci recenti
  * (riga di altezza fissa: aggiungere una voce non sposta il testo che si sta leggendo) e filtro.
  */
+const MAX_RECENT = 3;   // tante quante ne stanno in una riga della colonna: le più vecchie escono da sole
 export function wireRules(col) {
   if (!col) return;
 
@@ -25,11 +26,11 @@ export function wireRules(col) {
   const filtering = () => input.value.trim().length > 0;
 
   const renderRecent = () => {
-    const chips = (getPrefs().recentRules ?? []).map(key => {
+    const chips = (getPrefs().recentRules ?? []).slice(0, MAX_RECENT).map(key => {
       const d = col.querySelector(`.fvee-gm-rule[data-rule="${CSS.escape(key)}"]`);
       if (!d) return null;
       const b = document.createElement("button");
-      b.type = "button"; b.className = "fvee-gm-chip"; b.dataset.rulesOpen = key; b.textContent = d.dataset.title;
+      b.type = "button"; b.className = "fvee-gm-chip"; b.dataset.rulesOpen = key; b.textContent = d.dataset.title; b.dataset.tooltip = d.dataset.title;
       return b;
     }).filter(Boolean);
     // v0.77.0: la riga compare solo quando c'è qualcosa (niente segnaposto che occupa spazio)
@@ -43,6 +44,10 @@ export function wireRules(col) {
     el.querySelector(focusSel)?.focus({ preventScroll: true });
   };
   col.addEventListener("click", ev => {
+    if (ev.target.closest("[data-rules-clear]")) {
+      patchPrefs(p => { p.recentRules = []; }).then(() => { renderRecent(); input.focus({ preventScroll: true }); });
+      return;
+    }
     const j = ev.target.closest("[data-rules-jump]");
     if (j) {
       const sec = col.querySelector(`.fvee-gm-rules[data-section="${CSS.escape(j.dataset.rulesJump)}"]`);
@@ -63,7 +68,7 @@ export function wireRules(col) {
     const d = ev.target;
     if (filtering()) return;
     if (d.matches?.(".fvee-gm-rules")) patchPrefs(p => { (p.rulesOpen ??= {})[d.dataset.section] = d.open; });
-    else if (d.matches?.(".fvee-gm-rule") && d.open) patchPrefs(p => { p.recentRules = pushRecent(p.recentRules, d.dataset.rule, 6); }).then(renderRecent);
+    else if (d.matches?.(".fvee-gm-rule") && d.open) patchPrefs(p => { p.recentRules = pushRecent(p.recentRules, d.dataset.rule, MAX_RECENT); }).then(renderRecent);
   }, true);
 
   const apply = () => {
@@ -82,7 +87,8 @@ export function wireRules(col) {
       sec.open = words.length ? secAny : !!open[sec.dataset.section];
       any ||= secAny;
     }
-    jump.hidden = recentBox.hidden = words.length > 0;
+    jump.hidden = words.length > 0;
+    recentBox.hidden = words.length > 0 || !recentList.children.length;
     col.querySelector(".fvee-gm-rules-none").hidden = any;
     if (!words.length) body.scrollTop = 0;
   };

@@ -1136,12 +1136,14 @@ body.fvee-compact .fvee-gm-tab { display: none; }
 .fvee-gmscreen .fvee-gm-rules-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3em; margin: 0 0 0.5em; }
 .fvee-gmscreen .fvee-gm-rules-jump__label { font-size: 0.8em; color: var(--fvee-text-muted); margin-right: 0.2em; display: inline-flex; gap: 0.35em; align-items: center; }
 .fvee-gmscreen .fvee-gm-rules-jump .fvee-gm-chip i { color: var(--gm-accent); }
-/* Recenti: una sola riga di altezza fissa (aggiungere una voce non sposta il testo che si legge) */
-.fvee-gmscreen .fvee-gm-rules-recent { display: flex; align-items: center; gap: 0.4em; margin: 0 0 0.6em; min-height: 2.6em; }
+/* Recenti: al massimo tre voci, sempre dentro la colonna (niente scorrimento di lato); altezza fissa */
+.fvee-gmscreen .fvee-gm-rules-recent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.1em 0.4em; margin: 0 0 0.6em; container: fvee-gm-recent / inline-size; }
 .fvee-gmscreen .fvee-gm-rules-recent[hidden] { display: none; }
-.fvee-gmscreen .fvee-gm-rules-recent__list { display: flex; gap: 0.3em; overflow-x: auto; flex-wrap: nowrap; min-width: 0; scrollbar-width: thin; }
-.fvee-gmscreen .fvee-gm-rules-recent__list .fvee-gm-chip { flex: none; white-space: nowrap; }
-.fvee-gmscreen .fvee-gm-rules-recent__none { font-size: 0.82em; font-style: italic; color: var(--fvee-text-muted); }
+.fvee-gmscreen .fvee-gm-rules-recent__clear { width: auto; height: auto; min-height: 2.75em; padding: 0 0.6em; border: 0; background: none; box-shadow: none; color: var(--gm-accent); font-size: 0.85em; text-decoration: underline; text-underline-offset: 0.2em; }
+.fvee-gmscreen .fvee-gm-rules-recent__clear:focus-visible { outline: 3px solid var(--gm-accent); outline-offset: -2px; border-radius: 0.4em; }
+.fvee-gmscreen .fvee-gm-rules-recent__list { grid-column: 1 / -1; display: flex; gap: 0.3em; min-width: 0; }
+.fvee-gmscreen .fvee-gm-rules-recent__list .fvee-gm-chip { flex: 0 1 auto; min-width: 0; display: block; padding-inline: 0.5em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container fvee-gm-recent (max-width: 19em) { .fvee-gmscreen .fvee-gm-rules-recent__list .fvee-gm-chip:nth-child(3) { display: none; } }
 .fvee-gmscreen details.fvee-gm-rules > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.35em; min-height: 2.2em; }
 .fvee-gmscreen details.fvee-gm-rules > summary::-webkit-details-marker { display: none; }
 .fvee-gmscreen details.fvee-gm-rules > summary:focus-visible { outline: 3px solid var(--gm-accent); outline-offset: 2px; border-radius: 0.4em; }

@@ -43,14 +43,12 @@
     </section>
   </div>
   <aside class="fvee-psearch__side" id="fvee-psearch-facets" aria-label="{{localize "FVEE.PSearch.Filters"}}">
-    <header class="fvee-psearch__sidehead"><h3>{{localize "FVEE.PSearch.Filters"}}</h3>
+    <header class="fvee-psearch__sidehead"><h3>{{localize "FVEE.PSearch.Filters"}} <span class="fvee-psearch__info" tabindex="0" role="note" aria-label="{{localize "FVEE.PSearch.HowFilters"}}" data-tooltip="{{localize "FVEE.PSearch.HowFilters"}}"><i class="fa-solid fa-circle-info" inert></i></span></h3>
       <button type="button" class="fvee-btn fvee-psearch__clear" data-action="psClear" disabled>{{localize "FVEE.PSearch.Clear"}}</button>
       <button type="button" class="fvee-btn fvee-psearch__x" data-action="psFilters" aria-label="{{localize "FVEE.PSearch.FiltersClose"}}"><i class="fa-solid fa-xmark" inert></i></button></header>
     <div class="fvee-psearch__sidebody">
-      <label class="fvee-psearch__sort"><span>{{localize "FVEE.PSearch.SortBy"}}</span>
-        <select data-sort>{{#each sorts}}<option value="{{id}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
-      <p class="fvee-hint fvee-psearch__how">{{localize "FVEE.PSearch.HowFilters"}}</p>
       <div class="fvee-psearch__facets"></div>
+      {{#if isGM}}<button type="button" class="fvee-btn fvee-psearch__packs" data-action="psPacks"><i class="fa-solid fa-book-atlas" inert></i> {{localize "FVEE.PSearch.Packs.MenuLabel"}}</button>{{/if}}
     </div>
     <button type="button" class="fvee-btn fvee-btn--primary fvee-psearch__done" data-action="psFilters">{{localize "FVEE.PSearch.Filters"}}</button>
   </aside>

@@ -3,6 +3,16 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.94.0 — Compendi della ricerca
+- **«Scegli i compendi» rifatta:** «Nella ricerca» decide quali compendi si usano, per tutti (Master compreso); «Giocatori» nasconde solo a loro quelli che non servono. In testa a ogni colonna, una spunta per tutto il gruppo.
+- La finestra si apre anche dal pannello «Filtri» della ricerca (solo Master). Le scelte già salvate per i giocatori restano.
+- **Compendi nuovi senza ricaricare:** quando crei, togli o modifichi un compendio, la ricerca se ne accorge da sola e rilegge solo quello.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
+## 0.93.1 — Meno ingombro
+- Pannello «Filtri» più pulito: via «Ordina per» e il testo sotto. I risultati vanno sempre dal più pertinente; come si usano i filtri è nell'ⓘ accanto al titolo.
+- Regole, «Usate di recente»: al massimo le ultime 3 (2 se la colonna è stretta), senza scorrere di lato, e «Svuota» per toglierle.
+
 ## 0.93.0 — Ricerca nuova
 - **«Cerca nel manuale» rifatta:** elenco a gruppi a sinistra, lettura a destra, comandi sempre fermi in basso. Sul telefono una cosa alla volta: elenco, poi lettura.
 - **A campo vuoto** non c'è più una finestra spoglia: quattro riquadri per sfogliare, «Regole al volo», preferiti e recenti.

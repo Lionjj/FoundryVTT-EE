@@ -136,9 +136,8 @@
 .fvee-psearch__sidehead { flex: none; display: flex; align-items: center; gap: 0.5em; padding: 0.8em 1em; border-bottom: 1px solid var(--ps-line); }
 .fvee-psearch__sidehead h3 { flex: 1; font-size: 1.2em; }
 .fvee-psearch__sidebody { flex: 1; min-height: 0; overflow-y: auto; padding: 0.8em 1em; }
-.fvee-psearch__sort { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; font-weight: 600; }
-.fvee-psearch__sort select { width: auto; max-width: 60%; height: auto; min-height: 2.75em; font-size: 1em; }
-.fvee-psearch__how { margin: 0.8em 0 0.3em; }
+.fvee-psearch__info { display: inline-grid; place-items: center; margin-inline-start: 0.3em; font-size: 0.75em; opacity: 0.8; border-radius: 50%; cursor: help; }
+.fvee-psearch__info:focus-visible { opacity: 1; outline: 0.2em solid var(--fvee-accent, #e3a94b); outline-offset: 0.1em; }
 .fvee-psearch__group { border-top: 1px solid var(--ps-line); }
 .fvee-psearch__group > summary { min-height: 2.75em; display: flex; align-items: center; gap: 0.5em; font-weight: 600; cursor: pointer; }
 .fvee-psearch__vals { list-style: none; margin: 0; padding: 0 0 0.8em; display: flex; flex-wrap: wrap; gap: 0.4em; }
@@ -224,21 +223,37 @@ body.fvee-compact .fvee-psearch { width: calc(100vw - 0.5rem) !important; left: 
   .fvee-psearch__head h3 { font-size: 1.35em; }
   .fvee-psearch__sidehead { flex-wrap: wrap; }
 }
-/* v0.70.0 — Il Master sceglie i compendi della ricerca dei giocatori */
-.fvee-psearch-packs .window-content { padding: 0; }
-.fvee-pp { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-.fvee-pp > .fvee-hint { margin: 0; padding: 0.75rem 0.9rem 0.5rem; }
-.fvee-pp__list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0.9rem 0.75rem; }
-.fvee-pp__group { margin: 0 0 0.75rem; border: 1px solid var(--fvee-border, #555); border-radius: 0.5rem; padding: 0.4rem 0.7rem 0.6rem; }
-.fvee-pp__group legend { font-weight: 700; padding: 0 0.3rem; }
-.fvee-pp__bulk { display: flex; gap: 0.4rem; margin-bottom: 0.3rem; }
-.fvee-pp__bulk .fvee-btn { width: auto; flex: 0 0 auto; min-height: 2.5rem; }
-.fvee-pp__pack { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.2rem 0; cursor: pointer; }
-.fvee-pp__pack input { width: 1.4rem; height: 1.4rem; flex: none; margin: 0; }
-.fvee-pp__txt { display: grid; min-width: 0; }
+.fvee-psearch__wrap .fvee-psearch__packs { width: 100%; margin-top: 0.8em; }
+.fvee-psearch__facets > :first-child { border-top: 0; }
+
+/* v0.70.0 — Il Master sceglie i compendi della ricerca (v0.94.0: «Nella ricerca» e «Giocatori») */
+.application.fvee-psearch-packs .window-content { padding: 0; }
+.fvee-pp { display: flex; flex-direction: column; height: 100%; min-height: 0; container: fvee-pp / inline-size; }
+.fvee-pp__list > .fvee-hint { margin: 0; padding: 0.75em 0 0.5em; }
+.fvee-pp__list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 0.9em 0.75em; }
+.fvee-pp__group { margin: 0 0 0.75em; border: 1px solid var(--fvee-border, #555); border-radius: 0.5em; padding: 0.2em 0.7em 0.4em; }
+.fvee-pp__group legend { font-weight: 700; padding: 0 0.3em; }
+.fvee-pp__row { display: grid; grid-template-columns: minmax(0, 1fr) 6.6em 5.2em; align-items: center; min-height: 2.75em; }
+.fvee-pp__row + .fvee-pp__row { border-top: 1px solid color-mix(in srgb, var(--fvee-border, #555) 45%, transparent); }
+.fvee-pp__row--head { font-weight: 600; position: sticky; top: 0; z-index: 1; background: var(--fvee-t-base, #1d1e24); }
+.fvee-pp__cell { display: grid; justify-items: center; align-content: center; gap: 0.2em; min-height: 2.75em; align-self: stretch; cursor: pointer; }
+.fvee-pp__cell:has(:disabled) { opacity: 0.4; cursor: default; }
+.fvee-pp__row--head .fvee-pp__cell { padding-block: 0.3em 0.6em; grid-auto-rows: max-content; }
+.fvee-pp__col { text-align: center; line-height: 1.15; }
+.fvee-app .fvee-pp__cell input { --checkbox-size: 1.4em; font-size: 1em; width: 1.4em; height: 1.4em; margin: 0; }
+.fvee-pp__row:not(.fvee-pp__row--head) .fvee-pp__col { display: none; }
+.fvee-pp__txt { display: grid; min-width: 0; padding: 0.2em 0; }
 .fvee-pp__txt strong { overflow-wrap: anywhere; }
 .fvee-pp__txt small { opacity: 0.85; }
 .fvee-pp__warn { color: var(--fvee-warn, #e3a94b); opacity: 1 !important; }
-.fvee-pp__foot { padding: 0.6rem 0.9rem; border-top: 1px solid var(--fvee-border, #555); }
-.fvee-pp__foot .fvee-btn { width: 100%; min-height: 2.75rem; justify-content: center; }
+.fvee-pp__foot { padding: 0.6em 0.9em; border-top: 1px solid var(--fvee-border, #555); }
+.fvee-pp__foot .fvee-btn { width: 100%; min-height: 2.75em; justify-content: center; }
+/* Stretta (telefono, ingrandimento alto): nome sopra, le due spunte con la scritta sotto */
+@container fvee-pp (max-width: 22em) {
+  .fvee-pp__row { grid-template-columns: 1fr 1fr; }
+  .fvee-pp__row--head { position: static; }
+  .fvee-pp__txt { grid-column: 1 / -1; }
+  .fvee-pp__cell, .fvee-pp__row:not(.fvee-pp__row--head) .fvee-pp__cell { display: flex; flex-flow: row-reverse wrap; align-items: center; justify-content: flex-end; gap: 0.4em; }
+  .fvee-pp__row:not(.fvee-pp__row--head) .fvee-pp__col { display: inline; }
+}
 .application.fvee-psearch-packs, .application.fvee-psearch-packs .window-content { background: var(--fvee-t-base, #1d1e24) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

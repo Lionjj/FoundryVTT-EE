@@ -13,8 +13,9 @@
  */
 import { MODULE_ID, TEMPLATE_PATH } from "../constants.js";
 import { FveeApplication } from "../../../fvee-core/scripts/apps/base-app.js";
+import { PlayerSearchPacksApp } from "./player-search-packs.js";
 import { ClientProfile } from "../../../fvee-core/scripts/client-profile.js";
-import { query, describe, sendToChat, searchIndex, allowedKinds, excludedPacks, FACET_GROUPS, facetLabel, SORTS, indexEntry, ruleEntry, openFull, worldEdition } from "../../../fvee-core/scripts/apps/gm-search.js";
+import { query, describe, sendToChat, searchIndex, allowedKinds, excludedPacks, FACET_GROUPS, facetLabel, indexEntry, ruleEntry, openFull, worldEdition } from "../../../fvee-core/scripts/apps/gm-search.js";
 
 const L = k => game.i18n.localize(k);
 import { ADDABLE, playerSearchOn, addToActor } from "../../../fvee-core/scripts/apps/search-shared.js";
@@ -64,6 +65,7 @@ export class PlayerSearchApp extends FveeApplication {
       psOpenFull: PlayerSearchApp.#onOpenFull,
       psFacet: PlayerSearchApp.#onFacet,
       psClear: PlayerSearchApp.#onClear,
+      psPacks: () => new PlayerSearchPacksApp().render({ force: true }),
       psFilters: PlayerSearchApp.#onFiltersToggle,
       psMore: PlayerSearchApp.#onMore,
       psFav: PlayerSearchApp.#onFav,
@@ -111,7 +113,6 @@ export class PlayerSearchApp extends FveeApplication {
   compare = [];          // v0.69.0: fino a due voci {uuid, name} da confrontare
   comparing = false;     // vista «Confronto» aperta
   #rows = new Map();     // uuid → voce mostrata (per stella e confronto)
-  get sort() { try { const v = game.settings.get(MODULE_ID, "searchSort"); return SORTS.includes(v) ? v : "relevance"; } catch { return "relevance"; } }
 
   get filterCount() {
     return Object.values(this.filters).reduce((n, g) => n + Object.values(g).filter(Boolean).length, 0) + (this.cr.min != null) + (this.cr.max != null);
@@ -123,11 +124,9 @@ export class PlayerSearchApp extends FveeApplication {
     const allowed = allowedKinds();
     if (this.kind !== "all" && !allowed.includes(this.kind)) this.kind = "all";
     const kinds = ["all", ...allowed].map(id => ({ id, label: L(`FVEE.GM.Kind.${id}`), active: id === this.kind }));
-    const sort = this.sort;
-    const sorts = SORTS.map(id => ({ id, label: L(`FVEE.PSearch.Sort.${id}`), active: id === sort }));
     const tiles = allowed.map(id => ({ id, icon: KIND_ICON[id], label: L(`FVEE.GM.Kind.${id}`), hint: L(`FVEE.PSearch.Tile.${id}`) }));
     const rules = allowed.includes("journal") && game.i18n.lang === "it" && worldEdition() === "2024" ? QUICK_RULES : [];
-    return { kinds, sorts, tiles, rules, query: this.query, filtersOpen: this.filtersOpen };
+    return { isGM: game.user.isGM, kinds, tiles, rules, query: this.query, filtersOpen: this.filtersOpen };
   }
 
   get #wrap() { return this.element?.querySelector(".fvee-psearch__wrap"); }
@@ -147,8 +146,6 @@ export class PlayerSearchApp extends FveeApplication {
     super._onFirstRender?.(context, options);
     // GS da–a (mostri)
     this.element.addEventListener("change", ev => {
-      const so = ev.target.closest?.("[data-sort]");
-      if (so) { game.settings.set(MODULE_ID, "searchSort", so.value).then(() => { this.limit = 60; this.#run(); }); return; }
       const t = ev.target.closest?.("[data-cr]");
       if (!t) return;
       const n = t.value === "" ? null : Number(t.value);
@@ -243,7 +240,7 @@ export class PlayerSearchApp extends FveeApplication {
       return;
     }
     const slow = setTimeout(() => { if (turn === this.#turn) status.textContent = L("FVEE.GM.Searching"); }, 150);
-    const res = await query({ text: q, kind: this.kind, kinds: allowedKinds(), filters: this.filters, cr: this.cr, limit: this.limit, sort: this.sort, packsOff: excludedPacks(), perKind: PER_KIND, quick: true });
+    const res = await query({ text: q, kind: this.kind, kinds: allowedKinds(), filters: this.filters, cr: this.cr, limit: this.limit, packsOff: excludedPacks(), perKind: PER_KIND, quick: true });
     clearTimeout(slow);
     if (turn !== this.#turn || !this.rendered) return;   // nel frattempo si è scritto altro
     this.partial = res.partial;
@@ -460,13 +457,13 @@ export class PlayerSearchApp extends FveeApplication {
   }
   static #onClear() { this.filters = {}; this.cr = { min: null, max: null }; this.limit = 60;
     // il pulsante si spegne: il cursore passa al campo (o ai filtri aperti), così la tastiera non si perde
-    this.#run({ keep: true }).then(() => this.element?.querySelector(this.filtersOpen ? ".fvee-psearch__sidebody select" : ".fvee-psearch__q")?.focus());
+    this.#run({ keep: true }).then(() => this.element?.querySelector(this.filtersOpen ? ".fvee-psearch__sidebody summary" : ".fvee-psearch__q")?.focus());
   }
   static #onFiltersToggle() {
     this.filtersOpen = !this.filtersOpen;
     this.element.querySelector(".fvee-psearch__wrap")?.classList.toggle("is-filters-open", this.filtersOpen);
     this.element.querySelector(".fvee-psearch__filtersbtn")?.setAttribute("aria-expanded", String(this.filtersOpen));
-    if (this.filtersOpen) this.element.querySelector(".fvee-psearch__sidebody select")?.focus();
+    if (this.filtersOpen) this.element.querySelector(".fvee-psearch__sidebody summary")?.focus();
     else this.element.querySelector(".fvee-psearch__filtersbtn")?.focus();
   }
   static #onMore() { this.limit += 60; this.#run({ keep: true }); }

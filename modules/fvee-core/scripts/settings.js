@@ -154,7 +154,8 @@ export function registerSettings() {
     onChange: () => Hooks.callAll("fvee.trackerChanged")
   });
   // v0.70.0: quali compendi usano i giocatori nella ricerca (si salvano solo quelli spenti: i nuovi restano accesi)
-  game.settings.register(MODULE_ID, "playerSearchPacks", { scope: "world", config: false, type: Object, default: {},
+  // v0.94.0: `searchPacks` = compendi esclusi per tutti, Master compreso
+  for (const key of ["searchPacks", "playerSearchPacks"]) game.settings.register(MODULE_ID, key, { scope: "world", config: false, type: Object, default: {},
     onChange: () => foundry.applications.instances.get("fvee-player-search")?.render() });
   // v0.87.0: il menu «Compendi della ricerca» lo registra il modulo «fvee-search»
   // Ricarica 5–6 dei mostri: tirata in segreto a inizio turno dal Master attivo, oppure solo a mano

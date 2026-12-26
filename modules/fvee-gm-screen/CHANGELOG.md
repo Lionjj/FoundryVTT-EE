@@ -1,5 +1,8 @@
 # Changelog · D&D FoundryVTT-EE · Schermo del Master
 
+## 1.0.5 — Meno ingombro
+- Regole, «Usate di recente»: al massimo le ultime 3 (2 se la colonna è stretta), senza scorrere di lato, e «Svuota» per toglierle.
+
 ## 1.0.4 — La ricerca mostra i risultati
 - **Corretto:** la ricerca contava i risultati ma lasciava l'elenco vuoto. Ora si vedono.
 - La ricerca trova i nomi italiani e le singole pagine delle regole; la prima risponde subito con i nomi e si completa da sola.
