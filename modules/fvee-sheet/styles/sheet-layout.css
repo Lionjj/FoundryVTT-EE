@@ -816,3 +816,48 @@ body.fvee-battery .fvee-app .fvee-hp.is-temp .fvee-hp__controls { animation: non
 }
 .application.fvee-sheet .fvee-phonebar__btn:focus-visible { outline: 3px solid var(--fvee-accent); outline-offset: 2px; }
 .application.fvee-sheet.fvee-fullscreen:has(.fvee-phonebar) .window-header { height: auto; flex: 0 0 auto; overflow: visible; }
+
+/* v0.94.1 — Righe strette (telefono, ingrandimento alto): il nome sta sopra a tutta larghezza, il resto sotto.
+   La soglia si misura sulla lista stessa: gli «em» seguono anche l'ingrandimento dei testi. */
+.fvee-app .fvee-tabpanel .fvee-plainlist, .fvee-app .fvee-tabpanel .fvee-actions-list, .fvee-app .fvee-abilities { container: fvee-rows / inline-size; }
+@container fvee-rows (max-width: 30em) {
+  .fvee-app .fvee-item.fvee-item--inv { grid-template-columns: auto minmax(0, 1fr) var(--fvee-target) auto var(--fvee-target); row-gap: 0.15em; }
+  .fvee-app .fvee-item--inv .fvee-open { grid-column: 1 / -1; grid-row: 1; }
+  .fvee-app .fvee-item--inv .fvee-open .fvee-action__name, .fvee-app .fvee-item:not(.fvee-item--inv) .fvee-open .fvee-action__name { white-space: normal; overflow-wrap: anywhere; }
+  .fvee-app .fvee-item--inv .fvee-item__weight { grid-column: 1; grid-row: 2; justify-self: start; }
+  .fvee-app .fvee-item--inv .fvee-item__head > .fvee-meta { grid-column: 2; grid-row: 2; justify-self: start; }
+  .fvee-app .fvee-item--inv .fvee-item__equip { grid-column: 3; grid-row: 2; }
+  .fvee-app .fvee-item--inv [data-action="toggleAttune"] { grid-column: 4; grid-row: 2; }
+  .fvee-app .fvee-item--inv .fvee-btn.fvee-action__use { grid-column: 5; grid-row: 2; }
+  .fvee-app .fvee-ability { grid-template-columns: 2.8em minmax(0, 1fr) minmax(0, 1.35fr); row-gap: 0.3em; }
+  .fvee-app .fvee-ability > .fvee-ability__mod { grid-row: 1 / span 2; }
+  .fvee-app .fvee-ability > .fvee-ability__name { grid-column: 2 / -1; white-space: normal; }
+  .fvee-app .fvee-ability > .fvee-ability__roll { grid-row: 2; min-width: 0; padding-inline: 0.3em; }
+  .fvee-app .fvee-ability > .fvee-btn.fvee-ability__roll > .fa-circle-check { position: static; }
+}
+/* Ancora più stretto (telefono a 250%): nome su tutta la riga, icone e dado sotto, valori in fondo; Prova e Salvezza una sotto l'altra. */
+@container fvee-rows (max-width: 18em) {
+  .fvee-app .fvee-action { grid-template-columns: minmax(0, 1fr) var(--fvee-target); grid-template-areas: "name name" "meta use" "vals vals"; }
+  .fvee-app .fvee-action__head > .fvee-meta, .fvee-app .fvee-action__head > .fvee-uses { justify-self: start; }
+  .fvee-app .fvee-action > .fvee-action__head > .fvee-open { min-width: 0; }
+  .fvee-app .fvee-action .fvee-action__name { white-space: normal; overflow-wrap: anywhere; }
+  .fvee-app .fvee-action__vals { flex-wrap: wrap; mask-image: none; }
+  .fvee-app .fvee-item:not(.fvee-item--inv) { grid-template-columns: minmax(0, 1fr) var(--fvee-target); }
+  .fvee-app .fvee-item:not(.fvee-item--inv) .fvee-open { grid-column: 1 / -1; }
+  .fvee-app .fvee-item:not(.fvee-item--inv) .fvee-item__head > .fvee-meta { grid-column: 1; justify-self: start; }
+  .fvee-app .fvee-item:not(.fvee-item--inv) .fvee-btn.fvee-action__use { grid-column: 2; }
+  .fvee-app .fvee-item.fvee-item--inv { grid-template-columns: minmax(0, 1fr) auto var(--fvee-target) var(--fvee-target); }
+  .fvee-app .fvee-item--inv .fvee-item__weight { grid-column: 1 / 3; }
+  .fvee-app .fvee-item--inv .fvee-item__head > .fvee-meta { grid-column: 1; grid-row: 3; }
+  .fvee-app .fvee-item--inv .fvee-item__equip { grid-column: 3; grid-row: 2 / span 2; }
+  .fvee-app .fvee-item--inv .fvee-btn.fvee-action__use { grid-column: 4; grid-row: 2 / span 2; }
+  .fvee-app .fvee-item--inv [data-action="toggleAttune"] { grid-column: 1 / -1; grid-row: 4; justify-self: start; }
+  .fvee-app .fvee-ability { grid-template-columns: 2.4em minmax(0, 1fr); }
+  .fvee-app .fvee-ability > .fvee-ability__mod { grid-row: 1; }
+  .fvee-app .fvee-ability > .fvee-ability__roll { grid-column: 1 / -1; grid-row: 2; }
+  .fvee-app .fvee-ability > .fvee-ability__roll ~ .fvee-ability__roll { grid-row: 3; }
+}
+/* Testata del telefono con ingrandimento: «Nota veloce» non finisce sotto ⋮ */
+.application.fvee-sheet.fvee-fullscreen .fvee-phonebar__btn { padding-inline: clamp(0.3em, 2vw - 0.1em, 0.75em); }
+@media (max-width: 480px) { .application.fvee-sheet.fvee-fullscreen .window-header .fvee-phonebar { gap: 0.25rem; flex-shrink: 0; }
+  .application.fvee-sheet.fvee-fullscreen .fvee-phonebar__btn { font-size: 1rem; padding-inline: 0.5rem; } }

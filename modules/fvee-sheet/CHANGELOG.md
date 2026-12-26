@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.1.5 — I nomi tornano sul telefono
+- **Telefono:** nell'Inventario e in Abilità i nomi sparivano, perché i pulsanti occupavano tutta la riga. Ora, se lo spazio è poco, il nome sta sopra a tutta larghezza e il resto sotto.
+- **Telefono a 250%:** lo stesso vale per azioni, incantesimi e privilegi; «Prova» e «Salvezza» vanno una sotto l'altra. «Nota veloce» in alto non si taglia più.
+- Su PC e tablet, dove lo spazio c'è, le righe sono identiche a prima.
+
 ## 1.1.4 — Allineamento
 - Rigenerata con il Core 1.5.0: nessun cambiamento.
 - Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.

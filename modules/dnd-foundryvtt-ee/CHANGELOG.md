@@ -3,6 +3,11 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.94.1 — I nomi tornano sul telefono
+- **Telefono:** nell'Inventario e in Abilità si vedono di nuovo i nomi degli oggetti e delle caratteristiche; a 250% anche quelli di azioni, incantesimi e privilegi.
+- Raccolta: corretta la versione minima di Foundry scritta nel manifesto (14).
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 0.94.0 — Compendi della ricerca
 - **«Scegli i compendi» rifatta:** «Nella ricerca» decide quali compendi si usano, per tutti (Master compreso); «Giocatori» nasconde solo a loro quelli che non servono. In testa a ogni colonna, una spunta per tutto il gruppo.
 - La finestra si apre anche dal pannello «Filtri» della ricerca (solo Master). Le scelte già salvate per i giocatori restano.
