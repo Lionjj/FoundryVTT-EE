@@ -139,10 +139,10 @@ In Foundry: *Moduli aggiuntivi → Installa modulo*, poi incolla l'indirizzo di 
 
 | Modulo | ID | Cosa fa | Versione |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.94.1 |
-| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.6.0 |
+| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.95.0 |
+| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.7.0 |
 | **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa per il Master: preparazione, combattimento con azioni e risorse dei mostri, gruppo, regole, ricerca, strumenti | 1.0.5 |
-| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.1.5 |
+| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.1.6 |
 | **Tavolo** | `fvee-table` | Mappa su un secondo schermo steso sul tavolo, scala reale, miniature fisiche, zone da svelare, tracker a due lati; aggiunge la modalità «Tavolo» allo Schermo del Master | 1.0.2 |
 | **Pedine e tiri** | `fvee-tokens` | Menu radiale della pedina col tasto destro, menu classico leggibile, finestra del tiro più semplice | 1.0.1 |
 | **Ricerca** | `fvee-search` | Ricerca veloce per i giocatori, con le categorie scelte dal Master | 1.2.0 |
@@ -170,6 +170,8 @@ Ogni scorciatoia si può cambiare in *Configura comandi*, e il cambio vale solo 
 ## Novità
 
 ### 0.94.0
+
+*0.95.0: la mappa consuma meno batteria quando è ferma o mentre usi la scheda, senza cambiare aspetto.*
 
 *0.94.1: sul telefono tornano i nomi in Inventario e Abilità, che sparivano per mancanza di spazio.*
 

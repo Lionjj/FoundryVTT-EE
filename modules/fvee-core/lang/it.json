@@ -87,7 +87,7 @@
       },
       "idleMap": {
         "name": "Mappa a riposo",
-        "hint": "Quando per 5 secondi non succede niente, la mappa si ridisegna solo 10 volte al secondo; al primo movimento torna subito normale. Si spegne da sola se la scena ha il meteo animato. Solo su questo dispositivo."
+        "hint": "Risparmia batteria senza cambiare l'aspetto: quando sulla mappa non si muove niente, o stai usando la scheda, la mappa si ridisegna meno spesso. Al primo movimento torna subito fluida. Solo su questo dispositivo."
       },
       "simpleRollDialog": {
         "name": "Finestra del tiro grande e semplice",

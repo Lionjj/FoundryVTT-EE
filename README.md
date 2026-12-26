@@ -139,10 +139,10 @@ In Foundry: *Add-on Modules → Install Module*, then paste a manifest URL.
 
 | Module | ID | What it does | Version |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.94.1 |
-| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.6.0 |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.95.0 |
+| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.7.0 |
 | **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.5 |
-| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.1.5 |
+| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.1.6 |
 | **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.2 |
 | **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.1 |
 | **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.2.0 |
@@ -170,6 +170,8 @@ Every shortcut can be changed in *Configure Controls*, and the change is only fo
 ## What's new
 
 ### 0.94.0
+
+*0.95.0: the map uses less battery when nothing moves or while you use the sheet, and looks just the same.*
 
 *0.94.1: on a phone, names are back in Inventory and Skills; they used to vanish for lack of room.*
 

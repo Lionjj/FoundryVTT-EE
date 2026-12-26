@@ -3,6 +3,12 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.95.0 — Meno batteria, stesso aspetto
+- **Mappa ferma:** dopo 30 secondi senza attività si ridisegna una volta al secondo invece di dieci. Appena si muove qualcosa torna subito fluida.
+- **Scheda e Schermo del Master:** mentre li usi, la mappa dietro lavora meno.
+- **Ispirazione:** l'animazione fa un giro ogni 10 secondi circa; la stella resta sempre accesa.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 0.94.1 — I nomi tornano sul telefono
 - **Telefono:** nell'Inventario e in Abilità si vedono di nuovo i nomi degli oggetti e delle caratteristiche; a 250% anche quelli di azioni, incantesimi e privilegi.
 - Raccolta: corretta la versione minima di Foundry scritta nel manifesto (14).

@@ -39,6 +39,31 @@ export function inspirationFx(actor, mode) {
   return { anim: fx.anim, icons: fx.icons, loop: mode === "loop" };
 }
 
+const BREATH_PAUSE = 10000;
+/**
+ * Ispirazione «Va e viene lentamente», a respiri (v0.95.0, Il Golem di Ferro): un giro completo dell'animazione della classe,
+ * poi una pausa con la sola stella accesa. Un'animazione CSS senza fine terrebbe sempre al lavoro la scheda grafica.
+ * Il giro finisce sempre da solo; se la scheda si ridisegna durante la pausa, la pausa continua.
+ */
+export function breatheInspiration(app) {
+  clearTimeout(app._fveeBreath);
+  const fx = app.element?.querySelector(".fvee-inspfx.is-loop");
+  if (!fx) return;
+  const rest = ms => { fx.classList.add("is-still"); app._fveeBreath = setTimeout(turn, ms); };
+  const turn = async () => {
+    if (!fx.isConnected) return;
+    if (document.hidden || !app.element.querySelector(".fvee-hero__portrait-wrap")?.getClientRects().length) return rest(BREATH_PAUSE);
+    fx.classList.remove("is-still");
+    app._fveeBreathEnd = Date.now() + 6000;
+    await Promise.allSettled(fx.getAnimations({ subtree: true }).map(a => a.finished));
+    if (!fx.isConnected) return;
+    app._fveeBreathEnd = Date.now();
+    rest(BREATH_PAUSE);
+  };
+  const left = (app._fveeBreathEnd ?? 0) + BREATH_PAUSE - Date.now();
+  if (left > 0) rest(Math.min(left, BREATH_PAUSE)); else turn();
+}
+
 export const { HandlebarsApplicationMixin } = foundry.applications.api;
 export const { ActorSheetV2 } = foundry.applications.sheets;
 

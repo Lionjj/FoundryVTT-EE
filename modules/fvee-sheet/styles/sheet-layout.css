@@ -772,7 +772,8 @@ body.fvee-battery .fvee-app .fvee-hp.is-temp .fvee-hp__controls { animation: non
   --c: var(--fvee-accent, #f5c542); position: absolute; inset: -12%; z-index: 2; pointer-events: none; border-radius: 50%;
   --dur: 1.4s; --it: 1;
 }
-.fvee-app .fvee-inspfx.is-loop { --dur: 4.5s; --it: infinite; }
+.fvee-app .fvee-inspfx.is-loop { --dur: 4.5s; --it: 1; }   /* un giro alla volta: le pause le dà breatheInspiration */
+.fvee-app .fvee-inspfx.is-still { display: none; }
 .fvee-app .fvee-inspfx::before, .fvee-app .fvee-inspfx::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: 0; }
 .fvee-app .fvee-inspfx__i { position: absolute; left: 50%; top: 50%; color: var(--c); font-size: 0.9em; opacity: 0; filter: drop-shadow(0 0 0.25em var(--c)); }
 
@@ -787,8 +788,8 @@ body.fvee-battery .fvee-app .fvee-hp.is-temp .fvee-hp__controls { animation: non
 .fvee-app .fvee-inspfx.is-slash::before { inset: 45% -40%; border-radius: 0; background: linear-gradient(90deg, transparent, #fff, transparent); transform: rotate(-35deg) translateX(-80%); animation: fvee-fx-slash var(--dur) ease-in-out var(--it); }
 /* Mago (stelle), Druido / Ranger (foglie): icone che girano attorno al ritratto */
 .fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i { animation: fvee-fx-orbit var(--dur) linear var(--it); }
-.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i--1 { animation-delay: calc(var(--dur) * -0.33); }
-.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i--2 { animation-delay: calc(var(--dur) * -0.66); }
+.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i--1 { animation-delay: calc(var(--dur) * 0.22); }
+.fvee-app .fvee-inspfx.is-orbit .fvee-inspfx__i--2 { animation-delay: calc(var(--dur) * 0.44); }
 /* Stregone (fiamme), Bardo (note): icone che salgono e svaniscono */
 .fvee-app .fvee-inspfx.is-rise .fvee-inspfx__i { top: 85%; animation: fvee-fx-rise var(--dur) ease-out var(--it); }
 .fvee-app .fvee-inspfx.is-rise .fvee-inspfx__i--0 { left: 25%; }

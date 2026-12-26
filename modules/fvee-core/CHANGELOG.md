@@ -1,5 +1,11 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.7.0 — Meno batteria, stesso aspetto
+- **«Mappa a riposo» ha un gradino in più:** dopo 30 secondi senza attività la mappa si ridisegna una volta al secondo. Pedine, righelli, segnali, porte e luci la svegliano subito.
+- **Mouse sulle finestre del modulo:** la mappa dietro resta a 10 al secondo invece di tornare a 60.
+- Con luci animate, video, anello del turno in vista o sullo schermo del Tavolo resta a 10 al secondo; con il meteo resta sempre fluida.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.6.0 — Compendi della ricerca
 - **Compendi nuovi senza ricaricare:** quando crei, togli o modifichi un compendio, la ricerca se ne accorge da sola e rilegge solo quello.
 - Compendi esclusi dalla ricerca per tutti: valgono anche nello Schermo del Master.

@@ -87,7 +87,7 @@
       },
       "idleMap": {
         "name": "Resting map",
-        "hint": "When nothing happens for 5 seconds, the map redraws only 10 times per second; it goes back to normal at the first movement. It turns itself off when the scene has animated weather. This device only."
+        "hint": "Saves battery without changing how things look: when nothing moves on the map, or you are using the sheet, the map redraws less often. It is smooth again at the first movement. This device only."
       },
       "simpleRollDialog": {
         "name": "Large, simple roll window",

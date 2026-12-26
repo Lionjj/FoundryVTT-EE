@@ -33,7 +33,7 @@ import { recentRolls } from "../../../fvee-core/scripts/rules/roll-feed.js";
 import { getReady, canRelease, requestReady, holdSpell } from "../../../fvee-core/scripts/rules/ready-action.js";
 
 /* v0.81.0 — Animazione dell'ispirazione: una per classe (la classe di livello più alto). */
-import { ADD_KINDS, ActorSheetV2, HandlebarsApplicationMixin, INDEX, INSP_FX, JUMP_MIN, SECTION_CLOSED_BY_DEFAULT, SHAPES, classListIds, inClassList, inspirationFx, itemIndex, norm, scaledWidth, searchItems, sheetHeight } from "./sheet/shared.js";
+import { ADD_KINDS, ActorSheetV2, HandlebarsApplicationMixin, INDEX, INSP_FX, JUMP_MIN, SECTION_CLOSED_BY_DEFAULT, SHAPES, classListIds, inClassList, inspirationFx, breatheInspiration, itemIndex, norm, scaledWidth, searchItems, sheetHeight } from "./sheet/shared.js";
 import { addItemData, closeOverlay, onAddCustom, onAddFromCompendium, onCloseDetail, onOpenAddItem, onShowItem, openOverlay, renderResults, sAddQty, selectorFor, wireAddPanel, wireDrop } from "./sheet/add-item.js";
 import { onEndTurn, onReadyDrop, onReadyNotNow, onReadyPick, onReadyPrepare, onReadyRelease, onUndoMove, readyContext, readyResult } from "./sheet/turn.js";
 import { onActFilter, onRadialBack, onRadialClose, onRadialDismiss, onRadialEnable, onRadialNoTarget, onRadialOpen, onRadialPick, onRadialTarget, radialContext, radialShow, radialToggle, radialUsePending, wireRadial } from "./sheet/radial.js";
@@ -361,6 +361,7 @@ function AccessibleSheetMixin(Base) {
     /** @override */
     async _onRender(context, options) {
       await super._onRender(context, options);
+      breatheInspiration(this);
       // v0.80.3: Esc chiude la box dei PF temporanei; Invio nel numero conferma «Proteggi»
       this.element.querySelector(".fvee-hp")?.addEventListener("keydown", ev => {
         if (!ev.currentTarget.classList.contains("is-temp")) return;
