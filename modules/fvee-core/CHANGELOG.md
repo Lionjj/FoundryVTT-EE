@@ -1,5 +1,11 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.3.0 — Avvio più rapido e «Tempi di avvio»
+- Avvio più rapido, soprattutto con rete lenta: ogni modulo della raccolta si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
+- **Telefono, «Tempi di avvio»** in «Le mie preferenze»: quanto dura ogni fase dal login alla scheda. Resta sul dispositivo, non salva e non invia niente.
+- Su schermi stretti il nome della scheda scelta nelle finestre a schede non resta più tagliato.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.2.1 — Telefono: dritti alla scheda
 - Sul telefono non si apre più la configurazione utente davanti alla scheda (Foundry la mostra a chi non ha un personaggio assegnato, quando la pagina è ancora bloccata).
 - La mappa si spegne anche sui telefoni che dichiarano al browser un puntatore «da mouse»: prima non erano riconosciuti e la caricavano lo stesso.

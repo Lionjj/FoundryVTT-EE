@@ -8,6 +8,7 @@
  */
 import { callApi } from "../api.js";
 import { MODULE_ID } from "../constants.js";
+import { BootTimes } from "../perf/boot-times.js";
 
 /** Larghezza (px CSS) sotto la quale "auto" attiva la modalità telefono. */
 export const PHONE_BREAKPOINT = 900;
@@ -285,7 +286,7 @@ export const CompactMode = {
       if (user.isSelf && ("character" in changes) && active) this.update();
     });
     this._lastMode = game.settings.get(MODULE_ID, "phoneMode");
-    return this.update().finally(() => { starting = false; hideLoading(); });
+    return this.update().finally(() => { starting = false; hideLoading(); if (active) BootTimes.sheetShown(); });
   },
 
   /** Risultato dei tiri del proprio personaggio mostrato nella scheda a tutto schermo. */

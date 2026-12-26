@@ -522,6 +522,31 @@
       "mago": "Mago · Osservatorio Stellare",
       "master": "Master · Il Narratore"
     },
+    "Boot": {
+      "Title": "Tempi di avvio",
+      "Total": "Dal login alla scheda:",
+      "Worst": "la più lunga",
+      "Phase": {
+        "files": "Scarico dei programmi",
+        "init": "Avvio di Foundry e mondo",
+        "setup": "Preparazione dei personaggi",
+        "ready": "Interfaccia di Foundry",
+        "sheet": "Apertura della scheda"
+      },
+      "Map": "Mappa",
+      "MapOn": "accesa",
+      "MapOff": "spenta",
+      "Files": "File scaricati",
+      "FilesValue": "{count} ({ours} nostri) · {mb} MB",
+      "Reply": "Risposta del server",
+      "Blocks": "Telefono bloccato",
+      "BlocksValue": "{total} · il più lungo {longest}",
+      "Screen": "Schermo",
+      "Version": "Versione caricata",
+      "Unknown": "non misurabile qui",
+      "Hidden": "Durante l'avvio la pagina è finita in secondo piano: i tempi non sono affidabili. Ricarica e riprova.",
+      "Hint": "Se l'avvio è lento, fai una foto di questo riquadro. I dati restano su questo telefono e si azzerano a ogni ricarica."
+    },
     "Phone": {
       "MapDefaultOff": "Sul telefono la mappa è spenta, così la scheda si apre più in fretta. Per riaccenderla: Le mie preferenze → «Solo scheda, senza mappa».",
       "Loading": "Apro la scheda…",

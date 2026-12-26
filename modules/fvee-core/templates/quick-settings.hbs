@@ -238,6 +238,26 @@
     <p id="{{appId}}-mapoff-hint" class="fvee-hint">{{localize "FVEE.Power.MapOffHint"}}</p>
   </fieldset>
 
+  {{!-- v0.91.0: solo sul telefono, ultima scheda (le altre non si spostano) --}}
+  {{#if boot}}
+  <fieldset data-fvee-icon="fa-solid fa-stopwatch" class="fvee-card fvee-boot">
+    <legend>{{localize "FVEE.Boot.Title"}}</legend>
+    <p class="fvee-boot__total">{{localize "FVEE.Boot.Total"}} <strong>{{boot.total}}</strong></p>
+    <dl class="fvee-boot__list">
+      {{#each boot.phases}}
+      <div class="fvee-boot__row{{#if worst}} is-worst{{/if}}"><dt>{{label}}{{#if worst}}<span class="fvee-visually-hidden"> ({{localize "FVEE.Boot.Worst"}})</span>{{/if}}</dt><dd>{{value}}</dd></div>
+      {{/each}}
+    </dl>
+    <dl class="fvee-boot__list fvee-boot__list--info">
+      {{#each boot.info}}
+      <div class="fvee-boot__row"><dt>{{label}}</dt><dd>{{value}}</dd></div>
+      {{/each}}
+    </dl>
+    <p class="fvee-hint fvee-boot__ua">{{boot.browser}}</p>
+    {{#if boot.hidden}}<p class="fvee-hint"><strong>{{localize "FVEE.Boot.Hidden"}}</strong></p>{{/if}}
+    <p class="fvee-hint">{{localize "FVEE.Boot.Hint"}}</p>
+  </fieldset>
+  {{/if}}
 
   <footer class="fvee-actions">
     <button type="button" class="fvee-btn" data-action="resetDefaults">

@@ -55,7 +55,11 @@ export function wireCardTabs(root) {
       t.classList.toggle("is-active", on);
       cards[k].hidden = !on;
     });
-    if (focus) tabs[i].focus();
+    if (focus) tabs[i].focus({ preventScroll: true });
+    // v0.91.0: su schermi stretti il nome della scheda scelta non resta tagliato (scorre solo la barra, non la finestra)
+    const t = tabs[i].getBoundingClientRect(), n = nav.getBoundingClientRect(), gap = 8;
+    if (t.right > n.right - gap) nav.scrollLeft += Math.min(t.right - n.right + gap, t.left - n.left - gap);
+    else if (t.left < n.left + gap) nav.scrollLeft -= n.left + gap - t.left;
   };
   nav.addEventListener("click", ev => { const t = ev.target.closest(".fvee-cardtabs__tab"); if (t) select(tabs.indexOf(t)); });
   nav.addEventListener("keydown", ev => {

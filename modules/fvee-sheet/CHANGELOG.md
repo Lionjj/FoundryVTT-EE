@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.1.1 — Avvio più rapido
+- Avvio più rapido, soprattutto con rete lenta: il modulo si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.1.0 — Diario dal telefono
 - **Telefono:** «Diario» e «Nota veloce» in alto nella scheda, sempre nello stesso posto (se il modulo Diario è attivo). Chiudendo il diario si torna alla scheda.
 - La scheda chiede i suoi modelli subito, senza aspettare la chat e i pannelli nascosti.

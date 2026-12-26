@@ -10,6 +10,8 @@ import { PREFERENCE_KEYS, resetPreferences } from "../settings.js";
 import { LabTools } from "../dev/lab-tools.js";
 import { ThemeManager, THEME_KEYS } from "../themes.js";
 import { PowerSaver } from "../power-saver.js";
+import { BootTimes } from "../perf/boot-times.js";
+import { CompactMode } from "../ui/compact-mode.js";
 
 export class QuickSettingsApp extends FveeApplication {
   static BASE_WIDTH = 460;
@@ -73,6 +75,7 @@ export class QuickSettingsApp extends FveeApplication {
       scale: SCALE,
       isGM: game.user.isGM,
       mapOff: PowerSaver.mapOff,
+      boot: CompactMode.active ? BootTimes.view() : null,   // v0.91.0: solo sul telefono
       isLab: game.user.isGM && game.world.id === LAB_WORLD_ID,
       themeActive: t(`FVEE.Themes.${ThemeManager.resolve()}`),
       choices: {

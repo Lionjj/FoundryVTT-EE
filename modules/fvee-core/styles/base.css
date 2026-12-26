@@ -543,3 +543,15 @@ body.fvee-compact .application.dialog .form-footer button { min-height: 2.75rem;
 
 /* v0.90.0: telefono, finché la scheda non è pronta (solo testo: niente animazioni) */
 #fvee-phone-loading { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #1b1c22; color: #f7f3e8; font-size: 1.4rem; }
+
+/* ---------- v0.91.0: «Tempi di avvio» (solo sul telefono) ---------- */
+.fvee-boot__total { margin: 0; font-size: 1.125em; }
+.fvee-boot__total strong { font-size: 1.5em; }
+.fvee-boot__list { margin: 0; display: grid; gap: 0.25rem; }
+.fvee-boot__list--info { border-block-start: 1px solid currentColor; padding-block-start: 0.5rem; }
+.fvee-boot__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; }
+.fvee-boot__row dt, .fvee-boot__row dd { margin: 0; font-weight: 400; }
+.fvee-boot__row dd { font-weight: 700; margin-inline-start: auto; text-align: end; }
+.fvee-boot__row.is-worst { padding: 0.25rem 0.5rem; margin-inline: -0.5rem; border: 2px solid currentColor; border-radius: 0.5rem; } /* la fase più lunga: riquadro, non solo colore */
+.fvee-boot__row.is-worst dt { font-weight: 700; }
+.fvee-boot__ua { overflow-wrap: anywhere; }

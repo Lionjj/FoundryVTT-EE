@@ -3,6 +3,7 @@
  * Principio: il modulo NON modifica la UI core di Foundry né i dati degli attori.
  * Tutto ciò che è visivo vive dentro elementi .fvee-app del modulo stesso.
  */
+import "./perf/boot-times.js";   // v0.91.0: per primo, così misura da subito
 import { migrateClientEarly, migrateWorld } from "./migrate.js";
 import { MODULE_ID } from "./constants.js";
 import { API, REFRESH_COMBAT, callApi } from "./api.js";

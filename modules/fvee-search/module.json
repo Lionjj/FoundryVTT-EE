@@ -2,7 +2,7 @@
   "id": "fvee-search",
   "title": "D&D FoundryVTT-EE · Ricerca",
   "description": "Ricerca veloce per i giocatori: incantesimi, oggetti, privilegi, diario e mostri (se il Master lo permette), con filtri, preferiti, confronto e «Aggiungi al personaggio». / Quick player search with filters, favourites, compare and add-to-character.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "authors": [
     {
       "name": "Ragnar.exe",
@@ -14,9 +14,7 @@
     "verified": "14.360",
     "maximum": "14"
   },
-  "esmodules": [
-    "scripts/main.js"
-  ],
+  "esmodules": ["dist/main.js"],
   "relationships": {
     "systems": [
       {
@@ -35,16 +33,14 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.3.0"
         }
       }
     ]
   },
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-search.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.90.1/fvee-search.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.91.0/fvee-search.zip",
   "license": "LICENSE",
-  "styles": [
-    "styles/search.css"
-  ]
+  "styles": ["dist/main.css"]
 }

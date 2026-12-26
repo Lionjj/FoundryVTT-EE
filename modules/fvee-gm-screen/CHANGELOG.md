@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Schermo del Master
 
+## 1.0.2 — Avvio più rapido
+- Avvio più rapido, soprattutto con rete lenta: il modulo si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.0.1 — Ingrandimento e codice in ordine
 - A 250% le schede del Tavolo non si schiacciano più e la maniglia dell'altezza non copre le schede.
 - Il codice dello Schermo è diviso in parti per argomento (`scripts/apps/screen/`): stesso comportamento.

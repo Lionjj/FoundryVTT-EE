@@ -10,14 +10,20 @@ FoundryVTT-EE is a **collection of Foundry modules**. Each module works with the
 
 | Module | ID | What it does | Version |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.90.1 |
-| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.2.1 |
-| **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.1 |
-| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.1.0 |
-| **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.0 |
-| **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.0 |
-| **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.0.1 |
-| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.1.2 |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.91.0 |
+| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.3.0 |
+| **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.2 |
+| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.1.1 |
+| **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.1 |
+| **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.1 |
+| **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.0.2 |
+| **Diary** | `fvee-diary` | Group «Summaries» journal: ready-made session page, quick note, `@` links, NPC, Places and Timeline pages that update themselves, «Last time» recap. It works without D&D too. | 1.1.3 |
+
+## What's new in 0.91.0
+
+- **Faster start-up:** each module now loads as a single file. You notice it most on a slow network.
+- **"Start-up times"** on the phone, in "My preferences": how long each phase takes from login to sheet. It stays on the device.
+- After updating, restart Foundry and update all modules together.
 
 ## What's new in 0.90.0
 
@@ -96,7 +102,7 @@ modules/fvee-*/               one folder per module (each needs only fvee-core; 
 releases (GitHub)            one .zip and one manifest per module, for every version
 ```
 
-Each module has its own `CHANGELOG.md`.
+In every module Foundry loads `dist/`, which is generated: the sources to read are in `scripts/` and `styles/`. Each module has its own `CHANGELOG.md`.
 
 ## License
 

@@ -1,5 +1,9 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.1.3 — Avvio più rapido
+- Avvio più rapido, soprattutto con rete lenta: il modulo si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.1.2 — La barra non si muove
 - La barra in alto resta ferma in ogni scheda e in ogni pagina: «Sessione di oggi» non va più a capo aprendo la Linea del tempo.
 - «← indietro» è in cima alla pagina aperta (non nella Linea del tempo: «Sessioni» è già nella barra); contatore e frecce della ricerca stanno dentro la casella.

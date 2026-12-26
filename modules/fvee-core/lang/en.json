@@ -522,6 +522,31 @@
       "mago": "Wizard · Star Observatory",
       "master": "Game Master · The Narrator"
     },
+    "Boot": {
+      "Title": "Start-up times",
+      "Total": "From login to sheet:",
+      "Worst": "the longest",
+      "Phase": {
+        "files": "Downloading programs",
+        "init": "Starting Foundry and world",
+        "setup": "Preparing the characters",
+        "ready": "Foundry interface",
+        "sheet": "Opening the sheet"
+      },
+      "Map": "Map",
+      "MapOn": "on",
+      "MapOff": "off",
+      "Files": "Files downloaded",
+      "FilesValue": "{count} ({ours} ours) · {mb} MB",
+      "Reply": "Server reply",
+      "Blocks": "Phone blocked",
+      "BlocksValue": "{total} · longest {longest}",
+      "Screen": "Screen",
+      "Version": "Loaded version",
+      "Unknown": "cannot be measured here",
+      "Hidden": "The page went to the background during start-up: these times are not reliable. Reload and try again.",
+      "Hint": "If start-up is slow, take a picture of this box. The data stays on this phone and is cleared on every reload."
+    },
     "Phone": {
       "MapDefaultOff": "The map is off on this phone, so the sheet opens faster. To turn it back on: My preferences → «Sheet only, no map».",
       "Loading": "Opening the sheet…",

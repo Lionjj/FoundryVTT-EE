@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Ricerca
 
+## 1.0.2 — Avvio più rapido
+- Avvio più rapido, soprattutto con rete lenta: il modulo si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.0.1 — Stile nel modulo
 - Lo stile della ricerca è ora in questo modulo (`styles/search.css`). Aspetto identico.
 - Dopo l'aggiornamento riavvia Foundry.
