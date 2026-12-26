@@ -1,9 +1,9 @@
 {{!-- v0.69.0 Confronto: due voci affiancate (una sotto l'altra se la finestra è stretta) --}}
 <div class="fvee-psearch__bar">
-  <button type="button" class="fvee-btn" data-action="psBack"><i class="fa-solid fa-arrow-left" inert></i> {{localize "FVEE.Detail.Back"}}</button>
+  <button type="button" class="fvee-btn" data-action="psBack"><i class="fa-solid fa-chevron-left" inert></i> {{localize "FVEE.PSearch.Results"}}</button>
   <button type="button" class="fvee-btn" data-action="psCompareClear"><i class="fa-solid fa-xmark" inert></i> {{localize "FVEE.PSearch.CompareClear"}}</button>
 </div>
-<div class="fvee-psearch__cmp">
+<div class="fvee-psearch__scroll" tabindex="-1"><div class="fvee-psearch__cmp">
   {{#each cols}}
   <article class="fvee-psearch__cmpcol" aria-labelledby="fvee-cmp-{{@index}}">
     <header class="fvee-psearch__head">
@@ -14,11 +14,12 @@
         {{#if source}}<p class="fvee-psearch__src">{{source}}</p>{{/if}}
       </div>
     </header>
+    {{#if summary}}<div class="fvee-psearch__sum">{{{summary}}}</div>{{/if}}
     {{#if abilities.length}}
     <ul class="fvee-psearch__abil">{{#each abilities}}<li><span>{{abbr}}</span><b>{{score}}</b><small>{{mod}}</small></li>{{/each}}</ul>
     {{/if}}
     {{#if facts.length}}
-    <dl class="fvee-psearch__facts">{{#each facts}}<div><dt><i class="{{icon}}" inert></i> {{localize label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
+    <dl class="fvee-psearch__facts">{{#each facts}}<div><dt>{{localize label}}</dt><dd>{{value}}</dd></div>{{/each}}</dl>
     {{/if}}
     {{#if features.length}}
     <div class="fvee-psearch__feats">{{#each features}}<details><summary>{{name}}</summary><div class="fvee-psearch__text">{{{text}}}</div></details>{{/each}}</div>
@@ -26,4 +27,4 @@
     {{#if description}}<div class="fvee-psearch__text">{{{description}}}</div>{{/if}}
   </article>
   {{/each}}
-</div>
+</div></div>

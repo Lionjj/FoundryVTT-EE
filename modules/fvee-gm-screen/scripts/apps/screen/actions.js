@@ -7,7 +7,7 @@ import { getPartyActors, getPartyMember } from "../../../../fvee-core/scripts/co
 import { partySummary } from "../gm-party.js";
 import { getPrefs, patchPrefs, pushRecent } from "../gm-prefs.js";
 import { wireRules, renderSearchStart, renderSecretHistory } from "../gm-general.js";
-import { RULES_IT } from "../../data/rules-it.js";
+import { RULES_IT } from "../../../../fvee-core/scripts/data/rules-it.js";
 import { SEARCH_KINDS, search, describe, sendToChat, searchIndex } from "../../../../fvee-core/scripts/apps/gm-search.js";
 import { DC_TABLE, NAME_STYLES, TREASURE_TIERS, rollChoices, secretGroupRoll, randomNames, rollTreasure } from "../gm-tools.js";
 import { ALL_SIDES, ApplicationV2, COLUMNS, HandlebarsApplicationMixin, L, MODES, RULES, TP, hideRuler, modesNow, norm, secretHistory, sidesNow } from "./shared.js";

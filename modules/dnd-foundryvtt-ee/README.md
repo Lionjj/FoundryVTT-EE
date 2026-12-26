@@ -3,7 +3,7 @@
 Interfaccia accessibile e guidata per **D&D 5e** su Foundry VTT **v14** (sistema **dnd5e 5.3.x**), pensata anche per il gioco dal vivo con lo schermo-mappa appoggiato sul tavolo.
 
 - **ID:** `dnd-foundryvtt-ee`
-- **Versione:** 0.92.0 (telefono: la scheda non aspetta più i modelli da Foundry) — storico in [CHANGELOG.md](CHANGELOG.md)
+- **Versione:** 0.93.0 (ricerca nuova, in italiano e in inglese) — storico in [CHANGELOG.md](CHANGELOG.md)
 
 Questo modulo non contiene funzioni proprie: **installa e attiva gli altri moduli della raccolta**. Se uno è installato ma spento, all'apertura del mondo il Master vede «Moduli di FoundryVTT-EE da attivare», con «Attiva e ricarica» oppure «Non ora».
 

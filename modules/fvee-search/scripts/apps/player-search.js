@@ -8,10 +8,13 @@
  * conteggi, testo cercato anche nella descrizione, nomi in italiano e inglese (Babele), GS da–a per i mostri.
  * v0.69.0: trascina un risultato sulla scheda o sulla mappa, preferiti e recenti (su questo dispositivo),
  * «Ordina per», confronto di due voci affiancate.
+ * v0.93.0: finestra nuova — elenco a gruppi e lettura affiancata (stretta: due schermate), pagina iniziale con
+ * riquadri e «Regole al volo», filtri in un pannello, comandi secondari in «…». Il motore è nel Core (gm-search.js).
  */
 import { MODULE_ID, TEMPLATE_PATH } from "../constants.js";
 import { FveeApplication } from "../../../fvee-core/scripts/apps/base-app.js";
-import { query, describe, sendToChat, searchIndex, allowedKinds, excludedPacks, FACET_GROUPS, facetLabel, SORTS, indexEntry } from "../../../fvee-core/scripts/apps/gm-search.js";
+import { ClientProfile } from "../../../fvee-core/scripts/client-profile.js";
+import { query, describe, sendToChat, searchIndex, allowedKinds, excludedPacks, FACET_GROUPS, facetLabel, SORTS, indexEntry, ruleEntry, openFull, worldEdition } from "../../../fvee-core/scripts/apps/gm-search.js";
 
 const L = k => game.i18n.localize(k);
 import { ADDABLE, playerSearchOn, addToActor } from "../../../fvee-core/scripts/apps/search-shared.js";
@@ -19,7 +22,7 @@ export { ADDABLE, playerSearchOn, addToActor };
 
 /* ---------- v0.69.0: preferiti e recenti (impostazioni nascoste, solo su questo dispositivo) ---------- */
 const MAX_RECENT = 12, MAX_FAV = 60;
-const slim = r => ({ uuid: r.uuid, docName: r.docName ?? null, name: r.name, original: r.original ?? null, img: r.img ?? "", kind: r.kind, meta: r.meta ?? "", source: r.source ?? "" });
+const slim = r => ({ uuid: r.uuid, docName: r.docName ?? null, name: r.name, original: r.original ?? null, img: r.img ?? "", kind: r.kind, meta: r.meta ?? "", source: r.source ?? "", ...(r.icon ? { icon: r.icon } : {}) });
 const readList = key => { try { const v = game.settings.get(MODULE_ID, key); return Array.isArray(v) ? v : []; } catch { return []; } };
 export const favorites = () => readList("searchFavorites");
 export const recents = () => readList("searchRecent");
@@ -37,11 +40,15 @@ export async function pushRecent(entry) {
   list.unshift(slim(entry));
   await game.settings.set(MODULE_ID, "searchRecent", list.slice(0, MAX_RECENT));
 }
+/** Icona e regole pronte della pagina iniziale. */
+const KIND_ICON = { spell: "fa-solid fa-wand-sparkles", item: "fa-solid fa-shield-halved", feature: "fa-solid fa-star", journal: "fa-solid fa-book-open", monster: "fa-solid fa-dragon" };
+const QUICK_RULES = ["Prono", "Afferrato", "Copertura", "Concentrazione", "Nascondersi", "Attacco di opportunità", "Riposo breve", "Riposo lungo"];
+const PER_KIND = 5;
 const DOC_OF = { monster: "Actor", journal: "JournalEntry" };
 export const docNameOf = r => r.docName ?? DOC_OF[r.kind] ?? "Item";
 
 export class PlayerSearchApp extends FveeApplication {
-  static BASE_WIDTH = 820;
+  static BASE_WIDTH = 960;
 
   static DEFAULT_OPTIONS = {
     id: "fvee-player-search",
@@ -63,11 +70,20 @@ export class PlayerSearchApp extends FveeApplication {
       psCompare: PlayerSearchApp.#onCompare,
       psCompareShow: PlayerSearchApp.#onCompareShow,
       psCompareClear: PlayerSearchApp.#onCompareClear,
-      psClearRecent: PlayerSearchApp.#onClearRecent
+      psClearRecent: PlayerSearchApp.#onClearRecent,
+      psRule: PlayerSearchApp.#onRule
     }
   };
 
-  static PARTS = { body: { template: `${TEMPLATE_PATH}/player-search.hbs`, scrollable: [".fvee-psearch__body"] } };
+  static PARTS = { body: { template: `${TEMPLATE_PATH}/player-search.hbs`, scrollable: [".fvee-psearch__body", ".fvee-psearch__home"] } };
+
+  /** Altezza che segue l'ingrandimento, senza uscire dallo schermo. */
+  static scaledHeight(view = window) { return Math.min(Math.round(720 * ClientProfile.scale()), Math.max(320, view.innerHeight - 32)); }
+  /** Cambia l'ingrandimento con la finestra aperta: l'altezza resta definita (dentro scorrono le parti). */
+  onProfileChanged(profile) {
+    super.onProfileChanged(profile);
+    if (this.rendered) this.setPosition({ height: this.constructor.scaledHeight(this.element.ownerDocument?.defaultView ?? window) });
+  }
 
   /** Apre (o porta davanti) l'unica finestra; `actor` = a chi aggiungere i risultati (di base il proprio personaggio). */
   static open({ actor = null } = {}) {
@@ -78,7 +94,7 @@ export class PlayerSearchApp extends FveeApplication {
       existing.render({ force: true }).then(() => { existing.bringToFront?.(); existing.element?.querySelector(".fvee-psearch__q")?.focus(); });
       return existing;
     }
-    const app = new this();
+    const app = new this({ position: { height: this.scaledHeight() } });
     app.actorUuid = actor?.uuid ?? game.user.character?.uuid ?? null;
     app.render({ force: true });
     return app;
@@ -109,8 +125,21 @@ export class PlayerSearchApp extends FveeApplication {
     const kinds = ["all", ...allowed].map(id => ({ id, label: L(`FVEE.GM.Kind.${id}`), active: id === this.kind }));
     const sort = this.sort;
     const sorts = SORTS.map(id => ({ id, label: L(`FVEE.PSearch.Sort.${id}`), active: id === sort }));
-    return { kinds, sorts, query: this.query, actorName: this.actor?.isOwner ? this.actor.name : null, filtersOpen: this.filtersOpen,
-      hint: game.i18n.format("FVEE.PSearch.Hint", { what: allowed.map(k => L(`FVEE.GM.Kind.${k}`)).join(", ") }) };
+    const tiles = allowed.map(id => ({ id, icon: KIND_ICON[id], label: L(`FVEE.GM.Kind.${id}`), hint: L(`FVEE.PSearch.Tile.${id}`) }));
+    const rules = allowed.includes("journal") && game.i18n.lang === "it" && worldEdition() === "2024" ? QUICK_RULES : [];
+    return { kinds, sorts, tiles, rules, query: this.query, filtersOpen: this.filtersOpen };
+  }
+
+  get #wrap() { return this.element?.querySelector(".fvee-psearch__wrap"); }
+  /** Finestra stretta (telefono o ingrandimento alto): elenco e lettura sono due schermate. */
+  get #narrow() { return getComputedStyle(this.#wrap).getPropertyValue("--ps-narrow").trim() === "1"; }
+  #view(v) {
+    const w = this.#wrap;
+    // una voce aperta dalla pagina iniziale: a sinistra restano preferiti e recenti, e «Risultati» riporta all'inizio
+    if (v === "read" && w.dataset.view === "home") { w.dataset.from = "home"; this.#renderHome(w.querySelector(".fvee-psearch__results")); }
+    else if (v !== "read") delete w.dataset.from;
+    if (v !== "home") w.querySelector(".fvee-psearch__mine")?.replaceChildren();   // niente voci doppie nascoste
+    w.dataset.view = v;
   }
 
   /** Ascoltatori sull'intera finestra: una volta sola (l'elemento resta tra un disegno e l'altro). */
@@ -135,6 +164,39 @@ export class PlayerSearchApp extends FveeApplication {
       ev.dataTransfer.setData("text/plain", JSON.stringify({ type: b.dataset.doc || "Item", uuid: b.dataset.uuid }));
       ev.dataTransfer.effectAllowed = "copy";
     });
+    this.element.addEventListener("keydown", ev => this.#onKey(ev));
+    // «…» si chiude toccando altrove
+    this.element.addEventListener("click", ev => { for (const d of this.element.querySelectorAll(".fvee-psearch__menu[open]")) if (!d.contains(ev.target)) d.open = false; });
+    this.#ready = Hooks.on("fveeSearchReady", () => { if (this.partial && this.rendered) this.#run({ keep: true }); });
+  }
+  #ready = null;
+  _onClose(options) { super._onClose?.(options); if (this.#ready != null) Hooks.off("fveeSearchReady", this.#ready); this.#ready = null; }
+
+  /** Frecce nell'elenco e nelle schede, Esc = un passo indietro (la finestra si chiude solo quando non c'è altro da chiudere). */
+  #onKey(ev) {
+    const t = ev.target, root = this.element;
+    if (ev.key === "Escape") {
+      const menu = root.querySelector(".fvee-psearch__menu[open]");
+      if (menu) { menu.open = false; menu.querySelector("summary").focus(); }
+      else if (this.filtersOpen) PlayerSearchApp.#onFiltersToggle.call(this);
+      else if (["read", "compare"].includes(this.#wrap.dataset.view) && (this.#narrow || this.comparing || t.closest?.(".fvee-psearch__read"))) PlayerSearchApp.#onBack.call(this);
+      else return;
+      ev.preventDefault(); ev.stopPropagation();
+      return;
+    }
+    const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
+    if (step && (t.matches?.(".fvee-psearch__q") || t.matches?.(".fvee-psearch__result"))) {
+      const rows = [...root.querySelectorAll(".fvee-psearch__result:not(:disabled)")].filter(r => r.offsetParent !== null), i = rows.indexOf(t) + step;
+      const to = i < 0 ? root.querySelector(".fvee-psearch__q") : rows[Math.min(i, rows.length - 1)];
+      if (to) { ev.preventDefault(); to.focus(); }
+      return;
+    }
+    const side = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+    if (side && t.matches?.(".fvee-psearch__kind")) {
+      const all = [...root.querySelectorAll(".fvee-psearch__kind")];
+      ev.preventDefault();
+      const to = all[(all.indexOf(t) + side + all.length) % all.length]; to.focus(); to.click();
+    }
   }
 
   async _onRender(context, options) {
@@ -146,52 +208,96 @@ export class PlayerSearchApp extends FveeApplication {
     input.addEventListener("keydown", ev => {
       if (ev.key === "Enter") { ev.preventDefault(); this.element.querySelector(".fvee-psearch__result")?.click(); }
     });
-    input.addEventListener("focus", () => searchIndex(), { once: true });   // prepara l'indice in anticipo
+    input.addEventListener("focus", () => searchIndex({ quick: true }), { once: true });   // prepara l'indice in anticipo
     this.#renderTray();
-    if (this.comparing) await this.#showCompare();
-    else if (this.detailUuid) await this.#showDetail(this.detailUuid);
-    else { await this.#run(); input.focus(); }
+    const open = this.detailUuid, cmp = this.comparing;
+    await this.#run({ keep: true });
+    if (cmp) await this.#showCompare();
+    else if (open) await this.#showDetail(open);
+    else if (!document.body.classList.contains("fvee-compact")) input.focus();   // telefono: la tastiera non deve coprire la pagina iniziale
   }
 
-  /** Risultati e filtri (solo categorie permesse). */
-  async #run() {
+  /** Risultati e filtri (solo categorie permesse). `keep`: la voce aperta resta dov'è. */
+  async #run({ keep = false } = {}) {
     const q = this.query.trim();
     const root = this.element;
     const list = root.querySelector(".fvee-psearch__results"), status = root.querySelector(".fvee-psearch__status");
     if (!list || !status) return;
+    const n = this.filterCount, turn = ++this.#turn;
     this.comparing = false;
-    this.detailUuid = null;
+    if (!keep) this.detailUuid = null;
+    const count = root.querySelector(".fvee-psearch__fcount");
+    if (count) { count.hidden = !n; count.textContent = n; }
+    root.querySelector(".fvee-psearch__filtersbtn")?.setAttribute("aria-label", n ? game.i18n.format("FVEE.PSearch.FiltersN", { n }) : L("FVEE.PSearch.Filters"));
+    root.querySelector(".fvee-psearch__clear")?.toggleAttribute("disabled", !n);
     this.#renderTray();
-    root.querySelector(".fvee-psearch__detail").hidden = true;
-    list.hidden = false;
-    const more = root.querySelector(".fvee-psearch__more");
-    status.textContent = L("FVEE.GM.Searching");
-    const res = await query({ text: q, kind: this.kind, kinds: allowedKinds(), filters: this.filters, cr: this.cr, limit: this.limit, sort: this.sort, packsOff: excludedPacks() });
-    if (this.query.trim() !== q) return;   // nel frattempo si è scritto altro
-    list.replaceChildren();
-    await this.#renderFacets(res.facets);
-    const n = this.filterCount;
-    const fbtn = root.querySelector(".fvee-psearch__filtersbtn");
-    if (fbtn) fbtn.querySelector("span").textContent = n ? game.i18n.format("FVEE.PSearch.FiltersN", { n }) : L("FVEE.PSearch.Filters");
-    root.querySelector(".fvee-psearch__clear")?.toggleAttribute("hidden", !n);
-    this.#rows.clear();
-    if (!q && !res.total && !n && this.kind === "all") {
-      status.textContent = L("FVEE.PSearch.StartHint");
-      if (more) more.hidden = true;
-      this.#renderHome(list);
+    const home = !q && !n && this.kind === "all";
+    if (home) {
+      this.#view("home");
+      this.partial = false;
+      this.detailUuid = null;
+      list.replaceChildren(); status.textContent = "";
+      this.#emptyRead();
+      await this.#renderFacets({});
+      this.#renderHome(root.querySelector(".fvee-psearch__mine"));
       return;
     }
-    status.textContent = res.total ? game.i18n.format(res.total > res.results.length ? "FVEE.PSearch.FoundOf" : "FVEE.GM.Found", { n: res.results.length, total: res.total }) : L("FVEE.GM.NoMatch");
+    const slow = setTimeout(() => { if (turn === this.#turn) status.textContent = L("FVEE.GM.Searching"); }, 150);
+    const res = await query({ text: q, kind: this.kind, kinds: allowedKinds(), filters: this.filters, cr: this.cr, limit: this.limit, sort: this.sort, packsOff: excludedPacks(), perKind: PER_KIND, quick: true });
+    clearTimeout(slow);
+    if (turn !== this.#turn || !this.rendered) return;   // nel frattempo si è scritto altro
+    this.partial = res.partial;
+    await this.#renderFacets(res.facets);
+    this.#rows.clear();
+    status.textContent = (res.total ? game.i18n.format("FVEE.GM.Found", { n: res.total }) : L("FVEE.GM.NoMatch")) + (res.partial ? ` ${L("FVEE.PSearch.Partial")}` : "");
     const done = root.querySelector(".fvee-psearch__done");
     if (done) done.textContent = game.i18n.format("FVEE.PSearch.ShowN", { n: res.total });
-    if (more) more.hidden = res.total <= res.results.length;
-    for (const r of res.results) list.append(this.#row(r));
+    const groups = this.kind === "all" ? Object.keys(KIND_ICON).filter(k => res.kinds[k]) : [this.kind];
+    if (this.kind === "all") { const first = k => res.results.findIndex(r => r.kind === k); groups.sort((a, b) => first(a) - first(b)); }
+    list.replaceChildren(...groups.map(k => this.#group(k, res.results.filter(r => r.kind === k), res.kinds[k] ?? 0)));
+    if (!res.total && n) { const b = document.createElement("button"); b.type = "button"; b.className = "fvee-btn"; b.dataset.action = "psClear"; b.textContent = L("FVEE.PSearch.Clear"); list.replaceChildren(b); }
+    root.querySelector(".fvee-psearch__more")?.toggleAttribute("hidden", this.kind === "all" || res.total <= res.results.length);
+    if (this.detailUuid) { this.#markOpen(); return; }
+    this.#view("list");
+    this.#emptyRead();
+    // Nome esatto e finestra larga: la voce si legge subito a destra, senza rubare il cursore
+    const top = res.results[0];
+    if (top?.exact && !this.#narrow) this.#showDetail(top.uuid, { preview: true });
   }
+  #turn = 0;
+  partial = false;
 
-  /** Una riga: risultato (si apre o si trascina) + stella + «Confronta». */
+  #emptyRead() {
+    const r = this.element.querySelector(".fvee-psearch__read");
+    r.querySelector(".fvee-psearch__detail").hidden = true;
+    r.querySelector(".fvee-psearch__empty").hidden = false;
+  }
+  #markOpen() { for (const b of this.element.querySelectorAll(".fvee-psearch__result")) b.toggleAttribute("aria-current", b.dataset.uuid === this.detailUuid); }
+
+  /** Un gruppo dell'elenco: titolo con il numero, voci, «Vedi tutti». */
+  #group(kind, rows, total) {
+    const g = document.createElement("section");
+    g.className = "fvee-psearch__groupbox";
+    if (this.kind === "all") {
+      const h = document.createElement("h3");
+      const t = document.createElement("span"); t.textContent = L(`FVEE.GM.Kind.${kind}`);
+      const n = document.createElement("span"); n.className = "fvee-psearch__n"; n.textContent = total;
+      h.append(t, n); g.append(h);
+    }
+    g.append(this.#ul(rows));
+    if (this.kind === "all" && total > rows.length) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "fvee-psearch__all"; b.dataset.action = "psKind"; b.dataset.kind = kind;
+      b.textContent = game.i18n.format("FVEE.PSearch.SeeAll", { n: total });
+      g.append(b);
+    }
+    return g;
+  }
+  #ul(rows) { const ul = document.createElement("ul"); ul.className = "fvee-psearch__rows"; ul.append(...rows.map(r => this.#row(r))); return ul; }
+
+  /** Una riga: icona, nome, una sola riga di dettagli (si apre o si trascina). */
   #row(r) {
     this.#rows.set(r.uuid, r);
-    const allowed = allowedKinds();
     const li = document.createElement("li");
     li.className = "fvee-psearch__row";
     const b = document.createElement("button");
@@ -200,48 +306,38 @@ export class PlayerSearchApp extends FveeApplication {
     b.dataset.action = "psOpenResult";
     b.dataset.uuid = r.uuid;
     b.dataset.doc = docNameOf(r);
-    b.draggable = true;
-    if (r.img) { const img = document.createElement("img"); img.src = r.img; img.alt = ""; img.width = 36; img.height = 36; img.loading = "lazy"; img.draggable = false; b.append(img); }
+    b.draggable = !r.uuid.startsWith("fvee-rule:");
+    const book = r.kind === "journal" && (!r.img || r.img === "icons/svg/book.svg");
+    if (r.icon || book || !r.img) {
+      const p = document.createElement("span"); p.className = "fvee-psearch__pic";
+      const i = document.createElement("i"); i.className = r.icon ?? KIND_ICON[r.kind]; i.inert = true; p.append(i); b.append(p);
+    } else { const img = document.createElement("img"); img.src = r.img; img.alt = ""; img.width = 40; img.height = 40; img.loading = "lazy"; img.draggable = false; b.append(img); }
     const txt = document.createElement("span");
     txt.className = "fvee-psearch__txt";
     const name = document.createElement("strong"); name.textContent = r.name;
     txt.append(name);
-    if (r.original) { const o = document.createElement("span"); o.className = "fvee-psearch__orig"; o.textContent = r.original; o.lang = "en"; txt.append(o); }
-    const meta = document.createElement("small"); meta.textContent = [r.meta, r.source].filter(Boolean).join(" · ");
+    const meta = document.createElement("small");
+    const parts = [r.meta || (r.own ? r.source : "")].filter(Boolean);
+    meta.append(parts.join(" · "));
+    if (r.original) { const o = document.createElement("i"); o.lang = "en"; o.textContent = r.original; meta.append(parts.length ? " · " : "", o); }
+    if (r.ed && r.ed !== worldEdition()) { const s = document.createElement("span"); s.className = "fvee-psearch__ed"; s.textContent = r.ed; s.setAttribute("aria-label", game.i18n.format("FVEE.PSearch.Edition", { ed: r.ed })); meta.append(" ", s); }
     txt.append(meta);
-    if (r.snippet) { const sn = document.createElement("small"); sn.className = "fvee-psearch__snip"; sn.textContent = `${L("FVEE.PSearch.InText")}: ${r.snippet}`; txt.append(sn); }
+    if (r.snippet) { const sn = document.createElement("small"); sn.className = "fvee-psearch__snip"; sn.textContent = r.snippet; txt.append(sn); }
     b.append(txt);
+    if (isFavorite(r.uuid)) { const s = document.createElement("i"); s.className = "fa-solid fa-star fvee-psearch__star"; s.setAttribute("role", "img"); s.setAttribute("aria-label", L("FVEE.PSearch.FavOn")); b.append(s); }
     li.append(b);
-    if (!allowed.includes(r.kind)) { b.disabled = true; b.draggable = false; }
-    const fav = isFavorite(r.uuid);
-    li.append(this.#iconBtn("psFav", r, fav ? "fa-solid fa-star" : "fa-regular fa-star",
-      game.i18n.format(fav ? "FVEE.PSearch.FavRemove" : "FVEE.PSearch.FavAdd", { name: r.name }), fav, "is-fav"));
-    const inCmp = this.compare.some(c => c.uuid === r.uuid);
-    li.append(this.#iconBtn("psCompare", r, "fa-solid fa-code-compare",
-      game.i18n.format(inCmp ? "FVEE.PSearch.CompareRemove" : "FVEE.PSearch.CompareAdd", { name: r.name }), inCmp, "is-cmp"));
     return li;
-  }
-  #iconBtn(action, r, icon, label, pressed, cls) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = `fvee-psearch__icon ${cls}`;
-    b.dataset.action = action;
-    b.dataset.uuid = r.uuid;
-    b.setAttribute("aria-pressed", String(!!pressed));
-    b.setAttribute("aria-label", label);
-    b.title = label;
-    const i = document.createElement("i"); i.className = icon; i.inert = true;
-    b.append(i);
-    return b;
   }
 
   /** Pagina iniziale: preferiti e voci aperte di recente (solo categorie ancora permesse dal Master). */
-  #renderHome(list) {
+  #renderHome(box) {
+    if (!box) return;
+    box.replaceChildren();
     const allowed = allowedKinds(), off = excludedPacks();
     const ok = r => allowed.includes(r.kind) && ![...off].some(p => r.uuid?.startsWith(`Compendium.${p}.`));
     const sect = (title, items, clearAction) => {
       if (!items.length) return;
-      const h = document.createElement("li");
+      const h = document.createElement("div");
       h.className = "fvee-psearch__sect";
       const t = document.createElement("h3"); t.textContent = title;
       h.append(t);
@@ -250,8 +346,7 @@ export class PlayerSearchApp extends FveeApplication {
         c.dataset.action = clearAction; c.textContent = L("FVEE.PSearch.ClearRecent");
         h.append(c);
       }
-      list.append(h);
-      for (const r of items) list.append(this.#row(r));
+      box.append(h, this.#ul(items));
     };
     sect(L("FVEE.PSearch.Favorites"), favorites().filter(ok));
     sect(L("FVEE.PSearch.Recent"), recents().filter(ok), "psClearRecent");
@@ -289,11 +384,10 @@ export class PlayerSearchApp extends FveeApplication {
     this.#renderTray();
     const box = root.querySelector(".fvee-psearch__detail");
     box.innerHTML = await foundry.applications.handlebars.renderTemplate(`${TEMPLATE_PATH}/player-search-compare.hbs`, { cols });
-    root.querySelector(".fvee-psearch__results").hidden = true;
-    root.querySelector(".fvee-psearch__more")?.setAttribute("hidden", "");
+    root.querySelector(".fvee-psearch__empty").hidden = true;
     box.hidden = false;
+    this.#view("compare");
     status.textContent = game.i18n.format("FVEE.PSearch.CompareTitle", { a: names[0], b: names[1] });
-    root.querySelector(".fvee-psearch__body").scrollTop = 0;
     box.querySelector("h3")?.focus();
   }
 
@@ -311,7 +405,9 @@ export class PlayerSearchApp extends FveeApplication {
       if (!values.size) continue;
       const items = [...values].map(v => ({ v, label: facetLabel(g, v), n: counts[v] ?? 0, state: sel[v] ?? 0 }))
         .sort((a, b) => (g === "level" ? Number(a.v) - Number(b.v) : (Math.abs(b.state) - Math.abs(a.state)) || (b.n - a.n) || a.label.localeCompare(b.label, game.i18n.lang)));
-      groups.push({ key: g, label: L(`FVEE.PSearch.G.${g}`), open: !this.folds[g], items,
+      // aperti solo i primi due gruppi e quelli con un filtro scelto: il pannello resta corto
+      const n = items.filter(i => i.state).length;
+      groups.push({ key: g, label: L(`FVEE.PSearch.G.${g}`), open: this.folds[g] === undefined ? (groups.length < 2 || n > 0) : !this.folds[g], items,
         active: items.filter(i => i.state).length });
     }
     const showCr = (this.kind === "all" || this.kind === "monster") && allowedKinds().includes("monster") && (facets.ctype || this.cr.min != null || this.cr.max != null);
@@ -319,32 +415,39 @@ export class PlayerSearchApp extends FveeApplication {
       { groups, showCr, crMin: this.cr.min ?? "", crMax: this.cr.max ?? "", crOpen: !this.folds.cr });
   }
 
-  async #showDetail(uuid) {
-    const root = this.element;
-    const status = root.querySelector(".fvee-psearch__status");
-    status.textContent = L("FVEE.GM.Loading");
-    const data = await describe(uuid);
-    if (!data) { status.textContent = L("FVEE.GM.NoMatch"); this.detailUuid = null; return; }
-    const doc = await fromUuid(uuid);
+  /** Apre una voce nella lettura. `preview`: mostrata da sola (non va nei recenti e il cursore resta nel campo). */
+  async #showDetail(uuid, { preview = false } = {}) {
+    const root = this.element, turn = ++this.#reading;
+    const box = root.querySelector(".fvee-psearch__detail"), empty = root.querySelector(".fvee-psearch__empty");
+    const wait = preview ? null : setTimeout(() => { if (turn === this.#reading) { box.hidden = true; empty.hidden = false; empty.querySelector("p").textContent = L("FVEE.GM.Loading"); this.#view("read"); } }, 200);
+    const data = await describe(uuid).catch(() => null);
+    clearTimeout(wait);
+    if (turn !== this.#reading || !this.rendered) return;
+    empty.querySelector("p").textContent = L("FVEE.PSearch.ReadHint");
+    if (!data) { if (preview) return; this.detailUuid = null; this.#view("list"); this.#emptyRead(); root.querySelector(".fvee-psearch__status").textContent = L("FVEE.GM.NoMatch"); return; }
+    uuid = data.uuid;
+    const doc = uuid.startsWith("fvee-rule:") ? null : await fromUuid(uuid);
+    const entry = this.#rows.get(uuid) ?? await indexEntry(uuid) ?? { uuid, name: data.name, img: data.img, kind: "item", docName: doc?.documentName ?? "Item" };
+    if (turn !== this.#reading || !this.rendered) return;
     const actor = this.actor;
     data.canAdd = !!(actor?.isOwner && doc?.documentName === "Item" && ADDABLE.has(doc.type));
-    data.addLabel = actor ? game.i18n.format("FVEE.PSearch.AddTo", { name: actor.name }) : "";
-    data.canOpen = !!doc?.testUserPermission?.(game.user, "LIMITED") || !!doc?.compendium?.visible;
+    data.addLabel = actor ? game.i18n.format("FVEE.PSearch.AddTo", { name: actor.name.split(" ")[0] }) : "";
+    data.canOpen = !!doc?.testUserPermission?.(game.user, "LIMITED") || !!(doc?.compendium ?? doc?.parent?.compendium)?.visible;
     data.fav = isFavorite(uuid);
     data.inCompare = this.compare.some(c => c.uuid === uuid);
-    data.docName = doc?.documentName ?? "Item";
-    const entry = this.#rows.get(uuid) ?? await indexEntry(uuid) ?? { uuid, name: data.name, img: data.img, kind: "item", docName: data.docName };
+    data.oldEd = entry.ed && entry.ed !== worldEdition() ? entry.ed : "";
+    if (entry.kind === "journal" && !data.icon) data.icon = KIND_ICON.journal;
     this.#rows.set(uuid, entry);
-    pushRecent(entry);
-    const box = root.querySelector(".fvee-psearch__detail");
+    if (!preview) pushRecent(entry);
     box.innerHTML = await foundry.applications.handlebars.renderTemplate(`${TEMPLATE_PATH}/player-search-detail.hbs`, data);
-    root.querySelector(".fvee-psearch__results").hidden = true;
-    root.querySelector(".fvee-psearch__more")?.setAttribute("hidden", "");   // v0.70.0: «Mostra altri» è solo per la lista
+    empty.hidden = true;
     box.hidden = false;
-    status.textContent = data.name;
-    root.querySelector(".fvee-psearch__body").scrollTop = 0;
-    box.querySelector(".fvee-psearch__name")?.focus();
+    this.detailUuid = uuid;
+    this.#markOpen();
+    if (!preview) { this.#view("read"); this.#wrap.scrollTop = 0; }
+    if (!preview) box.querySelector(".fvee-psearch__name")?.focus({ preventScroll: true });
   }
+  #reading = 0;
 
   /** Tocco su un valore: niente → includi → escludi → niente. */
   static #onFacet(event, target) {
@@ -353,27 +456,48 @@ export class PlayerSearchApp extends FveeApplication {
     const next = { 0: 1, 1: -1, "-1": 0 }[String(g[value] ?? 0)];
     if (next) g[value] = next; else delete g[value];
     this.limit = 60;
-    this.#run().then(() => this.element.querySelector(`[data-action="psFacet"][data-group="${CSS.escape(group)}"][data-value="${CSS.escape(value)}"]`)?.focus());
+    this.#run({ keep: true }).then(() => this.element.querySelector(`[data-action="psFacet"][data-group="${CSS.escape(group)}"][data-value="${CSS.escape(value)}"]`)?.focus());
   }
-  static #onClear() { this.filters = {}; this.cr = { min: null, max: null }; this.limit = 60; this.#run(); }
+  static #onClear() { this.filters = {}; this.cr = { min: null, max: null }; this.limit = 60;
+    // il pulsante si spegne: il cursore passa al campo (o ai filtri aperti), così la tastiera non si perde
+    this.#run({ keep: true }).then(() => this.element?.querySelector(this.filtersOpen ? ".fvee-psearch__sidebody select" : ".fvee-psearch__q")?.focus());
+  }
   static #onFiltersToggle() {
     this.filtersOpen = !this.filtersOpen;
     this.element.querySelector(".fvee-psearch__wrap")?.classList.toggle("is-filters-open", this.filtersOpen);
     this.element.querySelector(".fvee-psearch__filtersbtn")?.setAttribute("aria-expanded", String(this.filtersOpen));
-    if (this.filtersOpen) this.element.querySelector(".fvee-psearch__facets button, .fvee-psearch__facets input")?.focus();
+    if (this.filtersOpen) this.element.querySelector(".fvee-psearch__sidebody select")?.focus();
     else this.element.querySelector(".fvee-psearch__filtersbtn")?.focus();
   }
-  static #onMore() { this.limit += 60; this.#run(); }
+  static #onMore() { this.limit += 60; this.#run({ keep: true }); }
 
   static #onKind(event, target) {
     this.kind = target.dataset.kind;
+    // i filtri di un'altra categoria (es. il livello degli incantesimi) qui nasconderebbero tutto: restano solo quelli che valgono
+    const valid = [...(FACET_GROUPS[this.kind] ?? []), ...FACET_GROUPS.common];
+    this.filters = Object.fromEntries(Object.entries(this.filters).filter(([g]) => valid.includes(g)));
+    if (this.kind !== "monster") this.cr = { min: null, max: null };
     this.comparing = false;
     this.limit = 60;
-    for (const k of this.element.querySelectorAll("[data-kind]")) k.setAttribute("aria-checked", String(k === target));
+    // le schede restano ferme; «Vedi tutti» e i riquadri iniziali scelgono la stessa scheda
+    for (const k of this.element.querySelectorAll(".fvee-psearch__kind")) {
+      const on = k.dataset.kind === this.kind;
+      k.setAttribute("aria-checked", String(on));
+      if (on) k.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    }
+    this.element.querySelector(".fvee-psearch__body").scrollTop = 0;
     this.detailUuid = null;
     this.#run();
   }
-  static #onOpenResult(event, target) { this.detailUuid = target.dataset.uuid; this.#showDetail(target.dataset.uuid); }
+  static #onOpenResult(event, target) { this.#showDetail(target.dataset.uuid); }
+  /** «Regole al volo»: apre subito il riassunto, con la ricerca già scritta. */
+  static async #onRule(event, target) {
+    const title = target.dataset.rule, e = await ruleEntry(title);
+    if (!e) return;
+    this.query = title; this.element.querySelector(".fvee-psearch__q").value = title;
+    await this.#run();
+    this.#showDetail(e.uuid);
+  }
 
   /** Stella sulla riga o nel dettaglio. */
   static async #onFav(event, target) {
@@ -387,6 +511,8 @@ export class PlayerSearchApp extends FveeApplication {
       const i = b.querySelector("i"); if (i) i.className = on ? "fa-solid fa-star" : "fa-regular fa-star";
       const t = b.querySelector("span"); if (t) t.textContent = L(on ? "FVEE.PSearch.FavOn" : "FVEE.PSearch.FavOff");
     }
+    const row = this.element.querySelector(`.fvee-psearch__result[data-uuid="${CSS.escape(uuid)}"]`)?.closest("li");
+    if (row) { row.replaceWith(this.#row(entry)); this.#markOpen(); }
   }
   /** Mette o toglie una voce dal confronto (massimo due: la terza sostituisce la più vecchia). */
   static async #onCompare(event, target) {
@@ -420,14 +546,17 @@ export class PlayerSearchApp extends FveeApplication {
   static async #onClearRecent() { await game.settings.set(MODULE_ID, "searchRecent", []); this.#run(); }
 
   static #onBack() {
-    if (this.comparing) { this.comparing = false; this.#run().then(() => this.element.querySelector(".fvee-psearch__tray button")?.focus()); return; }
+    if (this.comparing) { this.comparing = false; this.detailUuid = null; this.#run().then(() => this.element.querySelector(".fvee-psearch__tray button")?.focus()); return; }
     const last = this.detailUuid;
-    this.detailUuid = null;
-    this.#run().then(() => (this.element.querySelector(`[data-uuid="${CSS.escape(last ?? "")}"]`) ?? this.element.querySelector(".fvee-psearch__q"))?.focus());
+    const focus = () => (this.element.querySelector(`.fvee-psearch__result[data-uuid="${CSS.escape(last ?? "")}"]`) ?? this.element.querySelector(".fvee-psearch__q"))?.focus();
+    if (this.#wrap.dataset.from === "home") { this.detailUuid = null; this.#run().then(focus); return; }
+    this.#view("list");
+    if (this.#narrow) { this.detailUuid = null; this.#markOpen(); }
+    focus();
   }
   static async #onChat(event, target) {
     target.disabled = true;
-    try { await sendToChat(target.dataset.uuid); ui.notifications.info(L("FVEE.PSearch.Sent")); } finally { target.disabled = false; }
+    try { await sendToChat(target.dataset.uuid); ui.notifications.info(L("FVEE.PSearch.Sent")); } finally { target.disabled = false; target.focus?.(); }
   }
   static async #onAdd(event, target) {
     const actor = this.actor, doc = await fromUuid(target.dataset.uuid);
@@ -443,11 +572,10 @@ export class PlayerSearchApp extends FveeApplication {
     });
     if (!ok) return;
     target.disabled = true;
-    try { await addToActor(actor, doc); } finally { target.disabled = false; }
+    try { await addToActor(actor, doc); } finally { target.disabled = false; target.focus?.(); }
   }
   static async #onOpenFull(event, target) {
-    const doc = await fromUuid(target.dataset.uuid);
-    doc?.sheet?.render({ force: true });
+    await openFull(target.dataset.uuid);
   }
 }
 

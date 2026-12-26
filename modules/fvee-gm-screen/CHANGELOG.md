@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Schermo del Master
 
+## 1.0.4 — La ricerca mostra i risultati
+- **Corretto:** la ricerca contava i risultati ma lasciava l'elenco vuoto. Ora si vedono.
+- La ricerca trova i nomi italiani e le singole pagine delle regole; la prima risponde subito con i nomi e si completa da sola.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.0.3 — La scheda non aspetta più
 - I modelli delle finestre sono già dentro il file del modulo: si aprono senza aspettare che Foundry li mandi. Aspetto identico.
 

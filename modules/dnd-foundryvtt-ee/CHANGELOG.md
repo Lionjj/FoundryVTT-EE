@@ -3,6 +3,19 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.93.0 — Ricerca nuova
+- **«Cerca nel manuale» rifatta:** elenco a gruppi a sinistra, lettura a destra, comandi sempre fermi in basso. Sul telefono una cosa alla volta: elenco, poi lettura.
+- **A campo vuoto** non c'è più una finestra spoglia: quattro riquadri per sfogliare, «Regole al volo», preferiti e recenti.
+- **Si cerca in italiano e in inglese:** «palla di fuoco» e «fireball» trovano la stessa voce. I nomi italiani arrivano dal modulo «dnd5e-it-translation», se è installato (anche spento). Ciò che non è tradotto resta in inglese.
+- **Regole:** si cercano tutte le pagine dei manuali, una per una, con il riassunto italiano in cima quando c'è. La categoria «Diari» ora si chiama «Regole».
+- **Errori di battitura** perdonati («pala di fuoco», «firebal»).
+- **Niente doppioni:** una voce del 2014 si nasconde solo se la stessa esiste nel 2024. Per vederle c'è il filtro «Edizione».
+- Tastiera: frecce nell'elenco, Invio apre, Esc torna indietro. Regge l'ingrandimento fino al 250%, anche sul telefono.
+- Con la rete lenta i nomi si trovano subito e il resto si completa da solo.
+- **Schermo del Master, corretto:** la ricerca contava i risultati ma lasciava l'elenco vuoto. Ora si vedono.
+- La ricerca trova i nomi italiani e le singole pagine delle regole; la prima risponde subito con i nomi e si completa da sola.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 0.92.0 — La scheda non aspetta più
 - **Telefono:** la scheda non aspetta più i suoi modelli da Foundry. Su un iPhone vero ci restavano circa 20 secondi, in coda con i dati che D&D scarica all'avvio.
 - I modelli delle finestre sono già dentro il file del modulo: si aprono senza aspettare che Foundry li mandi. Aspetto identico.

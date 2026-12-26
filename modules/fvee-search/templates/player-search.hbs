@@ -1,40 +1,58 @@
-{{!-- v0.68.0 Ricerca dei giocatori: campo grande, categorie, filtri a lato (telefono: pannello), risultati o dettaglio --}}
-<div class="fvee-psearch__wrap {{#if filtersOpen}}is-filters-open{{/if}}">
+{{!-- v0.93.0 «Cerca nel manuale»: campo, schede, elenco a sinistra e lettura a destra (stretta: due schermate); campo vuoto = pagina iniziale --}}
+<div class="fvee-psearch__wrap {{#if filtersOpen}}is-filters-open{{/if}}" data-view="home">
   <div class="fvee-psearch__top">
-    <label class="fvee-visually-hidden" for="fvee-psearch-q">{{localize "FVEE.GM.SearchPlaceholder"}}</label>
     <div class="fvee-psearch__field">
-      <i class="fa-solid fa-magnifying-glass" inert></i>
-      <input type="search" id="fvee-psearch-q" class="fvee-psearch__q" value="{{query}}" placeholder="{{localize "FVEE.PSearch.Placeholder"}}" autocomplete="off" aria-describedby="fvee-psearch-hint">
+      <label class="fvee-visually-hidden" for="fvee-psearch-q">{{localize "FVEE.PSearch.Title"}}</label>
+      <span class="fvee-psearch__box"><i class="fa-solid fa-magnifying-glass" inert></i>
+        <input type="search" id="fvee-psearch-q" class="fvee-psearch__q" value="{{query}}" placeholder="{{localize "FVEE.PSearch.Placeholder"}}" autocomplete="off" enterkeyhint="search" aria-describedby="fvee-psearch-hint"></span>
+      <span id="fvee-psearch-hint" class="fvee-visually-hidden">{{localize "FVEE.PSearch.RowHint"}}</span>
+      <button type="button" class="fvee-btn fvee-psearch__filtersbtn" data-action="psFilters" aria-controls="fvee-psearch-facets" aria-expanded="{{#if filtersOpen}}true{{else}}false{{/if}}" aria-label="{{localize "FVEE.PSearch.Filters"}}">
+        <i class="fa-solid fa-sliders" inert></i> <span>{{localize "FVEE.PSearch.Filters"}}</span><b class="fvee-psearch__fcount" hidden></b></button>
     </div>
-    <p id="fvee-psearch-hint" class="fvee-hint">{{hint}}</p>
     <div class="fvee-psearch__kinds" role="radiogroup" aria-label="{{localize "FVEE.GM.Kinds"}}">
       {{#each kinds}}<button type="button" class="fvee-psearch__kind" role="radio" data-action="psKind" data-kind="{{id}}" aria-checked="{{#if active}}true{{else}}false{{/if}}">{{label}}</button>{{/each}}
     </div>
-    <div class="fvee-psearch__tools">
-      <button type="button" class="fvee-btn fvee-psearch__filtersbtn" data-action="psFilters" aria-controls="fvee-psearch-facets" aria-expanded="{{#if filtersOpen}}true{{else}}false{{/if}}">
-        <i class="fa-solid fa-filter" inert></i> <span>{{localize "FVEE.PSearch.Filters"}}</span></button>
-      <button type="button" class="fvee-btn fvee-psearch__clear" data-action="psClear" hidden><i class="fa-solid fa-filter-circle-xmark" inert></i> {{localize "FVEE.PSearch.Clear"}}</button>
-      <label class="fvee-psearch__sort"><span>{{localize "FVEE.PSearch.SortBy"}}</span>
-        <select data-sort>{{#each sorts}}<option value="{{id}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  </div>
+  <div class="fvee-psearch__stage">
+  <div class="fvee-psearch__home">
+    <div class="fvee-psearch__tiles" role="group" aria-label="{{localize "FVEE.PSearch.Browse"}}">
+      {{#each tiles}}<button type="button" class="fvee-psearch__tile is-{{id}}" data-action="psKind" data-kind="{{id}}"><i class="{{icon}}" inert></i><strong>{{label}}</strong><small>{{hint}}</small></button>{{/each}}
     </div>
+    {{#if rules.length}}
+    <h3>{{localize "FVEE.PSearch.QuickRules"}}</h3>
+    <div class="fvee-psearch__chips">{{#each rules}}<button type="button" class="fvee-btn" data-action="psRule" data-rule="{{this}}">{{this}}</button>{{/each}}</div>
+    {{/if}}
+    <div class="fvee-psearch__mine"></div>
   </div>
   <div class="fvee-psearch__main">
-    <aside class="fvee-psearch__side" id="fvee-psearch-facets" aria-label="{{localize "FVEE.PSearch.Filters"}}">
-      <p class="fvee-hint fvee-psearch__how">{{localize "FVEE.PSearch.HowFilters"}}</p>
-      <div class="fvee-psearch__facets"></div>
-      <button type="button" class="fvee-btn fvee-btn--primary fvee-psearch__done" data-action="psFilters">{{localize "FVEE.PSearch.Filters"}}</button>
-    </aside>
-    <div class="fvee-psearch__body">
+    <section class="fvee-psearch__list" aria-label="{{localize "FVEE.PSearch.ListLabel"}}">
+      <p class="fvee-psearch__status" role="status" aria-live="polite"></p>
+      <div class="fvee-psearch__body">
+        <div class="fvee-psearch__results"></div>
+        <button type="button" class="fvee-btn fvee-psearch__more" data-action="psMore" hidden>{{localize "FVEE.PSearch.More"}}</button>
+      </div>
       <div class="fvee-psearch__tray" role="region" aria-label="{{localize "FVEE.PSearch.CompareTray"}}" hidden>
-        <i class="fa-solid fa-code-compare" inert></i>
         <span class="fvee-psearch__traynames"></span>
         <button type="button" class="fvee-btn fvee-btn--primary" data-action="psCompareShow" disabled>{{localize "FVEE.PSearch.CompareGo"}}</button>
-        <button type="button" class="fvee-btn" data-action="psCompareClear">{{localize "FVEE.PSearch.CompareClear"}}</button>
+        <button type="button" class="fvee-btn fvee-psearch__x" data-action="psCompareClear" aria-label="{{localize "FVEE.PSearch.CompareClear"}}" data-tooltip><i class="fa-solid fa-xmark" inert></i></button>
       </div>
-      <p class="fvee-psearch__status" role="status" aria-live="polite">{{localize "FVEE.GM.SearchHint"}}</p>
-      <ul class="fvee-psearch__results"></ul>
-      <button type="button" class="fvee-btn fvee-psearch__more" data-action="psMore" hidden>{{localize "FVEE.PSearch.More"}}</button>
+    </section>
+    <section class="fvee-psearch__read" aria-label="{{localize "FVEE.PSearch.ReadLabel"}}">
+      <div class="fvee-psearch__empty"><i class="fa-solid fa-book-open" inert></i><p>{{localize "FVEE.PSearch.ReadHint"}}</p></div>
       <div class="fvee-psearch__detail" hidden></div>
+    </section>
+  </div>
+  <aside class="fvee-psearch__side" id="fvee-psearch-facets" aria-label="{{localize "FVEE.PSearch.Filters"}}">
+    <header class="fvee-psearch__sidehead"><h3>{{localize "FVEE.PSearch.Filters"}}</h3>
+      <button type="button" class="fvee-btn fvee-psearch__clear" data-action="psClear" disabled>{{localize "FVEE.PSearch.Clear"}}</button>
+      <button type="button" class="fvee-btn fvee-psearch__x" data-action="psFilters" aria-label="{{localize "FVEE.PSearch.FiltersClose"}}"><i class="fa-solid fa-xmark" inert></i></button></header>
+    <div class="fvee-psearch__sidebody">
+      <label class="fvee-psearch__sort"><span>{{localize "FVEE.PSearch.SortBy"}}</span>
+        <select data-sort>{{#each sorts}}<option value="{{id}}" {{#if active}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      <p class="fvee-hint fvee-psearch__how">{{localize "FVEE.PSearch.HowFilters"}}</p>
+      <div class="fvee-psearch__facets"></div>
     </div>
+    <button type="button" class="fvee-btn fvee-btn--primary fvee-psearch__done" data-action="psFilters">{{localize "FVEE.PSearch.Filters"}}</button>
+  </aside>
   </div>
 </div>

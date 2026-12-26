@@ -14,7 +14,7 @@ import { getPartyActors, getPartyMember } from "../../../fvee-core/scripts/compa
 import { partySummary } from "./gm-party.js";
 import { getPrefs, patchPrefs, pushRecent } from "./gm-prefs.js";
 import { wireRules, renderSearchStart, renderSecretHistory } from "./gm-general.js";
-import { RULES_IT } from "../data/rules-it.js";
+import { RULES_IT } from "../../../fvee-core/scripts/data/rules-it.js";
 import { SEARCH_KINDS, search, describe, sendToChat, searchIndex } from "../../../fvee-core/scripts/apps/gm-search.js";
 import { DC_TABLE, NAME_STYLES, TREASURE_TIERS, rollChoices, secretGroupRoll, randomNames, rollTreasure } from "./gm-tools.js";
 import { ALL_SIDES, ApplicationV2, COLUMNS, HandlebarsApplicationMixin, L, MODES, RULES, TP, hideRuler, modesNow, norm, secretHistory, sidesNow } from "./screen/shared.js";
@@ -339,7 +339,7 @@ const COL_ICONS = {
  */
 const DRAG_TYPE = { monster: "Actor", spell: "Item", item: "Item", feature: "Item", journal: "JournalEntry" };
 export function makeDraggable(el, r, app) {
-  const type = DRAG_TYPE[r.kind];
+  const type = r.kind === "journal" ? r.docName : DRAG_TYPE[r.kind];   // v0.93.0: anche singole pagine; i nostri riassunti non si trascinano
   if (!type) return;
   el.draggable = true;
   el.dataset.tooltip = L(r.kind === "monster" ? "FVEE.GM.DragMonster" : "FVEE.GM.DragOther");

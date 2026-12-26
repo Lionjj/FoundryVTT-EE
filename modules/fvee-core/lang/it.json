@@ -709,7 +709,7 @@
         "monster": "Mostri",
         "item": "Oggetti",
         "feature": "Privilegi",
-        "journal": "Diari"
+        "journal": "Regole"
       },
       "SecretRoll": "Tiro segreto del gruppo",
       "RollWhat": "Cosa tirare",
@@ -1399,8 +1399,7 @@
     "PSearch": {
       "Title": "Cerca nel manuale",
       "Button": "Cerca incantesimi, oggetti, regole…",
-      "Placeholder": "Scrivi un nome (es. palla di fuoco)",
-      "Hint": "Puoi cercare: {what}. Lo decide il Master per questo mondo.",
+      "Placeholder": "Cosa cerchi?",
       "Off": "La ricerca è spenta: accendila in Impostazioni rapide, oppure il Master non permette nessuna categoria.",
       "Sent": "Mostrato in chat.",
       "AddTo": "Aggiungi a {name}",
@@ -1412,7 +1411,6 @@
       "Clear": "Togli i filtri",
       "HowFilters": "Tocca un valore per includerlo (✓), di nuovo per escluderlo (✕), di nuovo per toglierlo.",
       "NoFilters": "Scegli una categoria o cerca qualcosa per vedere i filtri.",
-      "StartHint": "Scrivi un nome o una parola della descrizione, oppure scegli una categoria per sfogliare con i filtri. Puoi trascinare un risultato sulla scheda.",
       "FoundOf": "{n} di {total} risultati",
       "ShowN": "Mostra {n} risultati",
       "More": "Mostra altri",
@@ -1440,7 +1438,9 @@
         "size": "Taglia",
         "habitat": "Habitat",
         "cr": "Grado di sfida",
-        "book": "Fonte"
+        "book": "Fonte",
+        "jtype": "Tipo di pagina",
+        "ed": "Edizione"
       },
       "SortBy": "Ordina per",
       "Sort": {
@@ -1480,6 +1480,166 @@
         "Save": "Salva",
         "Saved": "Compendi della ricerca salvati.",
         "HiddenByFoundry": "Già nascosto ai giocatori dai permessi di Foundry"
+      },
+      "Results": "Risultati",
+      "ReadHint": "Scegli una voce dall’elenco per leggerla qui.",
+      "More3": "Altre azioni",
+      "ReadLabel": "Lettura",
+      "ListLabel": "Risultati della ricerca",
+      "SeeAll": "Vedi tutti ({n})",
+      "SumTitle": "In breve",
+      "FullRule": "Regola completa",
+      "English": "Testo originale in inglese",
+      "QuickRules": "Regole al volo",
+      "Browse": "Sfoglia",
+      "Partial": "Per ora solo i nomi: il resto sta arrivando…",
+      "Edition": "Regole {ed}",
+      "Close": "Chiudi",
+      "FiltersClose": "Chiudi i filtri",
+      "RowHint": "Frecce per scorrere, Invio per aprire, Esc per tornare.",
+      "Tile": {
+        "spell": "Per livello, scuola e classe",
+        "item": "Armi, armature, magici",
+        "feature": "Classi, specie e talenti",
+        "journal": "Condizioni, azioni, riposi",
+        "monster": "Per grado di sfida e tipo"
+      },
+      "V": {
+        "type": {
+          "spell": "Incantesimo",
+          "weapon": "Arma",
+          "equipment": "Equipaggiamento",
+          "consumable": "Consumabile",
+          "tool": "Strumento",
+          "container": "Contenitore",
+          "loot": "Oggetto comune",
+          "feat": "Privilegio",
+          "class": "Classe",
+          "subclass": "Sottoclasse",
+          "background": "Background",
+          "race": "Specie"
+        },
+        "school": {
+          "abj": "Abiurazione",
+          "con": "Evocazione",
+          "div": "Divinazione",
+          "enc": "Ammaliamento",
+          "evo": "Invocazione",
+          "ill": "Illusione",
+          "nec": "Necromanzia",
+          "trs": "Trasmutazione"
+        },
+        "act": {
+          "action": "Azione",
+          "bonus": "Azione bonus",
+          "reaction": "Reazione",
+          "minute": "Minuti",
+          "hour": "Ore",
+          "day": "Giorni",
+          "special": "Speciale",
+          "none": "Nessuno"
+        },
+        "tags": {
+          "concentration": "Concentrazione",
+          "ritual": "Rituale"
+        },
+        "rarity": {
+          "common": "Comune",
+          "uncommon": "Non comune",
+          "rare": "Raro",
+          "veryRare": "Molto raro",
+          "legendary": "Leggendario",
+          "artifact": "Artefatto"
+        },
+        "attune": {
+          "required": "Richiede sintonia",
+          "optional": "Sintonia facoltativa"
+        },
+        "mastery": {
+          "cleave": "Fendente",
+          "graze": "Graffio",
+          "nick": "Colpo rapido",
+          "push": "Spinta",
+          "sap": "Fiaccare",
+          "slow": "Rallentare",
+          "topple": "Atterrare",
+          "vex": "Tormentare"
+        },
+        "sub": {
+          "simpleM": "Arma semplice da mischia",
+          "simpleR": "Arma semplice a distanza",
+          "martialM": "Arma da guerra da mischia",
+          "martialR": "Arma da guerra a distanza",
+          "natural": "Arma naturale",
+          "improv": "Arma improvvisata",
+          "siege": "Arma d’assedio",
+          "light": "Armatura leggera",
+          "medium": "Armatura media",
+          "heavy": "Armatura pesante",
+          "shield": "Scudo",
+          "clothing": "Vestiario",
+          "trinket": "Ninnolo",
+          "ring": "Anello",
+          "rod": "Verga",
+          "wand": "Bacchetta",
+          "wondrous": "Oggetto meraviglioso",
+          "vehicle": "Veicolo",
+          "potion": "Pozione",
+          "poison": "Veleno",
+          "scroll": "Pergamena",
+          "food": "Cibo",
+          "ammo": "Munizioni",
+          "gem": "Gemma",
+          "art": "Oggetto d’arte",
+          "gear": "Equipaggiamento",
+          "material": "Materiale",
+          "junk": "Cianfrusaglia",
+          "treasure": "Tesoro",
+          "tradegood": "Merce",
+          "music": "Strumento musicale",
+          "game": "Gioco"
+        },
+        "fsub": {
+          "class": "Privilegio di classe",
+          "race": "Tratto della specie",
+          "background": "Background",
+          "feat": "Talento",
+          "monster": "Capacità di mostro",
+          "supernaturalGift": "Dono soprannaturale",
+          "enchantment": "Incantamento",
+          "vehicle": "Veicolo"
+        },
+        "ctype": {
+          "aberration": "Aberrazione",
+          "beast": "Bestia",
+          "celestial": "Celestiale",
+          "construct": "Costrutto",
+          "dragon": "Drago",
+          "elemental": "Elementale",
+          "fey": "Folletto",
+          "fiend": "Immondo",
+          "giant": "Gigante",
+          "humanoid": "Umanoide",
+          "monstrosity": "Mostruosità",
+          "ooze": "Melma",
+          "plant": "Vegetale",
+          "undead": "Non morto"
+        },
+        "size": {
+          "tiny": "Minuscola",
+          "sm": "Piccola",
+          "med": "Media",
+          "lg": "Grande",
+          "huge": "Enorme",
+          "grg": "Mastodontica"
+        },
+        "jtype": {
+          "rule": "Glossario",
+          "text": "Capitolo o pagina",
+          "class": "Classe",
+          "subclass": "Sottoclasse",
+          "spells": "Lista di incantesimi"
+        }
       }
     },
     "Tracker": {

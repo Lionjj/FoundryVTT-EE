@@ -7,8 +7,8 @@ import { getPartyActors, getPartyMember } from "../../../../fvee-core/scripts/co
 import { partySummary } from "../gm-party.js";
 import { getPrefs, patchPrefs, pushRecent } from "../gm-prefs.js";
 import { wireRules, renderSearchStart, renderSecretHistory } from "../gm-general.js";
-import { RULES_IT } from "../../data/rules-it.js";
-import { SEARCH_KINDS, search, describe, sendToChat, searchIndex } from "../../../../fvee-core/scripts/apps/gm-search.js";
+import { RULES_IT } from "../../../../fvee-core/scripts/data/rules-it.js";
+import { SEARCH_KINDS, search, describe, sendToChat, searchIndex, openFull } from "../../../../fvee-core/scripts/apps/gm-search.js";
 import { DC_TABLE, NAME_STYLES, TREASURE_TIERS, rollChoices, secretGroupRoll, randomNames, rollTreasure } from "../gm-tools.js";
 import { ALL_SIDES, ApplicationV2, COLUMNS, HandlebarsApplicationMixin, L, MODES, RULES, TP, hideRuler, modesNow, norm, secretHistory, sidesNow } from "./shared.js";
 import { onCombatTable, onHide, onOpenActor, onPartyExh, onPartyInsp, onPartyMore, onPartyRest, onScreenMode, onSelectCol, onSideCol, onToggleHeight } from "./actions.js";
@@ -24,7 +24,7 @@ export function wireSearch() {
   const input = col?.querySelector(".fvee-gm-search-q");
   if (!input) return;
   const status = col.querySelector(".fvee-gm-search-status");
-  const list = col.querySelector(".fvee-gm-results");
+  const list = col.querySelector(".fvee-gm-col__body > .fvee-gm-results");   // non quello (nascosto) dei mostri della scena, che viene prima
   const detail = col.querySelector(".fvee-gm-detail");
   const start = col.querySelector(".fvee-gm-search-start");
   let lastTrigger = null;
@@ -32,6 +32,7 @@ export function wireSearch() {
   const renderStart = () => renderSearchStart(start);
   renderStart();
 
+  let waiting = false;
   const run = async () => {
     const q = input.value.trim();
     detail.hidden = true;
@@ -40,9 +41,23 @@ export function wireSearch() {
     start.hidden = !!q;
     if (!q) { status.textContent = ""; renderStart(); return; }   // v0.77.0: il segnaposto del campo lo dice già
     status.textContent = L("FVEE.GM.Searching");
-    const results = await search(q, this.searchKind);
+    const results = await search(q, this.searchKind, 40, { quick: true });   // alla prima ricerca bastano i nomi: il resto arriva da solo
     if (input.value.trim() !== q) return; // nel frattempo l'utente ha scritto altro
     status.textContent = results.length ? game.i18n.format("FVEE.GM.Found", { n: results.length }) : L("FVEE.GM.NoMatch");
+    if (results.partial) {
+      status.textContent += ` ${L("FVEE.PSearch.Partial")}`;
+      if (!waiting) {
+        waiting = true;
+        Hooks.once("fveeSearchReady", async () => {
+          waiting = false;
+          if (!input.isConnected || !detail.hidden) return;   // sta leggendo una voce: non si tocca nulla
+          const at = list.contains(document.activeElement) ? document.activeElement.dataset.uuid : null;
+          await run();
+          if (at) list.querySelector(`[data-uuid="${CSS.escape(at)}"]`)?.focus();
+        });
+      }
+    }
+    list.replaceChildren();
     for (const r of results) {
       const li = document.createElement("li");
       const b = document.createElement("button");
@@ -118,7 +133,7 @@ export function wireSearch() {
       act.disabled = false;
       ui.notifications.info(L("FVEE.GM.Sent"));
     } else if (what === "open") {
-      (await fromUuid(act.dataset.uuid))?.sheet?.render(true);
+      await openFull(act.dataset.uuid);
     }
   });
 }

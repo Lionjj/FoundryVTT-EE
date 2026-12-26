@@ -10,7 +10,7 @@
 </header>
 <div class="fvee-gm-detail__actions">
   <button type="button" data-gm-search="chat" data-uuid="{{uuid}}"><i class="fa-solid fa-comment" inert></i> {{localize "FVEE.GM.SendChat"}}</button>
-  <button type="button" data-gm-search="open" data-uuid="{{uuid}}"><i class="fa-solid fa-up-right-from-square" inert></i> {{localize "FVEE.GM.OpenFull"}}</button>
+  {{#if documentName}}<button type="button" data-gm-search="open" data-uuid="{{uuid}}"><i class="fa-solid fa-up-right-from-square" inert></i> {{localize "FVEE.GM.OpenFull"}}</button>{{/if}}
 </div>
 {{#if abilities.length}}
 <ul class="fvee-gm-abil">
@@ -29,4 +29,5 @@
   {{/each}}
 </div>
 {{/if}}
+{{#if summary}}<div class="fvee-gm-detail__text">{{{summary}}}</div>{{/if}}
 {{#if description}}<div class="fvee-gm-detail__text">{{{description}}}</div>{{/if}}

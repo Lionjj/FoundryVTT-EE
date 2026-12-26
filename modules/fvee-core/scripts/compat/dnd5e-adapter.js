@@ -640,8 +640,10 @@ export async function describeItem(item, actor = item.actor ?? null) {
   fact("fa-solid fa-ruler", "FVEE.Detail.Range", lab.range);
   fact("fa-solid fa-bullseye", "FVEE.Detail.Target", lab.target);
   fact("fa-solid fa-clock", "FVEE.Detail.Duration", lab.concentrationDuration || lab.duration);
-  fact("fa-solid fa-crosshairs", "FVEE.Sheet.ToHit", lab.toHit);
-  fact("fa-solid fa-shield-halved", "FVEE.Sheet.Save", lab.save);
+  fact("fa-solid fa-crosshairs", "FVEE.Sheet.ToHit", actor ? lab.toHit : "");   // senza personaggio sarebbe sempre «+0»
+  // v0.93.0: senza un personaggio la CD non ha senso (veniva «DC 8»): solo la caratteristica del tiro salvezza
+  const saves = actor ? [] : [...(first?.save?.ability ?? [])];
+  fact("fa-solid fa-shield-halved", "FVEE.Sheet.Save", saves.length ? saves.map(abilityLabel).join(" / ") : lab.save);
   fact("fa-solid fa-burst", "FVEE.Sheet.Damage", first ? damageText(first) : "");
   const uses = usesOf(item, null) ?? (first ? usesOf(item, first) : null);
   if (uses) fact("fa-solid fa-battery-half", "FVEE.Sheet.UsesLeft", `${uses.value} / ${uses.max}`);
@@ -802,4 +804,15 @@ export async function describeJournal(entry) {
   const parts = [];
   for (const p of pages) parts.push(`<h4>${foundry.utils.escapeHTML(p.name)}</h4>${await enrich(p.text?.content ?? "", null)}`);
   return { uuid: entry.uuid, name: entry.name, img: "icons/svg/book.svg", subtitle: L("DOCUMENT.JournalEntry"), facts: [], description: parts.join("") };
+}
+
+/** v0.93.0 — Testo di una pagina: testo semplice, regola, classe, oppure elenco di incantesimi. */
+export function pageHtml(p) {
+  const list = p.type === "spells" ? [...(p.system?.spells ?? [])].map(u => `<li>@UUID[${u}]</li>`).join("") : "";
+  return [p.text?.content || p.system?.description?.value || "", list && `<ul>${list}</ul>`].filter(Boolean).join("");
+}
+/** v0.93.0 — Riassunto di una sola pagina di diario; null se chi legge non può vederla. */
+export async function describePage(p) {
+  if (!game.user.isGM && !(p.testUserPermission?.(game.user, "OBSERVER") ?? true)) return null;
+  return { uuid: p.uuid, name: p.name, img: p.type === "image" ? "" : "icons/svg/book.svg", subtitle: p.parent?.name === p.name ? "" : p.parent?.name ?? "", facts: [], description: await enrich(pageHtml(p), p) };
 }

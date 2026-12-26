@@ -709,7 +709,7 @@
         "monster": "Monsters",
         "item": "Items",
         "feature": "Features",
-        "journal": "Journals"
+        "journal": "Rules"
       },
       "SecretRoll": "Secret party roll",
       "RollWhat": "What to roll",
@@ -1361,8 +1361,7 @@
     "PSearch": {
       "Title": "Search the rules",
       "Button": "Search spells, items, rules…",
-      "Placeholder": "Type a name (e.g. fireball)",
-      "Hint": "You can search: {what}. The GM decides for this world.",
+      "Placeholder": "What are you looking for?",
       "Off": "Search is off: turn it on in Quick settings, or the GM allows no category.",
       "Sent": "Shown in chat.",
       "AddTo": "Add to {name}",
@@ -1374,7 +1373,6 @@
       "Clear": "Clear filters",
       "HowFilters": "Tap a value to include it (✓), again to exclude it (✕), again to remove it.",
       "NoFilters": "Pick a category or search for something to see the filters.",
-      "StartHint": "Type a name or a word from the description, or pick a category to browse with filters. You can drag a result onto the sheet.",
       "FoundOf": "{n} of {total} results",
       "ShowN": "Show {n} results",
       "More": "Show more",
@@ -1402,7 +1400,9 @@
         "size": "Size",
         "habitat": "Habitat",
         "cr": "Challenge rating",
-        "book": "Source"
+        "book": "Source",
+        "jtype": "Page type",
+        "ed": "Edition"
       },
       "SortBy": "Sort by",
       "Sort": {
@@ -1442,6 +1442,38 @@
         "Save": "Save",
         "Saved": "Search compendiums saved.",
         "HiddenByFoundry": "Already hidden from players by Foundry permissions"
+      },
+      "Results": "Results",
+      "ReadHint": "Pick an entry from the list to read it here.",
+      "More3": "More actions",
+      "ReadLabel": "Reading",
+      "ListLabel": "Search results",
+      "SeeAll": "See all ({n})",
+      "SumTitle": "In short",
+      "FullRule": "Full rule",
+      "English": "Original English text",
+      "QuickRules": "Quick rules",
+      "Browse": "Browse",
+      "Partial": "Names only for now: the rest is on its way…",
+      "Edition": "{ed} rules",
+      "Close": "Close",
+      "FiltersClose": "Close filters",
+      "RowHint": "Arrows to move, Enter to open, Esc to go back.",
+      "Tile": {
+        "spell": "By level, school and class",
+        "item": "Weapons, armour, magic",
+        "feature": "Classes, species and feats",
+        "journal": "Conditions, actions, rests",
+        "monster": "By challenge rating and type"
+      },
+      "V": {
+        "jtype": {
+          "rule": "Glossary",
+          "text": "Chapter or page",
+          "class": "Class",
+          "subclass": "Subclass",
+          "spells": "Spell list"
+        }
       }
     },
     "Tracker": {

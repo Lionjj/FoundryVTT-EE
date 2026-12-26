@@ -2,7 +2,9 @@
 
 Ricerca veloce per i giocatori: lente nella scheda e nel menu a sinistra. · *Quick search for players.*
 
-- Incantesimi, oggetti, privilegi, voci del diario e, se il Master lo permette, mostri.
+- Incantesimi, oggetti, privilegi, pagine delle regole e, se il Master lo permette, mostri.
+- Nomi in italiano e in inglese (i nomi italiani arrivano dal modulo «dnd5e-it-translation», se è installato, anche spento).
+- Elenco a gruppi e lettura affiancati; a campo vuoto riquadri per sfogliare e «Regole al volo».
 - Filtri, preferiti, recenti, confronto di due voci, «Aggiungi al personaggio», trascinamento sulla scheda o sulla mappa.
 - Il Master sceglie per il mondo le categorie e i compendi usati.
 

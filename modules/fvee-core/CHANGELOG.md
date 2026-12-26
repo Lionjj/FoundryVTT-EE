@@ -1,5 +1,11 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.5.0 — Ricerca nuova
+- Motore di ricerca nuovo: nomi italiani e inglesi, singole pagine delle regole con i nostri riassunti, errori di battitura, doppioni 2014 nascosti, prima risposta immediata con i soli nomi.
+- I nomi italiani si leggono dal modulo «dnd5e-it-translation», se è installato (anche spento), solo alla prima ricerca. Nessun suo file è copiato qui.
+- Senza personaggio non si mostrano più valori senza senso («DC 8», «+0»).
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.4.0 — La scheda non aspetta più
 - **Telefono:** la scheda non aspetta più i suoi modelli da Foundry. Su un iPhone vero ci restavano circa 20 secondi, in coda con i dati che D&D scarica all'avvio.
 - I modelli delle finestre sono già dentro il file del modulo: si aprono senza aspettare che Foundry li mandi. Aspetto identico.

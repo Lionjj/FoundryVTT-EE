@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.1.4 — Allineamento
+- Rigenerata con il Core 1.5.0: nessun cambiamento.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.1.3 — La scheda non aspetta più
 - **Telefono:** la scheda non aspetta più i suoi modelli da Foundry. Su un iPhone vero ci restavano circa 20 secondi, in coda con i dati che D&D scarica all'avvio.
 - I modelli delle finestre sono già dentro il file del modulo: si aprono senza aspettare che Foundry li mandi. Aspetto identico.
