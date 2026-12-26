@@ -31,7 +31,8 @@ export class QuickSettingsApp extends FveeApplication {
     },
     actions: {
       resetDefaults: QuickSettingsApp.#onReset,
-      seedLab: QuickSettingsApp.#onSeedLab
+      seedLab: QuickSettingsApp.#onSeedLab,
+      findSlow: QuickSettingsApp.#onFindSlow
     }
   };
 
@@ -151,6 +152,20 @@ export class QuickSettingsApp extends FveeApplication {
     await resetPreferences();
     ui.notifications.info(game.i18n.localize("FVEE.Prefs.ResetDone"));
     this.render();
+  }
+
+  /** v0.91.1: prova sul telefono, un risultato per riga; il pulsante resta al suo posto. */
+  static async #onFindSlow(event, target) {
+    const list = this.element.querySelector(".fvee-boot__found");
+    if (!list || target.disabled) return;
+    target.disabled = true;
+    list.replaceChildren();
+    const line = (label, value) => {
+      const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+      row.className = "fvee-boot__row"; dt.textContent = label; dd.textContent = value; row.append(dt, dd); list.append(row);
+    };
+    try { await BootTimes.findSlow(CompactMode.sheetApp, line); line(game.i18n.localize("FVEE.Boot.Done"), ""); }
+    finally { target.disabled = false; this.bringToFront(); }   // la scheda rifatta passa davanti: i risultati tornano in vista
   }
 
   static async #onSeedLab() {

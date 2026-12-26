@@ -1,5 +1,8 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.3.1 — «Cerca il punto lento»
+- **Telefono, «Tempi di avvio»:** l'apertura della scheda è divisa in passi e il pulsante «Cerca il punto lento» prova sul telefono che cosa la rallenta. Parte solo se lo tocchi; non salva e non invia niente.
+
 ## 1.3.0 — Avvio più rapido e «Tempi di avvio»
 - Avvio più rapido, soprattutto con rete lenta: ogni modulo della raccolta si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
 - **Telefono, «Tempi di avvio»** in «Le mie preferenze»: quanto dura ogni fase dal login alla scheda. Resta sul dispositivo, non salva e non invia niente.

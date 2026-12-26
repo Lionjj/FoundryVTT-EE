@@ -40,7 +40,7 @@
   },
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-search.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.91.0/fvee-search.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.91.1/fvee-search.zip",
   "license": "LICENSE",
   "styles": ["dist/main.css"]
 }

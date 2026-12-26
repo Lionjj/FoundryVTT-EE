@@ -544,6 +544,28 @@
       "Screen": "Schermo",
       "Version": "Versione caricata",
       "Unknown": "non misurabile qui",
+      "StepsTitle": "Dentro «Apertura della scheda»",
+      "Step": {
+        "Wait": "Attesa prima di iniziare",
+        "Data": "Calcoli",
+        "Build": "Costruzione",
+        "Finish": "Completamento",
+        "Paint": "Disegno sullo schermo"
+      },
+      "Find": "Cerca il punto lento",
+      "FindHint": "Dura fino a un minuto e mezzo: la scheda sparisce e riappare più volte. Ogni riga dice calcolo + disegno senza una cosa.",
+      "Try": {
+        "normal": "Normale",
+        "hidden": "Senza pannelli nascosti",
+        "shadows": "Senza ombre",
+        "effects": "Senza effetti e sfondi",
+        "fonts": "Con caratteri di sistema",
+        "autosize": "Senza testo automatico",
+        "containers": "Senza misure a riquadri",
+        "rebuild": "Scheda rifatta da capo"
+      },
+      "Stopped": "Fermata: tempo massimo raggiunto",
+      "Done": "Prova finita: fai una foto",
       "Hidden": "Durante l'avvio la pagina è finita in secondo piano: i tempi non sono affidabili. Ricarica e riprova.",
       "Hint": "Se l'avvio è lento, fai una foto di questo riquadro. I dati restano su questo telefono e si azzerano a ogni ricarica."
     },

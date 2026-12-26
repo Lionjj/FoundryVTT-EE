@@ -212,6 +212,9 @@ export const CompactMode = {
     return active && !!actorUuid && app?.actor?.uuid === actorUuid;
   },
 
+  /** v0.91.1: la scheda a tutto schermo, se c'è (per «Cerca il punto lento»). */
+  get sheetApp() { return [...foundry.applications.instances.values()].find(a => a.rendered && this.isSheetFullscreen(a)) ?? null; },
+
   /** Vero mentre il telefono si avvia direttamente sulla scheda (gli altri moduli possono preparare in anticipo ciò che serve). */
   get starting() { return starting; },
 
@@ -252,6 +255,7 @@ export const CompactMode = {
       if (typeof app.syncFullscreen === "function") app.syncFullscreen();
     }
     if (next) {
+      BootTimes.step("ask");
       const app = await callApi("openSheet", actor);   // dal modulo «fvee-sheet», se è attivo
       app?.syncFullscreen?.();
       arm();       // schermo intero al primo tocco

@@ -554,4 +554,6 @@ body.fvee-compact .application.dialog .form-footer button { min-height: 2.75rem;
 .fvee-boot__row dd { font-weight: 700; margin-inline-start: auto; text-align: end; }
 .fvee-boot__row.is-worst { padding: 0.25rem 0.5rem; margin-inline: -0.5rem; border: 2px solid currentColor; border-radius: 0.5rem; } /* la fase più lunga: riquadro, non solo colore */
 .fvee-boot__row.is-worst dt { font-weight: 700; }
+.fvee-app .fvee-boot > .fvee-btn { flex: 0 0 auto; height: auto; align-self: stretch; }
+.fvee-boot__sub { margin: 0; font-weight: 700; }
 .fvee-boot__ua { overflow-wrap: anywhere; }

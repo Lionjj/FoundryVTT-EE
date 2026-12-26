@@ -2,7 +2,7 @@
   "id": "fvee-core",
   "title": "D&D FoundryVTT-EE · Core",
   "description": "Base della raccolta FoundryVTT-EE: accessibilità per giocatore (ingrandimento fino al 250%, alto contrasto, font leggibile), temi di classe, risparmio batteria, «Le mie preferenze». / Base of the FoundryVTT-EE collection: per-player accessibility, class themes, battery saver, preferences.",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14.360",
@@ -52,6 +52,6 @@
   ],
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.91.0/fvee-core.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.91.1/fvee-core.zip",
   "license": "LICENSE"
 }

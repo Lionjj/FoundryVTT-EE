@@ -248,6 +248,17 @@
       <div class="fvee-boot__row{{#if worst}} is-worst{{/if}}"><dt>{{label}}{{#if worst}}<span class="fvee-visually-hidden"> ({{localize "FVEE.Boot.Worst"}})</span>{{/if}}</dt><dd>{{value}}</dd></div>
       {{/each}}
     </dl>
+    {{#if boot.steps}}
+    <p class="fvee-boot__sub">{{localize "FVEE.Boot.StepsTitle"}}</p>
+    <dl class="fvee-boot__list">
+      {{#each boot.steps}}
+      <div class="fvee-boot__row"><dt>{{label}}</dt><dd>{{value}}</dd></div>
+      {{/each}}
+    </dl>
+    {{/if}}
+    <button type="button" class="fvee-btn" data-action="findSlow"><i class="fa-solid fa-magnifying-glass" inert></i> {{localize "FVEE.Boot.Find"}}</button>
+    <p class="fvee-hint">{{localize "FVEE.Boot.FindHint"}}</p>
+    <dl class="fvee-boot__list fvee-boot__found" aria-live="polite"></dl>
     <dl class="fvee-boot__list fvee-boot__list--info">
       {{#each boot.info}}
       <div class="fvee-boot__row"><dt>{{label}}</dt><dd>{{value}}</dd></div>

@@ -18,6 +18,7 @@ import { MODULE_ID, TEMPLATE_PATH, CORE_TEMPLATE_PATH } from "../constants.js";
 import { FveeApplication } from "../../../fvee-core/scripts/apps/base-app.js";
 import { ClientProfile } from "../../../fvee-core/scripts/client-profile.js";
 import { ThemeManager } from "../../../fvee-core/scripts/themes.js";
+import { BootTimes } from "../../../fvee-core/scripts/perf/boot-times.js";
 import { CompactMode } from "../../../fvee-core/scripts/ui/compact-mode.js";
 import {
   isCompatible, getVitals, getAbilities, getSkills, getActionGroups, getResources, getSpells,
@@ -218,6 +219,7 @@ function AccessibleSheetMixin(Base) {
 
     /** @override */
     async _prepareContext(options) {
+      BootTimes.step("data");
       const actor = this.actor;
       const groups = getActionGroups(actor);
       const actionGroups = [
@@ -288,6 +290,8 @@ function AccessibleSheetMixin(Base) {
       this._fveeInspWas = inspOn;
       const inspFx = inspOn && inspMode !== "off" && (inspMode === "loop" || inspNew) ? inspirationFx(actor, inspMode) : null;
 
+      const bio = full ? await getBiography(actor) : null;
+      BootTimes.step("dataEnd");
       return {
         appId: this.id,
         inspFx,
@@ -314,7 +318,7 @@ function AccessibleSheetMixin(Base) {
         spellcasting: getSpellcasting(actor),
         unprepared: showEssential ? getUnpreparedSpells(actor) : [],
         effects: showEssential ? getEffects(actor).filter(e => e.temporary) : [],   // v0.80.0: in Combattimento solo gli effetti a tempo (i fissi dei privilegi sono in Privilegi)
-        bio: full ? await getBiography(actor) : null,
+        bio,
         abilities: getAbilities(actor),
         skills: getSkills(actor),
         actionGroups,
@@ -401,6 +405,7 @@ function AccessibleSheetMixin(Base) {
       // «Ultimo tiro» compatto: resta aperto/chiuso finché la scheda è aperta (anche quando arriva un tiro nuovo)
       const mini = this.element.querySelector(".fvee-lastmini");
       if (mini) { mini.open = !!this._fveeLastOpen; mini.addEventListener("toggle", () => { this._fveeLastOpen = mini.open; }); }
+      BootTimes.step("built");
     }
 
     /* ---------------- Sezioni a tendina + indice «Vai a» (solo su questo client) ---------------- */

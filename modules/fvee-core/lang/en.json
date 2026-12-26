@@ -544,6 +544,28 @@
       "Screen": "Screen",
       "Version": "Loaded version",
       "Unknown": "cannot be measured here",
+      "StepsTitle": "Inside \"Opening the sheet\"",
+      "Step": {
+        "Wait": "Waiting to begin",
+        "Data": "Calculations",
+        "Build": "Building",
+        "Finish": "Finishing",
+        "Paint": "Drawing on screen"
+      },
+      "Find": "Find the slow part",
+      "FindHint": "Takes up to a minute and a half: the sheet disappears and comes back several times. Each line shows layout + drawing without one thing.",
+      "Try": {
+        "normal": "Normal",
+        "hidden": "Without hidden panels",
+        "shadows": "Without shadows",
+        "effects": "Without effects and backgrounds",
+        "fonts": "With system fonts",
+        "autosize": "Without automatic text size",
+        "containers": "Without box measuring",
+        "rebuild": "Sheet rebuilt from scratch"
+      },
+      "Stopped": "Stopped: time limit reached",
+      "Done": "Test finished: take a picture",
       "Hidden": "The page went to the background during start-up: these times are not reliable. Reload and try again.",
       "Hint": "If start-up is slow, take a picture of this box. The data stays on this phone and is cleared on every reload."
     },

@@ -1,5 +1,8 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.1.2 — «Cerca il punto lento»
+- Misura dei passi di apertura per «Tempi di avvio» del Core.
+
 ## 1.1.1 — Avvio più rapido
 - Avvio più rapido, soprattutto con rete lenta: il modulo si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
 - Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
