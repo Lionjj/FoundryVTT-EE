@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.4.0 — La scheda non aspetta più
+- **Telefono:** la scheda non aspetta più i suoi modelli da Foundry. Su un iPhone vero ci restavano circa 20 secondi, in coda con i dati che D&D scarica all'avvio.
+- I modelli delle finestre sono già dentro il file del modulo: si aprono senza aspettare che Foundry li mandi. Aspetto identico.
+- «Tempi di avvio» misura anche il canale dati di Foundry e, pure su Safari, quanto il telefono resta bloccato.
+
 ## 1.3.1 — «Cerca il punto lento»
 - **Telefono, «Tempi di avvio»:** l'apertura della scheda è divisa in passi e il pulsante «Cerca il punto lento» prova sul telefono che cosa la rallenta. Parte solo se lo tocchi; non salva e non invia niente.
 

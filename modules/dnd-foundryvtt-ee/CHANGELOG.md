@@ -3,6 +3,11 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.92.0 — La scheda non aspetta più
+- **Telefono:** la scheda non aspetta più i suoi modelli da Foundry. Su un iPhone vero ci restavano circa 20 secondi, in coda con i dati che D&D scarica all'avvio.
+- I modelli delle finestre sono già dentro il file del modulo: si aprono senza aspettare che Foundry li mandi. Aspetto identico.
+- «Tempi di avvio» misura anche il canale dati di Foundry e, pure su Safari, quanto il telefono resta bloccato.
+
 ## 0.91.1 — «Cerca il punto lento»
 - **Telefono, «Tempi di avvio»:** l'apertura della scheda è divisa in passi e il pulsante «Cerca il punto lento» prova sul telefono che cosa la rallenta. Parte solo se lo tocchi; non salva e non invia niente.
 

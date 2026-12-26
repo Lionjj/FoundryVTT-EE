@@ -539,6 +539,8 @@
       "Files": "File scaricati",
       "FilesValue": "{count} ({ours} nostri) · {mb} MB",
       "Reply": "Risposta del server",
+      "Channel": "Canale dati di Foundry",
+      "Waiting": "ancora in attesa",
       "Blocks": "Telefono bloccato",
       "BlocksValue": "{total} · il più lungo {longest}",
       "Screen": "Schermo",

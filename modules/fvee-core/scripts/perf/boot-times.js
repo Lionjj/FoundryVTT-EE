@@ -11,24 +11,25 @@ const mark = key => { marks[key] ??= performance.now(); };
 /** v0.91.1 — momenti dentro «Apertura della scheda»: vale solo la prima volta che succedono. */
 const steps = {};
 const STEP_ORDER = ["ask", "data", "dataEnd", "built", "opened"];
-const blocks = { supported: false, total: 0, longest: 0 };
+const gaps = { total: 0, longest: 0 };   // v0.92.0: fotogrammi saltati (anche su Safari), da qui a 20 s dopo la scheda
+let channel = null;   // risposta del canale dati di Foundry quando la scheda è pronta
 let wasHidden = document.visibilityState === "hidden";
-let observer = null;
 
 mark("files");   // i nostri file sono arrivati: questo è il primo a essere eseguito
 performance.setResourceTimingBufferSize?.(1500);   // di base il browser ne ricorda 250
 for (const name of ["init", "setup", "ready"]) Hooks.once(name, () => mark(name));
 const onHidden = () => { if (document.visibilityState === "hidden") wasHidden = true; };
 document.addEventListener("visibilitychange", onHidden);
-try {   // blocchi del processore: Safari non li misura
-  if (PerformanceObserver.supportedEntryTypes?.includes("longtask")) {
-    observer = new PerformanceObserver(list => {
-      for (const e of list.getEntries()) { blocks.total += e.duration; blocks.longest = Math.max(blocks.longest, e.duration); }
-    });
-    observer.observe({ type: "longtask", buffered: true });
-    blocks.supported = true;
-  }
-} catch { /* solo informativo */ }
+let lastFrame = performance.now(), watching = true;
+function watchFrames() {
+  const now = performance.now(), gap = now - lastFrame;
+  if (gap > 100 && document.visibilityState === "visible") { gaps.total += gap; gaps.longest = Math.max(gaps.longest, gap); }
+  lastFrame = now;
+  if (watching && !(now - marks.sheet > 20000) && now < 120000) requestAnimationFrame(watchFrames);
+}
+Hooks.once("init", () => requestAnimationFrame(watchFrames));   // solo quando il gioco si avvia davvero
+/** Solo sul telefono: sugli altri dispositivi si smette appena il gioco è pronto. */
+Hooks.once("ready", () => setTimeout(() => { if (!steps.ask) watching = false; }, 0));
 
 let files = null;
 function readFiles() {
@@ -100,7 +101,8 @@ export const BootTimes = {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       mark("sheet");
       files = readFiles();
-      setTimeout(() => observer?.disconnect(), 0);
+      const sent = performance.now();
+      game.socket?.emit("time", () => { channel = performance.now() - sent; });   // la stessa richiesta dell'ora che fa Foundry: qui serve solo a cronometrare
       document.removeEventListener("visibilitychange", onHidden);
     }));
   },
@@ -118,7 +120,8 @@ export const BootTimes = {
       [L("Map"), L(canvas?.ready ? "MapOn" : "MapOff")],
       [L("Files"), L("FilesValue", { count: files.count, ours: files.ours, mb: n(files.bytes / 1e6) })],
       [L("Reply"), files.reply === null ? L("Unknown") : `${Math.round(files.reply)} ms`],
-      [L("Blocks"), blocks.supported ? L("BlocksValue", { total: sec(blocks.total), longest: sec(blocks.longest) }) : L("Unknown")],
+      [L("Channel"), channel === null ? L("Waiting") : sec(channel)],
+      [L("Blocks"), L("BlocksValue", { total: sec(gaps.total), longest: sec(gaps.longest) })],
       [L("Screen"), `${window.screen.width}×${window.screen.height} · ×${n(window.devicePixelRatio, 1)}`],
       [L("Version"), BUILD ?? game.modules.get("dnd-foundryvtt-ee")?.version ?? "—"]
     ];

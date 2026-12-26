@@ -2,9 +2,9 @@
   "id": "dnd-foundryvtt-ee",
   "title": "D&D FoundryVTT-EE (Enhanced Edition)",
   "description": "Raccolta FoundryVTT-EE: installa e attiva insieme tutti i moduli (Core, Diario e gli altri). Interfaccia accessibile e guidata per D&D 5e, pensata anche per il gioco dal vivo. / FoundryVTT-EE collection: installs and turns on every module together.",
-  "version": "0.91.1",
+  "version": "0.92.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "0.92.0",
     "verified": "14.360",
     "maximum": "14"
   },
@@ -26,7 +26,7 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-core.json",
         "compatibility": {
-          "minimum": "1.3.1"
+          "minimum": "1.4.0"
         }
       },
       {
@@ -34,7 +34,7 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-diary.json",
         "compatibility": {
-          "minimum": "1.1.3"
+          "minimum": "1.1.4"
         }
       },
       {
@@ -42,7 +42,7 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-gm-screen.json",
         "compatibility": {
-          "minimum": "1.0.2"
+          "minimum": "1.0.3"
         }
       },
       {
@@ -50,7 +50,7 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-sheet.json",
         "compatibility": {
-          "minimum": "1.1.2"
+          "minimum": "1.1.3"
         }
       },
       {
@@ -58,7 +58,7 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-table.json",
         "compatibility": {
-          "minimum": "1.0.1"
+          "minimum": "1.0.2"
         }
       },
       {
@@ -74,7 +74,7 @@
         "type": "module",
         "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-search.json",
         "compatibility": {
-          "minimum": "1.0.2"
+          "minimum": "1.0.3"
         }
       }
     ]
@@ -102,6 +102,6 @@
   ],
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/dnd-foundryvtt-ee.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.91.1/dnd-foundryvtt-ee.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.92.0/dnd-foundryvtt-ee.zip",
   "license": "LICENSE"
 }

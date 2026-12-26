@@ -539,6 +539,8 @@
       "Files": "Files downloaded",
       "FilesValue": "{count} ({ours} ours) · {mb} MB",
       "Reply": "Server reply",
+      "Channel": "Foundry data channel",
+      "Waiting": "still waiting",
       "Blocks": "Phone blocked",
       "BlocksValue": "{total} · longest {longest}",
       "Screen": "Screen",

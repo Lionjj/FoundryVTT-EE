@@ -1,5 +1,8 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.1.4 — Allineamento
+- Rigenerato con la raccolta 0.92.0: nessun cambiamento.
+
 ## 1.1.3 — Avvio più rapido
 - Avvio più rapido, soprattutto con rete lenta: il modulo si carica come un solo file (`dist/`), invece di molti a catena. Funzioni e aspetto identici; i sorgenti restano in `scripts/` e `styles/`.
 - Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
