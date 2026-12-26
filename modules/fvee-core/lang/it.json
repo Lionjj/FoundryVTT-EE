@@ -523,6 +523,8 @@
       "master": "Master · Il Narratore"
     },
     "Phone": {
+      "MapDefaultOff": "Sul telefono la mappa è spenta, così la scheda si apre più in fretta. Per riaccenderla: Le mie preferenze → «Solo scheda, senza mappa».",
+      "Loading": "Apro la scheda…",
       "NoCharacter": "Modalità telefono: nessun personaggio assegnato al tuo utente. Chiedi al Master di assegnartene uno.",
       "Roll": "Tiro",
       "IOSHint": "Per vedere la scheda a schermo intero su iPhone: in Safari tocca Condividi (il quadrato con la freccia) → «Aggiungi alla schermata Home», poi apri Foundry da quell'icona.",

@@ -540,3 +540,6 @@ body.fvee-compact .application.dialog .form-footer button { min-height: 2.75rem;
 .fvee-app .fvee-eco__slotlvl .fvee-pipbtn svg { width: 1em; height: 1em; }
 .fvee-gmscreen .fvee-gm-legres__pips .fvee-pipbtn { color: #c9a0ff; }
 .fvee-gmscreen .fvee-gm-legres__pips .fvee-pipbtn.is-used { color: #8a7aa8; }
+
+/* v0.90.0: telefono, finché la scheda non è pronta (solo testo: niente animazioni) */
+#fvee-phone-loading { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #1b1c22; color: #f7f3e8; font-size: 1.4rem; }

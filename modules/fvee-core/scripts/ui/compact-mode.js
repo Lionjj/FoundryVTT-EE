@@ -96,6 +96,25 @@ function wanted() {
 }
 
 
+/* ---------------- v0.90.0: avvio veloce sul telefono (Il Golem di Ferro) ---------------- */
+
+let starting = false;
+let mapJustOff = false;
+
+/** Telefono vero (tocco e lato corto ≤ 600 px): i tablet, che girati mostrano la mappa, restano con la domanda. */
+const isPhone = () => (window.matchMedia?.("(pointer: coarse)").matches ?? false)
+  && Math.min(window.screen?.width ?? 9999, window.screen?.height ?? 9999) <= 600;
+
+/** «Apro la scheda…» finché la scheda non c'è: lo schermo non resta vuoto e i pannelli di Foundry non lampeggiano. */
+function showLoading() {
+  const box = document.createElement("div");
+  box.id = "fvee-phone-loading";
+  box.setAttribute("role", "status");
+  box.textContent = game.i18n.localize("FVEE.Phone.Loading");
+  document.body.append(box);
+}
+const hideLoading = () => document.getElementById("fvee-phone-loading")?.remove();
+
 /* ---------------- Fase 7, passo 1 (v0.57.0) ---------------- */
 
 let mapAskedNow = false;
@@ -145,7 +164,7 @@ function hideResolutionWarning() {
   if (!box || resObserver) return;
   const heads = ["Screen", "Scale", "Window"].map(k => game.i18n.localize(`ERROR.RESOLUTION.${k}`).split("{")[0].trim()).filter(Boolean);
   const sweep = () => {
-    if (!active) return;
+    if (!active && !starting) return;
     for (const li of box.querySelectorAll("li.error")) {
       const t = li.textContent.trim();
       if (heads.some(h => t.startsWith(h))) {
@@ -162,6 +181,7 @@ function hideResolutionWarning() {
 async function phoneFirstRun() {
   hideResolutionWarning();
   pilotNotice();
+  if (mapJustOff) { mapJustOff = false; ui.notifications.info(game.i18n.localize("FVEE.Phone.MapDefaultOff")); }
   await askMapOff();
   iosHint();   // v0.58.1: dopo l'avviso della mappa, mai sopra (prima comparivano insieme e si coprivano)
 }
@@ -175,6 +195,26 @@ export const CompactMode = {
   /** True se `app` è la scheda mostrata a tutto schermo. */
   isSheetFullscreen(app) {
     return active && !!actorUuid && app?.actor?.uuid === actorUuid;
+  },
+
+  /** Vero mentre il telefono si avvia direttamente sulla scheda (gli altri moduli possono preparare in anticipo ciò che serve). */
+  get starting() { return starting; },
+
+  /**
+   * v0.90.0 — Chiamata a «setup», prima che Foundry carichi la mappa (core.noCanvas viene letto subito dopo).
+   * Sul telefono la mappa è spenta di base: una volta sola, senza domanda e senza ricaricare la pagina.
+   */
+  early() {
+    if (callApi("isTableClient") || !wanted() || !pickActor()) return;
+    starting = true;
+    document.body.classList.add("fvee-compact");
+    showLoading();
+    hideResolutionWarning();
+    if (!isPhone() || game.settings.get(MODULE_ID, "phoneMapDefaulted")) return;
+    mapJustOff = !game.settings.get("core", "noCanvas");
+    if (mapJustOff) game.settings.set("core", "noCanvas", true);
+    game.settings.set(MODULE_ID, "phoneMapDefaulted", true);
+    game.settings.set(MODULE_ID, "phoneMapAsked", true);
   },
 
   /** Valuta e applica lo stato (all'avvio, al cambio di preferenze, al ridimensionamento). */
@@ -230,7 +270,7 @@ export const CompactMode = {
       if (user.isSelf && ("character" in changes) && active) this.update();
     });
     this._lastMode = game.settings.get(MODULE_ID, "phoneMode");
-    return this.update();
+    return this.update().finally(() => { starting = false; hideLoading(); });
   },
 
   /** Risultato dei tiri del proprio personaggio mostrato nella scheda a tutto schermo. */

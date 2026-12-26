@@ -523,6 +523,8 @@
       "master": "Game Master · The Narrator"
     },
     "Phone": {
+      "MapDefaultOff": "The map is off on this phone, so the sheet opens faster. To turn it back on: My preferences → «Sheet only, no map».",
+      "Loading": "Opening the sheet…",
       "NoCharacter": "Phone mode: no character is assigned to your user. Ask the GM to assign one.",
       "Roll": "Roll",
       "IOSHint": "To see the sheet full screen on iPhone: in Safari tap Share (the square with the arrow) → “Add to Home Screen”, then open Foundry from that icon.",

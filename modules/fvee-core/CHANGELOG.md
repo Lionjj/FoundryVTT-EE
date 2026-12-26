@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.2.0 — Telefono più veloce
+- **Telefono: la scheda si apre in meno della metà del tempo** (da 16,2 a 7,3 secondi su un telefono simulato). La mappa è spenta di base, prima che Foundry la carichi: niente domanda e niente ricarica. Si riaccende in «Le mie preferenze» → «Solo scheda, senza mappa». Vale solo per i telefoni: PC, tablet, Master e Tavolo restano com'erano.
+- L'avviso «serve uno schermo più grande» sparisce già all'avvio; finché la scheda non è pronta si legge «Apro la scheda…».
+- Risparmio batteria: con la mappa spenta non chiede più di ricaricare la pagina e non dà errore.
+
 ## 1.1.0 — Diario dal pulsante EE
 - Con il Diario 1.1 attivo, il menu del pulsante EE ha «Diario» e «Nota veloce» (comodi sul telefono).
 - «Le mie preferenze» mostra il nuovo interruttore «Diario a schede».

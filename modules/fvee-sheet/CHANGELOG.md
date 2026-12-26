@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.1.0 — Diario dal telefono
+- **Telefono:** «Diario» e «Nota veloce» in alto nella scheda, sempre nello stesso posto (se il modulo Diario è attivo). Chiudendo il diario si torna alla scheda.
+- La scheda chiede i suoi modelli subito, senza aspettare la chat e i pannelli nascosti.
+
 ## 1.0.2 — Titoli lunghi
 - I titoli lunghi delle sezioni (per esempio «Sensi, lingue, difese e competenze» nel Profilo) vanno a capo accanto all'icona, con la freccia a destra e la linea sotto il testo: prima sul telefono e a 250% si spostavano sotto l'icona e l'ultima riga restava tagliata.
 

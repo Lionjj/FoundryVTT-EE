@@ -88,6 +88,7 @@ const HIDDEN_CLIENT_SETTINGS = {
   gmScreenTall: { type: Boolean, default: false },
   gmScreenTallZoom: { type: Boolean, default: true },
   phoneMapAsked: { type: Boolean, default: false },      // Fase 7: avviso «spengo la mappa?» già risposto su questo dispositivo
+  phoneMapDefaulted: { type: Boolean, default: false },   // v0.90.0: sul telefono la mappa è già stata spenta di base (una volta sola: chi la riaccende la tiene)
   phonePilotNoticed: { type: Boolean, default: false },   // Fase 7: avviso su Player Pilot già mostrato
   radialInviteDismissed: { type: Boolean, default: false },   // Fase 7: invito «Prova il menu rapido» chiuso per sempre
   gmPrefs: { type: Object, default: {} },

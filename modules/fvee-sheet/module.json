@@ -2,7 +2,7 @@
   "id": "fvee-sheet",
   "title": "D&D FoundryVTT-EE · Scheda",
   "description": "Scheda del personaggio semplificata e accessibile: numeri grandi, comandi ampi, azioni del turno, PF temporanei, ispirazione, passaggio di livello; regge fino al 250%. / Simplified, accessible character sheet that holds up to 250% zoom.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Ragnar.exe",
@@ -42,7 +42,7 @@
   },
   "url": "https://github.com/Lionjj/FoundryVTT-EE",
   "manifest": "https://github.com/Lionjj/FoundryVTT-EE/releases/latest/download/fvee-sheet.json",
-  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.89.2/fvee-sheet.zip",
+  "download": "https://github.com/Lionjj/FoundryVTT-EE/releases/download/v0.90.0/fvee-sheet.zip",
   "license": "LICENSE",
   "styles": [
     "styles/sheet.css",

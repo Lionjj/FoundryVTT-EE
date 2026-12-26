@@ -3,6 +3,12 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.90.0 — Telefono: scheda più veloce e Diario (Core 1.2.0, Scheda 1.1.0)
+- **Telefono: la scheda si apre in meno della metà del tempo** (da 16,2 a 7,3 secondi su un telefono simulato). La mappa è spenta di base, prima che Foundry la carichi: niente domanda e niente ricarica. Si riaccende in «Le mie preferenze» → «Solo scheda, senza mappa». Vale solo per i telefoni: PC, tablet, Master e Tavolo restano com'erano.
+- L'avviso «serve uno schermo più grande» sparisce già all'avvio; finché la scheda non è pronta si legge «Apro la scheda…».
+- Risparmio batteria: con la mappa spenta non chiede più di ricaricare la pagina e non dà errore.
+- **Telefono:** «Diario» e «Nota veloce» in alto nella scheda, sempre nello stesso posto (se il modulo Diario è attivo). Chiudendo il diario si torna alla scheda.
+
 ## 0.89.2 — La barra del diario non si muove (Diario 1.1.2)
 - La barra in alto resta ferma in ogni scheda e in ogni pagina: «Sessione di oggi» non va più a capo aprendo la Linea del tempo.
 - «← indietro» è in cima alla pagina aperta (non nella Linea del tempo: «Sessioni» è già nella barra); contatore e frecce della ricerca stanno dentro la casella.

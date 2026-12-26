@@ -48,6 +48,8 @@ export const PowerSaver = {
   async sync() {
     const want = this.active;
     document.body.classList.toggle("fvee-battery", want);
+    // v0.90.0: senza mappa non c'è grafica da regolare (Foundry darebbe errore su core.performanceMode): si allinea quando la mappa torna
+    if (this.mapOff) return false;
     const backup = foundry.utils.deepClone(game.settings.get(MODULE_ID, "powerBackup") ?? {});
     let reload = false;
     if (want && !backup.applied) {

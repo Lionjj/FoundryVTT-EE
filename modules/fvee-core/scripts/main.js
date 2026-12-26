@@ -57,6 +57,9 @@ Hooks.on("updateUser", (user, changes) => {
   if (user.isSelf && ("character" in changes)) ClientProfile.apply();
 });
 
+// v0.90.0: telefono — prima che Foundry inizi a caricare la mappa (la legge subito dopo «setup»)
+Hooks.once("setup", () => CompactMode.early());
+
 Hooks.once("ready", () => {
   migrateWorld().catch(err => console.warn(`${MODULE_ID} | copia dei dati`, err));   // v0.87.0: una volta per mondo, dal Master
   checkCompatibility();

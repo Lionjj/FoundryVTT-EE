@@ -37,6 +37,7 @@ import { addItemData, closeOverlay, onAddCustom, onAddFromCompendium, onCloseDet
 import { onEndTurn, onReadyDrop, onReadyNotNow, onReadyPick, onReadyPrepare, onReadyRelease, onUndoMove, readyContext, readyResult } from "./sheet/turn.js";
 import { onActFilter, onRadialBack, onRadialClose, onRadialDismiss, onRadialEnable, onRadialNoTarget, onRadialOpen, onRadialPick, onRadialTarget, radialContext, radialShow, radialToggle, radialUsePending, wireRadial } from "./sheet/radial.js";
 import { onAddClassOnly, onAddLevel, onAddQtyStep, onCoinApply, onCoinPreset, onDeleteItem, onEditCoin, onLevelDown, onLevelUp, onOpenEdit, onQtyStep, onSaveEdit, onSpellsOnlyReady, onTogglePrepared } from "./sheet/edit.js";
+import { syncPhoneBar } from "./sheet/phone-bar.js";
 import { activateTab, refreshJumpAll, saveSections, sectionOpen, setSection, setupSections } from "./sheet/sections.js";
 import { guardUse, onCoverSet, onDamage, onHeal, onHpStep, onLongRest, onOpenItem, onOpenStandard, onRollAbility, onRollDeath, onRollInit, onRollSave, onRollSkill, onSelectTab, onSetExhaustion, onShortRest, onTempHp, onTempOpen, onToggleAttune, onToggleEffect, onToggleEquip, onToggleInspiration, onUseActivity, onUseItem, requireOwner, sHpAmount, tempBox } from "./sheet/actions.js";
 function AccessibleSheetMixin(Base) {
@@ -155,6 +156,7 @@ function AccessibleSheetMixin(Base) {
       if (!this.element) return;
       const fs = this.isFullscreen;
       this.element.classList.toggle("fvee-fullscreen", fs);
+      syncPhoneBar.call(this);
       if (!fs) {
         const view = this.element.ownerDocument?.defaultView ?? window;
         this.setPosition({ width: scaledWidth(this.constructor.BASE_WIDTH, view), height: sheetHeight(view) });
@@ -363,6 +365,7 @@ function AccessibleSheetMixin(Base) {
       });
       ClientProfile.applyToElement(this.element);
       this.element.classList.toggle("fvee-fullscreen", this.isFullscreen);
+      syncPhoneBar.call(this);
       wireRadial.call(this);
       if (options.isFirstRender) wireDrop.call(this);
       if (options.isFirstRender && !this.isFullscreen) {
