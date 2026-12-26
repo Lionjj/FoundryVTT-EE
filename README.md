@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/en/hero-still.svg">
-  <img src="docs/media/en/hero.svg" alt="FoundryVTT-EE: a dragon flies past the moon breathing fire over a castle, while a d20 rolls in and lands on 20" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/en/hero-still.webp">
+  <img src="docs/media/en/hero.svg" alt="A story in six scenes. By the castle, an archer looses an arrow: it strikes the oracle's crystal, which enlarges an unreadable stone tablet in high contrast. The light becomes the eye of a guardian who, behind the GM screen, watches the monsters' hit points. Its ray reaches a gnome in a library, who searches for fireball, and the spell bursts out of the book. The flames become the torches of a hall where a golem moves miniatures on a map. The d20 rolls a 20 and turns into a tent at a camp, where a gelatinous cube keeps the diary and a hero reads the sheet on a phone." width="100%">
 </picture>
 </p>
 

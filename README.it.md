@@ -1,7 +1,7 @@
 <p align="center">
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/it/hero-still.svg">
-  <img src="docs/media/it/hero.svg" alt="FoundryVTT-EE: un drago vola davanti alla luna e sputa fuoco su un castello, mentre un d20 rotola e si ferma sul 20" width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/it/hero-still.webp">
+  <img src="docs/media/it/hero.svg" alt="Una storia in sei scene. Davanti al castello un'arciera scocca una freccia: colpisce il cristallo dell'oracolo, che ingrandisce e rende ad alto contrasto una lapide illeggibile. La luce diventa l'occhio di un guardiano che, dietro lo schermo del Master, controlla i punti ferita dei mostri. Il suo raggio raggiunge uno gnomo in biblioteca: cerca palla di fuoco e l'incantesimo esplode dal libro. Le fiamme diventano le torce di una sala dove un golem muove le miniature su una mappa. Il d20 rotola, fa 20 e diventa la tenda di un campo, dove un cubo gelatinoso custodisce il diario e un'eroina legge la scheda sul telefono." width="100%">
 </picture>
 </p>
 
