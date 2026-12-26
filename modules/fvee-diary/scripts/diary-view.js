@@ -73,21 +73,22 @@ function portraitOf(e) {
 function bar(app, st) {
   const journal = app.document;
   const tabs = TABS.map(t => {
-    const on = st.mode === "home" ? st.tab === t : false;
-    return `<button type="button" role="tab" class="fvee-dtab" data-tab="${t}" aria-selected="${on}" tabindex="${on || (st.mode !== "home" && t === "sessions") ? 0 : -1}">${t === "sessions" ? "" : shape(t)}<span>${esc(L(TAB_LABEL[t]))}</span></button>`;
+    const on = st.tab === t;   // anche con una pagina aperta: si vede da dove si viene, e niente si sposta
+    return `<button type="button" role="tab" class="fvee-dtab" data-tab="${t}" aria-selected="${on}" tabindex="${on ? 0 : -1}">${t === "sessions" ? "" : shape(t)}<span>${esc(L(TAB_LABEL[t]))}</span></button>`;
   }).join("");
   const today = journal.isOwner ? `<button type="button" class="fvee-dbar__today" data-dact="today"><i class="fa-solid fa-plus" inert></i> <span>${esc(L("FVEE.Diary.TodayShort"))}</span></button>` : "";
   const el = document.createElement("div");
   el.className = "fvee-dbar";
-  el.innerHTML = `<button type="button" class="fvee-dbar__back" data-dact="back" ${st.mode === "page" ? "" : "hidden"}><i class="fa-solid fa-arrow-left" inert></i> <span>${esc(L(TAB_LABEL[st.tab === "timeline" ? "sessions" : st.tab]))}</span></button>
-    <div class="fvee-dtabs" role="tablist" aria-label="${esc(L("FVEE.Diary.Sections"))}">${tabs}</div>
+  // v1.1.2: la barra è uguale in ogni scheda e in ogni pagina (niente compare o sparisce): «indietro» sta in cima alla pagina,
+  // contatore e frecce della ricerca dentro la casella (regola dell'utente: i comandi non si spostano)
+  el.innerHTML = `<div class="fvee-dtabs" role="tablist" aria-label="${esc(L("FVEE.Diary.Sections"))}">${tabs}</div>
     <div class="fvee-dfind" role="search">
-      <label class="fvee-dfind__box"><i class="fa-solid fa-magnifying-glass" inert></i>
-        <input type="search" class="fvee-dfind__q" value="${esc(st.query)}" autocomplete="off" placeholder="${esc(L("FVEE.Diary.SearchShort"))}" aria-label="${esc(L("FVEE.Diary.SearchPlaceholder"))}"></label>
+      <div class="fvee-dfind__box"><i class="fa-solid fa-magnifying-glass" inert></i>
+        <input type="search" class="fvee-dfind__q" value="${esc(st.query)}" autocomplete="off" placeholder="${esc(L("FVEE.Diary.SearchShort"))}" aria-label="${esc(L("FVEE.Diary.SearchPlaceholder"))}">
       <span class="fvee-dfind__count" aria-live="polite"></span>
       <button type="button" class="fvee-dfind__step" data-dact="prev" aria-label="${esc(L("FVEE.Diary.SearchPrev"))}" data-tooltip="${esc(L("FVEE.Diary.SearchPrev"))}" hidden><i class="fa-solid fa-chevron-up" inert></i></button>
       <button type="button" class="fvee-dfind__step" data-dact="next" aria-label="${esc(L("FVEE.Diary.SearchNext"))}" data-tooltip="${esc(L("FVEE.Diary.SearchNext"))}" hidden><i class="fa-solid fa-chevron-down" inert></i></button>
-    </div>${today}`;
+    </div></div>${today}`;
   return el;
 }
 
@@ -323,7 +324,12 @@ export const DiaryView = {
    */
   apply(app, root, options = {}) {
     const st = viewState(app);
-    if (options.pageId) st.mode = "page";
+    if (options.pageId) {
+      st.mode = "page";
+      // la scheda accesa segue la pagina: Linea del tempo solo sulla sua pagina, una sessione aperta da lì accende «Sessioni»
+      const p = app.document.pages.get(options.pageId), timeline = !!p && indexPage(app.document, "timeline")?.id === p.id;
+      if (timeline) st.tab = "timeline"; else if (st.tab === "timeline") st.tab = "sessions";
+    }
     else if (options.isFirstRender && !st.keepMode) st.mode = "home";
     st.keepMode = false;
     root.classList.add("fvee-diary--cards");
@@ -336,7 +342,17 @@ export const DiaryView = {
     const home = document.createElement("div");
     home.className = "fvee-dhome";
     content.append(home);
+    root.querySelector(".fvee-dpageback")?.remove();
     if (st.mode === "page") {
+      const pages = root.querySelector(".journal-entry-pages");
+      // nella Linea del tempo niente «← Sessioni»: è già nella barra (richiesta dell'utente)
+      if (pages && st.tab !== "timeline") {
+        const back = document.createElement("div");
+        back.className = "fvee-dpageback";
+        back.innerHTML = `<button type="button" class="fvee-dbtn" data-dact="back"><i class="fa-solid fa-arrow-left" inert></i> ${esc(L(TAB_LABEL[st.tab]))}</button>`;
+        back.addEventListener("click", ev => { const b = ev.target.closest("[data-dact]"); if (b) run(app, root, b); });
+        pages.before(back);
+      }
       for (const art of root.querySelectorAll(".journal-entry-page[data-page-id]")) {
         art.querySelector(":scope > .fvee-dhere")?.remove();
         const page = app.document.pages.get(art.dataset.pageId);
@@ -350,7 +366,7 @@ export const DiaryView = {
   /** Toglie la vista (preferenza spenta): il diario torna com'era. */
   remove(root) {
     root.classList.remove("fvee-diary--cards", "fvee-dview-home");
-    root.querySelectorAll(".fvee-dbar, .fvee-dhome, .fvee-dhere").forEach(el => el.remove());
+    root.querySelectorAll(".fvee-dbar, .fvee-dhome, .fvee-dhere, .fvee-dpageback").forEach(el => el.remove());
     root.querySelectorAll(".fvee-dhas-here").forEach(el => el.classList.remove("fvee-dhas-here"));
   }
 };

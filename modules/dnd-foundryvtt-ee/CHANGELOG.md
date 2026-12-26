@@ -3,6 +3,12 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.89.2 — La barra del diario non si muove (Diario 1.1.2)
+- La barra in alto resta ferma in ogni scheda e in ogni pagina: «Sessione di oggi» non va più a capo aprendo la Linea del tempo.
+- «← indietro» è in cima alla pagina aperta (non nella Linea del tempo: «Sessioni» è già nella barra); contatore e frecce della ricerca stanno dentro la casella.
+- La scheda da cui vieni resta accesa mentre leggi una pagina.
+- Il titolo «In questa pagina» si legge con tutti i temi (con alcuni era bianco su crema).
+
 ## 0.89.1 — Scritte tagliate sul telefono
 - Scheda (1.0.2): i titoli lunghi delle sezioni, come «Sensi, lingue, difese e competenze», vanno a capo accanto all'icona e non si tagliano più sul telefono e a 250%.
 - Diario (1.1.1): la casella di ricerca dice «Cerca» e non si taglia più sul telefono.

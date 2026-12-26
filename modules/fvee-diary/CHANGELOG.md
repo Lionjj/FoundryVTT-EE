@@ -1,5 +1,11 @@
 # Changelog · FoundryVTT-EE · Diario
 
+## 1.1.2 — La barra non si muove
+- La barra in alto resta ferma in ogni scheda e in ogni pagina: «Sessione di oggi» non va più a capo aprendo la Linea del tempo.
+- «← indietro» è in cima alla pagina aperta (non nella Linea del tempo: «Sessioni» è già nella barra); contatore e frecce della ricerca stanno dentro la casella.
+- La scheda da cui vieni resta accesa mentre leggi una pagina.
+- Il titolo «In questa pagina» si legge con tutti i temi (con alcuni era bianco su crema).
+
 ## 1.1.1 — Ricerca sul telefono
 - La casella di ricerca dice solo «Cerca»: sul telefono e a 250% la scritta non si taglia più. Il nome completo resta per i lettori di schermo.
 

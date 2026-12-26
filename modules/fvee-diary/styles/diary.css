@@ -229,7 +229,7 @@
   padding: 0.6rem 0.75rem; font-size: calc(1rem * var(--fd-scale)); font-family: var(--fd-font);
   border-bottom: 1px solid var(--color-border, #555);
 }
-.fvee-diary .fvee-dbar button, .fvee-diary .fvee-dhome button, .fvee-diary .fvee-dhere button {
+.fvee-diary .fvee-dbar button, .fvee-diary .fvee-dhome button, .fvee-diary .fvee-dhere button, .fvee-diary .fvee-dpageback button {
   width: auto; height: auto; min-height: 2.75rem; font: inherit; line-height: 1.2; text-transform: none; letter-spacing: normal; cursor: pointer;
   box-shadow: none;   /* l'ombra dei pulsanti di Foundry: qui niente ombre */
 }
@@ -240,7 +240,7 @@
 }
 .fvee-diary .fvee-dtab[aria-selected="true"] { background: var(--fd-paper); color: var(--fd-ink); border-color: var(--fd-rule); }
 .fvee-diary .fvee-dtab[aria-selected="true"] .fvee-dshape--timeline { color: #8a6a00; }
-.fvee-diary .fvee-dbar__back, .fvee-diary .fvee-dbar__today, .fvee-diary .fvee-dbtn {
+.fvee-diary .fvee-dbar__today, .fvee-diary .fvee-dbtn {
   display: inline-flex; align-items: center; gap: 0.4em; padding: 0 0.9rem; border-radius: 0.55rem;
   border: 1px solid var(--color-border, #666); background: rgba(255, 255, 255, 0.07); color: var(--color-text-primary, #eee); font-weight: 600;
 }
@@ -252,8 +252,12 @@
 }
 .fvee-diary .fvee-dfind__q { flex: 1 1 auto; min-width: 0; height: 2.5rem; border: 0; background: none; color: inherit; font: inherit; }
 .fvee-diary .fvee-dfind__count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* frecce dentro la casella: più basse della casella, così comparendo non la fanno crescere */
+.fvee-diary .fvee-dfind__box .fvee-dfind__step { min-height: 2.25rem; height: 2.25rem; }
+.fvee-diary .fvee-dfind__count { font-size: 0.9em; line-height: 1; }
+.fvee-diary .fvee-dpageback { flex: 0 0 auto; padding: 0.6rem 0.75rem 0; font-size: calc(1rem * var(--fd-scale)); }
 .fvee-diary .fvee-dfind__step { min-width: 2.75rem; padding: 0; border-radius: 0.55rem; border: 1px solid var(--color-border, #666); background: rgba(255, 255, 255, 0.07); color: inherit; }
-.fvee-diary :is(.fvee-dbar, .fvee-dhome, .fvee-dhere) :is(button, input):focus-visible { outline: 3px solid var(--fd-notes); outline-offset: 2px; }
+.fvee-diary :is(.fvee-dbar, .fvee-dhome, .fvee-dhere, .fvee-dpageback) :is(button, input):focus-visible { outline: 3px solid var(--fd-notes); outline-offset: 2px; }
 
 /* Schede delle sessioni (F) */
 .fvee-diary .fvee-dhome { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 1rem clamp(0.75rem, 3vw, 1.5rem) 2rem; font-family: var(--fd-font); font-size: calc(1.05rem * var(--fd-scale)); }
@@ -317,8 +321,12 @@
 .fvee-diary.fvee-diary--hc .fvee-dtabs { background: #000; outline: 1px solid #fff; }
 .fvee-diary.fvee-diary--hc .fvee-dtab[aria-selected="true"] { background: #fff; color: #000; }
 .fvee-diary.fvee-diary--hc .fvee-dtab[aria-selected="true"] .fvee-dshape { color: #000; }
-.fvee-diary.fvee-diary--hc :is(.fvee-dcard, .fvee-dent, .fvee-ddetail, .fvee-dseen, .fvee-dchip, .fvee-dother__p, .fvee-dhere, .fvee-dbtn, .fvee-dbar__today, .fvee-dbar__back, .fvee-dfind__box, .fvee-dfind__step) { background: #000 !important; color: #fff !important; border: 2px solid #fff !important; }
+.fvee-diary.fvee-diary--hc :is(.fvee-dcard, .fvee-dent, .fvee-ddetail, .fvee-dseen, .fvee-dchip, .fvee-dother__p, .fvee-dhere, .fvee-dbtn, .fvee-dbar__today, .fvee-dfind__box, .fvee-dfind__step) { background: #000 !important; color: #fff !important; border: 2px solid #fff !important; }
 .fvee-diary.fvee-diary--hc mark.fvee-dmark { background: #ffff00; color: #000; }
 .fvee-diary.fvee-diary--hc mark.fvee-dmark.is-current { background: #00ffff; }
 
 .fvee-diary.fvee-diary--hc .fvee-dfind__q::placeholder { color: #ddd; opacity: 1; }
+
+/* v1.1.2: i titoli sulla carta sempre in inchiostro (il tema di classe li fa bianchi); telefono: più spazio per scrivere nella ricerca */
+.sheet.fvee-diary:not(.fvee-diary--hc) .journal-entry-page .fvee-dhere :is(h2, h3, h4) { color: var(--fd-ink); }
+@media (max-width: 30rem) { .fvee-diary .fvee-dfind__box > i { display: none; } }
