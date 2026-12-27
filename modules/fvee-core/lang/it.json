@@ -975,6 +975,14 @@
       "MenuShort": "Configura",
       "SetupTip": "Utente del Tavolo, permessi, calibrazione del monitor, aspetto dell'ordine di iniziativa"
     },
+    "Lookup": {
+      "Mod": "modificatore di {ability}",
+      "Level": "livello da {name}",
+      "Scale": "(vedi tabella della classe)",
+      "Prof": "bonus di competenza",
+      "SpellDc": "CD degli incantesimi",
+      "Other": "(dipende dal personaggio)"
+    },
     "Power": {
       "Section": "Batteria e prestazioni",
       "Now": "Ora su questo dispositivo",

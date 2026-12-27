@@ -3,7 +3,7 @@
  * nei compendi visibili E nei contenuti del mondo. Solo lettura (nessuna modifica ai documenti).
  * L'indice usa i dati leggeri dei compendi (getIndex); il documento completo si carica solo al clic.
  */
-import { describeItem, describeActor, describeJournal, describePage, pageHtml, enrich } from "../compat/dnd5e-adapter.js";
+import { describeItem, describeActor, describeJournal, describePage, pageHtml, enrich, readable } from "../compat/dnd5e-adapter.js";
 import { italianNames, italianText, almost } from "./search-names.js";
 import { RULES_IT } from "../data/rules-it.js";
 
@@ -570,6 +570,6 @@ export async function sendToChat(uuid) {
     ${mine ? "" : `<p class="fvee-chat-card__link">@UUID[${uuid}]{${esc(data.name)}}</p>`}
   </div>`;
   // Arricchito UNA volta senza segreti: ciò che è marcato come segreto non arriva ai giocatori
-  const enrichedLink = await TE.enrichHTML(raw_card, { secrets: false, relativeTo: doc ?? undefined });
+  const enrichedLink = readable(await TE.enrichHTML(raw_card, { secrets: false, relativeTo: doc ?? undefined }));
   return ChatMessage.implementation.create({ content: enrichedLink, speaker: ChatMessage.implementation.getSpeaker({ alias: game.user.name }) });
 }

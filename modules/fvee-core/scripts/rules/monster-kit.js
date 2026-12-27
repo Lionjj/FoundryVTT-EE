@@ -74,9 +74,25 @@ const COST_SHAPE = {
 const activitiesOf = item => (item.system.activities?.contents ?? [...(item.system.activities ?? [])]).filter(a => a.canUse);
 const damageText = act => (act?.labels?.damage ?? []).map(d => d.formula ?? d.label).filter(Boolean).join(" + ");
 
-function plain(html, max = 170) {
+/** v0.95.1: valori al posto delle formule di dnd5e: [[lookup @save.dc.value activity=…]] → 19, [[/item Rend]] → Rend, [[/damage average]] → 10d10. */
+function resolveInline(html, item) {
+  return String(html ?? "")
+    .replace(/\[\[lookup ([^\]]+)\]\](?:\{([^}]*)\})?/gi, (m, cfg, fallback) => {
+      const path = cfg.match(/@([\w.-]+)/)?.[1], id = cfg.match(/activity=(\w+)/)?.[1];
+      const data = id ? item.system.activities?.get(id)?.getRollData?.().activity : item.getRollData?.();
+      const v = String((path && foundry.utils.getProperty(data ?? {}, path)) ?? fallback ?? "");
+      return /\bcapitalize\b/.test(cfg) ? v.capitalize() : /\blowercase\b/.test(cfg) ? v.toLowerCase() : v;
+    })
+    .replace(/\[\[\/item ([^\]]+)\]\](?:\{([^}]*)\})?/gi, (m, cfg, label) => {
+      const ref = cfg.replace(/\s*\b\w+=("[^"]*"|\S+)/g, "").trim().replace(/^"|"$/g, "");
+      return label ?? item.actor?.items.get(ref.split(".").pop())?.name ?? (/^\.|\.\w{16}$|^\w{16}$/.test(ref) ? "" : ref);
+    })
+    .replace(/\[\[\/damage(?: (?:average|extended))*\]\]/gi, () => damageText(activitiesOf(item).find(a => a.labels?.damage?.length)));
+}
+
+function plain(html, max = 170, item = null) {
   const div = document.createElement("div");
-  div.innerHTML = String(html ?? "").replace(/\[\[\/[^\]]*\]\]|@\w+\[[^\]]*\](\{([^}]*)\})?/g, (m, a, label) => label ?? "");
+  div.innerHTML = (item ? resolveInline(html, item) : String(html ?? "")).replace(/\[\[\/[^\]]*\]\]|@\w+\[[^\]]*\](\{([^}]*)\})?/g, (m, a, label) => label ?? "");
   const t = (div.textContent ?? "").replace(/\s+/g, " ").trim();
   return t.length > max ? `${t.slice(0, max).replace(/\s\S*$/, "")}…` : t;
 }
@@ -134,7 +150,7 @@ function entryFor(item, act, group, many, actor) {
     legCost: group === "legendary" ? (Number(act.activation?.value) || 1) : 0,
     uses: isSpell ? null : usesInfo(item, act),
     spell: isSpell ? spellUse(item, actor) : null,
-    summary: plain(item.system.description?.value)
+    summary: plain(item.system.description?.value, undefined, item)
   };
   const cost = act.activation?.type || "other";
   e.cost = ["action", "bonus", "reaction", "legendary"].includes(cost) ? cost : "other";

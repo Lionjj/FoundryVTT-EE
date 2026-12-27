@@ -340,11 +340,41 @@ const labelOf = v => L(typeof v === "string" ? v : (v?.label ?? v?.name ?? ""));
 const list = arr => arr.filter(Boolean).join(", ");
 const TraitApi = () => globalThis.dnd5e?.documents?.Trait;
 
-/** Testo arricchito (link, tiri in linea) di una descrizione HTML. */
-export async function enrich(html, actor) {
+const CODE = /not-found|@(?:abilities|scale|classes|attributes|prof|details|item)\b/;
+/** v0.95.1: valori che senza un personaggio non esistono (@abilities.wis.mod, @scale.…): parole al posto dei codici. */
+export function readable(html) {
+  if (!CODE.test(html)) return html;
+  const root = document.createElement("template"); root.innerHTML = html;
+  const word = path => {
+    const [a, b] = path.split(".");
+    if (a === "abilities" && b) return path.endsWith(".dc") ? L("FVEE.Lookup.SpellDc") : game.i18n.format("FVEE.Lookup.Mod", { ability: abilityLabel(b) });
+    if (a === "classes") return game.i18n.format("FVEE.Lookup.Level", { name: DND().classes?.[b]?.label ? L(DND().classes[b].label) : b?.capitalize() ?? "" });
+    if (a === "scale") return L("FVEE.Lookup.Scale");
+    if (a === "prof" || path === "attributes.prof") return L("FVEE.Lookup.Prof");
+    if (/spell\.?dc|spell\.dc/.test(path)) return L("FVEE.Lookup.SpellDc");
+    return L("FVEE.Lookup.Other");
+  };
+  const walk = document.createTreeWalker(root.content, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) nodes.push(walk.currentNode);
+  // Le note tecniche per il Master spiegano quale codice scrivere: lì il testo resta com'è
+  for (const n of nodes) if (!n.parentElement?.closest("section.secret, code") || n.parentElement.closest(".not-found")) n.data = n.data.replace(/@((?:abilities|scale|classes|attributes|prof|details|item)(?:\.[\w-]+)*)/g, (m, path) => word(path));
+  for (const el of root.content.querySelectorAll(".lookup-value.not-found")) {
+    if (!el.textContent.trim() || el.textContent.startsWith("@")) el.textContent = L("FVEE.Lookup.Other");
+    el.classList.remove("not-found");
+  }
+  return root.innerHTML;
+}
+
+/**
+ * Testo arricchito (link, tiri in linea) di una descrizione HTML.
+ * v0.95.1: il testo di un oggetto o di una capacità va letto rispetto a QUELL'oggetto: CD, area e danni ([[lookup …]], [[/damage …]])
+ * stanno nelle sue attività, non nella creatura. Senza, dnd5e lascia a schermo le formule tra parentesi quadre.
+ */
+export async function enrich(html, actor, item = null) {
   if (!html) return "";
   const TE = foundry.applications.ux.TextEditor.implementation;
-  return TE.enrichHTML(html, { secrets: actor?.isOwner ?? game.user.isGM, rollData: actor?.getRollData?.() ?? {}, relativeTo: actor ?? undefined });
+  const out = await TE.enrichHTML(html, { secrets: actor?.isOwner ?? game.user.isGM, rollData: (item ?? actor)?.getRollData?.() ?? {}, relativeTo: item ?? actor ?? undefined });
+  return readable(out);
 }
 
 /** Dettagli d'identità: specie, background, allineamento, livello, PE, ispirazione, indebolimento. */
@@ -476,7 +506,7 @@ async function itemEntry(item, actor, withDescription) {
     uses: usesOf(item, null) ?? (first ? usesOf(item, first) : null),
     canUse: acts.length > 0,
     activation: first ? getActivationType(first) : null,
-    description: withDescription ? await enrich(item.system.description?.value, actor) : ""
+    description: withDescription ? await enrich(item.system.description?.value, actor, item) : ""
   };
 }
 
@@ -654,7 +684,7 @@ export async function describeItem(item, actor = item.actor ?? null) {
       s.properties?.has?.("ritual") ? L("FVEE.Detail.Ritual") : ""].filter(Boolean).join(" · ");
     fact("fa-solid fa-tag", "FVEE.Detail.Tags", tags);
   }
-  const description = await enrich(s.description?.value, actor ?? item);
+  const description = await enrich(s.description?.value, actor ?? item, item);
   return {
     uuid: item.uuid,
     itemId: item.id,
@@ -784,7 +814,7 @@ export async function describeActor(actor) {
   for (const item of actor.items) {
     if (!["feat", "weapon"].includes(item.type) && !(item.type === "spell" && actor.type === "npc")) continue;
     features.push({ name: item.name, img: item.img, type: item.type, uuid: item.uuid,
-      text: await enrich(item.system.description?.value, actor) });
+      text: await enrich(item.system.description?.value, actor, item) });
   }
   const order = { weapon: 0, feat: 1, spell: 2 };
   features.sort((a, b) => order[a.type] - order[b.type]);

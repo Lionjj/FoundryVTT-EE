@@ -3,6 +3,11 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.95.1 — Descrizioni leggibili
+- **Ricerca e Schermo del Master:** nelle capacità dei mostri si leggono CD, area e danni veri, non più codici tra parentesi quadre.
+- **Privilegi di classe:** i valori che dipendono dal personaggio sono scritti a parole («modificatore di Saggezza»).
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 0.95.0 — Meno batteria, stesso aspetto
 - **Mappa ferma:** dopo 30 secondi senza attività si ridisegna una volta al secondo invece di dieci. Appena si muove qualcosa torna subito fluida.
 - **Scheda e Schermo del Master:** mentre li usi, la mappa dietro lavora meno.

@@ -1,5 +1,11 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.7.1 — Descrizioni leggibili
+- **Capacità dei mostri:** CD, area, danni e bonus d'attacco compaiono con il loro valore. Prima si vedevano codici come «[[lookup @save.dc.value …]]».
+- **Combattimento nello Schermo del Master:** stessa correzione nei riassunti delle azioni.
+- **Privilegi letti senza un personaggio, anche in chat:** «modificatore di Saggezza» al posto di «@abilities.wis.mod».
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.7.0 — Meno batteria, stesso aspetto
 - **«Mappa a riposo» ha un gradino in più:** dopo 30 secondi senza attività la mappa si ridisegna una volta al secondo. Pedine, righelli, segnali, porte e luci la svegliano subito.
 - **Mouse sulle finestre del modulo:** la mappa dietro resta a 10 al secondo invece di tornare a 60.

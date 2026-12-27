@@ -975,6 +975,14 @@
       "MenuShort": "Configure",
       "SetupTip": "Table user, permissions, monitor calibration, initiative order look"
     },
+    "Lookup": {
+      "Mod": "{ability} modifier",
+      "Level": "{name} level",
+      "Scale": "(see class table)",
+      "Prof": "proficiency bonus",
+      "SpellDc": "spell save DC",
+      "Other": "(depends on the character)"
+    },
     "Power": {
       "Section": "Battery and performance",
       "Now": "Now on this device",
