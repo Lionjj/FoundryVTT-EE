@@ -42,7 +42,6 @@ export const ClientProfile = {
       diaryLastTime: g("diaryLastTime"),
       diaryCards: g("diaryCards"),
       playerSearch: g("playerSearch"),
-      showLauncher: g("showLauncher"),
       theme: g("theme"),
       themeWholeUi: g("themeWholeUi"),
       phoneMode: g("phoneMode"),

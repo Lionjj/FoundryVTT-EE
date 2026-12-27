@@ -1,5 +1,5 @@
 /**
- * v0.90.0 — «Diario» e «Nota veloce» in alto nella scheda a tutto schermo: lì il pulsante EE è nascosto.
+ * v0.90.0 — «Diario» e «Nota veloce» in alto nella scheda a tutto schermo: lì la barra laterale di Foundry è nascosta.
  * Stanno nella testata della finestra (che non si ridisegna): posizione fissa in ogni scheda. Solo se il modulo Diario è attivo.
  */
 import { API, callApi } from "../../../../fvee-core/scripts/api.js";

@@ -43,10 +43,6 @@
           "minimal": "Minimal"
         }
       },
-      "showLauncher": {
-        "name": "Show the EE button",
-        "hint": "Quick button at the bottom left to open the module's features."
-      },
       "openAccessibleByDefault": {
         "name": "Always open the accessible sheet",
         "hint": "On this device, opening a character opens the accessible sheet instead of the standard one."
@@ -228,10 +224,8 @@
       }
     },
     "Launcher": {
-      "Label": "D&D FoundryVTT-EE: preferences and tools",
-      "MySheet": "My sheet",
-      "Preferences": "My preferences",
-      "Menu": "D&D FoundryVTT-EE menu",
+      "MySheet": "My sheet (Alt+S)",
+      "Preferences": "My EE preferences",
       "Diary": "Journal",
       "QuickNote": "Quick note"
     },

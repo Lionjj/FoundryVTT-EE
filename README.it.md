@@ -139,10 +139,10 @@ In Foundry: *Moduli aggiuntivi → Installa modulo*, poi incolla l'indirizzo di 
 
 | Modulo | ID | Cosa fa | Versione |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.95.1 |
-| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.7.1 |
+| **D&D FoundryVTT-EE** (raccolta) | `dnd-foundryvtt-ee` | Installa e attiva tutti i moduli qui sotto. | 0.96.0 |
+| **Core** | `fvee-core` | Accessibilità per giocatore, ingrandimento fino al 250%, alto contrasto, font leggibile, temi di classe, risparmio batteria, regole 5e (economia delle azioni, concentrazione, copertura, durate, ricarica, azioni preparate), tracker dei turni a ritratti, modalità telefono. Lo richiedono tutti gli altri moduli. | 1.8.0 |
 | **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa per il Master: preparazione, combattimento con azioni e risorse dei mostri, gruppo, regole, ricerca, strumenti | 1.0.5 |
-| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.1.6 |
+| **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata con comandi grandi, PF e PF temporanei, ispirazione, passaggio di livello | 1.2.0 |
 | **Tavolo** | `fvee-table` | Mappa su un secondo schermo steso sul tavolo, scala reale, miniature fisiche, zone da svelare, tracker a due lati; aggiunge la modalità «Tavolo» allo Schermo del Master | 1.0.2 |
 | **Pedine e tiri** | `fvee-tokens` | Menu radiale della pedina col tasto destro, menu classico leggibile, finestra del tiro più semplice | 1.0.1 |
 | **Ricerca** | `fvee-search` | Ricerca veloce per i giocatori, con le categorie scelte dal Master | 1.2.0 |
@@ -152,11 +152,11 @@ In Foundry: *Moduli aggiuntivi → Installa modulo*, poi incolla l'indirizzo di 
 
 | Cosa | Modulo | Come si apre |
 |---|---|---|
-| Le mie preferenze (ingrandimento, contrasto, font, tema, batteria) | Core | Pulsante **EE** → «Le mie preferenze», oppure `Alt+P` |
+| Le mie preferenze (ingrandimento, contrasto, font, tema, batteria) | Core | Scheda Impostazioni della barra laterale → «Le mie preferenze EE», oppure `Alt+P` |
 | Modalità accessibile sì/no · ingrandimento ±10% (100–250%) | Core | `Alt+A` · `Alt+=` / `Alt+-` |
 | Tracker dei turni a ritratti | Core | Compare da solo in combattimento (ogni giocatore può spegnerlo) |
 | Telefono: solo la scheda, a tutto schermo | Core | Le mie preferenze → «Solo la scheda del personaggio» |
-| La mia scheda | Scheda | Pulsante **EE** → «La mia scheda», `Alt+S`, oppure menu ⋮ della scheda standard → «Vista accessibile» |
+| La mia scheda | Scheda | Icona «La mia scheda» nella barra a sinistra (gruppo Pedine), `Alt+S`, oppure menu ⋮ della scheda standard → «Vista accessibile» |
 | Schermo del Master | Schermo del Master | Linguetta «Schermo» in basso, oppure `Alt+M` (solo Master) |
 | Preparare lo schermo del tavolo | Tavolo | *Configura impostazioni* → «D&D FoundryVTT-EE · Core» → «Schermo del tavolo» → «Configura il tavolo» (Master) |
 | Menu della pedina | Pedine e tiri | Tasto destro sulla pedina |
@@ -170,6 +170,8 @@ Ogni scorciatoia si può cambiare in *Configura comandi*, e il cambio vale solo 
 ## Novità
 
 ### 0.94.0
+
+*0.96.0: il pulsante EE sopra la mappa non c'è più. Le preferenze sono nella scheda Impostazioni, «La mia scheda» nella barra a sinistra.*
 
 *0.95.1: le descrizioni di mostri e privilegi mostrano i valori veri, non più codici tra parentesi quadre.*
 
@@ -217,7 +219,7 @@ Sul telefono la scheda si apre in meno della metà del tempo: la mappa è spenta
 
 *0.89.1: sul telefono e a 250% i titoli lunghi della scheda e la ricerca del diario non si tagliano più.*
 
-Il Diario si apre sulle sessioni come schede, dalla più recente, con presenti, «Da ricordare», NPC e Luoghi. NPC e Luoghi diventano una galleria con ritratti: aprendone uno vedi in quali sessioni compare e la frase intorno al nome. Accanto a ogni sessione c'è «In questa pagina», e la ricerca in alto colora le parole trovate («1 di 3», Invio per la successiva). Sul telefono il diario va a tutto schermo e il pulsante EE ha «Diario» e «Nota veloce». Ogni giocatore può spegnere la vista nuova in «Le mie preferenze»; nel mondo non si salva nulla di nuovo.
+Il Diario si apre sulle sessioni come schede, dalla più recente, con presenti, «Da ricordare», NPC e Luoghi. NPC e Luoghi diventano una galleria con ritratti: aprendone uno vedi in quali sessioni compare e la frase intorno al nome. Accanto a ogni sessione c'è «In questa pagina», e la ricerca in alto colora le parole trovate («1 di 3», Invio per la successiva). Sul telefono il diario va a tutto schermo e la scheda ha in alto «Diario» e «Nota veloce». Ogni giocatore può spegnere la vista nuova in «Le mie preferenze»; nel mondo non si salva nulla di nuovo.
 
 ### 0.88.0
 

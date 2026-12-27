@@ -139,10 +139,10 @@ In Foundry: *Add-on Modules → Install Module*, then paste a manifest URL.
 
 | Module | ID | What it does | Version |
 |---|---|---|---|
-| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.95.1 |
-| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.7.1 |
+| **D&D FoundryVTT-EE** (collection) | `dnd-foundryvtt-ee` | Installs and turns on every module below. | 0.96.0 |
+| **Core** | `fvee-core` | Per-player accessibility, zoom up to 250%, high contrast, readable font, class themes, battery saver, 5e rules (action economy, concentration, cover, durations, recharge, readied actions), portrait turn tracker, phone mode. Every other module needs it. | 1.8.0 |
 | **GM Screen** | `fvee-gm-screen` | Slide-up screen for the GM: prep, combat with monster actions and resources, party, rules, search, tools | 1.0.5 |
-| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.1.6 |
+| **Sheet** | `fvee-sheet` | Simplified character sheet with large controls, HP and temporary HP, inspiration, level up | 1.2.0 |
 | **Table** | `fvee-table` | Map on a second screen laid on the table, real-scale grid, physical minis, fog reveal, two-sided tracker; adds a «Table» mode to the GM Screen | 1.0.2 |
 | **Tokens & rolls** | `fvee-tokens` | Right-click radial token menu, readable token HUD, simpler roll dialog | 1.0.1 |
 | **Search** | `fvee-search` | Quick search for players, with categories chosen by the GM | 1.2.0 |
@@ -152,11 +152,11 @@ In Foundry: *Add-on Modules → Install Module*, then paste a manifest URL.
 
 | What | Module | How to open it |
 |---|---|---|
-| My preferences (zoom, contrast, font, theme, battery) | Core | **EE** button → «My preferences», or `Alt+P` |
+| My preferences (zoom, contrast, font, theme, battery) | Core | sidebar Settings tab → «My EE preferences», or `Alt+P` |
 | Accessible mode on/off · zoom ±10% (100–250%) | Core | `Alt+A` · `Alt+=` / `Alt+-` |
 | Turn tracker with portraits | Core | Appears by itself during combat (each player can turn it off) |
 | Phone: sheet only, full screen | Core | My preferences → «Character sheet only» |
-| My sheet | Sheet | **EE** button → «My sheet», `Alt+S`, or ⋮ menu of the standard sheet → «Accessible view» |
+| My sheet | Sheet | «My sheet» icon in the left-hand controls (Tokens group), `Alt+S`, or ⋮ menu of the standard sheet → «Accessible view» |
 | GM Screen | GM Screen | «Screen» tab at the bottom of the page, or `Alt+M` (GM only) |
 | Table screen setup | Table | *Configure Settings* → «D&D FoundryVTT-EE · Core» → «Table screen» → «Set up the table» (GM) |
 | Token menu | Tokens & rolls | Right click on a token |
@@ -170,6 +170,8 @@ Every shortcut can be changed in *Configure Controls*, and the change is only fo
 ## What's new
 
 ### 0.94.0
+
+*0.96.0: the EE button over the map is gone. Preferences are in the Settings tab, «My sheet» in the left-hand controls.*
 
 *0.95.1: monster and feature descriptions show real values instead of codes in square brackets.*
 
@@ -217,7 +219,7 @@ On a phone the sheet opens in less than half the time: the map is off by default
 
 *0.89.1: on a phone and at 250% zoom, long sheet section titles and the journal search no longer get cut off.*
 
-The Diary now opens on the sessions as cards, newest first, with who was there, «To remember», NPCs and Places. NPCs and Places become a gallery with portraits: open one to see which sessions it appears in, with the sentence around its name. Each session shows «On this page» beside it, and the search box colours the words it finds («1 of 3», Enter for the next one). On a phone the diary fills the screen and the EE button has «Journal» and «Quick note». Each player can turn the new view off in «My preferences»; nothing new is saved in the world.
+The Diary now opens on the sessions as cards, newest first, with who was there, «To remember», NPCs and Places. NPCs and Places become a gallery with portraits: open one to see which sessions it appears in, with the sentence around its name. Each session shows «On this page» beside it, and the search box colours the words it finds («1 of 3», Enter for the next one). On a phone the diary fills the screen and the sheet has «Journal» and «Quick note» at the top. Each player can turn the new view off in «My preferences»; nothing new is saved in the world.
 
 ### 0.88.0
 

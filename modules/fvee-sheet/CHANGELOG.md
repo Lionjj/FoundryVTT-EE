@@ -1,5 +1,9 @@
 # Changelog · D&D FoundryVTT-EE · Scheda
 
+## 1.2.0 — «La mia scheda» nella barra a sinistra
+- **Icona nuova** nel gruppo Pedine, prima di «Cerca»: apre la scheda della pedina selezionata o del tuo personaggio. Alt+S resta.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.1.6 — Ispirazione a respiri
 - **Ispirazione:** «Va e viene lentamente» fa un giro completo, poi circa 10 secondi di pausa con la stella accesa. Prima girava senza sosta e consumava batteria.
 - Stelle e foglie di Mago, Druido e Ranger compaiono una dopo l'altra.

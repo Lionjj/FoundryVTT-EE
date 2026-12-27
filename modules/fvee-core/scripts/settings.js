@@ -66,7 +66,6 @@ const CLIENT_SETTINGS = {
   openAccessibleByDefault: { type: Boolean, default: false },
   radialMenu: { type: Boolean, default: false },
   playerSearch: { type: Boolean, default: true },   // v0.67.0: «Cerca» nella scheda e nel menu a sinistra (preferenza del giocatore)   // v0.64.0: diario «Riassunti» più leggibile in lettura (solo aspetto)   // Fase 7, passo 5 (v0.63.0): «Nota veloce», a scelta del giocatore   // Fase 7, passo 5 (v0.62.0): «Sessione di oggi» nel Diario, a scelta del giocatore   // Fase 7 (v0.58.0): menu rapido ad anello in combattimento, a scelta del giocatore
-  showLauncher: { type: Boolean, default: true },
   // v0.71.0: tracker dei turni (ognuno sul suo dispositivo; il Master lo accende per il mondo)
   turnTrackerShow: { type: Boolean, default: true },
   turnTrackerActions: { type: Boolean, default: true },
@@ -80,7 +79,6 @@ const CLIENT_SETTINGS = {
 /** Stato interno per-client, non mostrato nel menu. */
 const HIDDEN_CLIENT_SETTINGS = {
   windowPositions: { type: Object, default: {} },
-  launcherPosition: { type: Object, default: {} },
   sheetSections: { type: Object, default: {} },
   sheetTab: { type: String, default: "combat" },
   iosHintShown: { type: Boolean, default: false },

@@ -3,6 +3,12 @@
 Numerazione `MAGGIORE.MINORE.CORREZIONE`: la MINORE cresce a ogni nuova funzione o fase, la CORREZIONE a ogni correzione.
 Le versioni fino alla 0.6 sono ricostruite a posteriori e riassunte.
 
+## 0.96.0 — Via il pulsante EE
+- **«Le mie preferenze EE»** è nella barra a destra, scheda Impostazioni, sotto «Impostazioni e Configurazione»: un clic apre subito la pagina.
+- **«La mia scheda»** è un'icona nella barra a sinistra, prima di «Cerca».
+- Il pulsante EE sopra la mappa e il suo menu non ci sono più. Alt+P e Alt+S restano.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 0.95.1 — Descrizioni leggibili
 - **Ricerca e Schermo del Master:** nelle capacità dei mostri si leggono CD, area e danni veri, non più codici tra parentesi quadre.
 - **Privilegi di classe:** i valori che dipendono dal personaggio sono scritti a parole («modificatore di Saggezza»).

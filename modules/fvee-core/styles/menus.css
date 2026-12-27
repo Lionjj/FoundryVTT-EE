@@ -453,3 +453,6 @@ body.fvee-maplean #pause.paused figcaption {
   overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere;
 }
 body.fvee-ui-hc .fvee-trad__item, body.fvee-ui-hc .fvee-trad__center { background: #000; border-color: #fff; color: #fff; }
+
+/* v0.96.0: «Le mie preferenze EE» nella scheda Impostazioni di Foundry: stesso aspetto dei pulsanti vicini; con l'accessibilità attiva più alto, il testo cresce come nelle barre (fino al 150%) e va a capo */
+:is(#settings, #settings-popout) .fvee-settings-btn.is-a11y { min-height: 44px; height: auto; white-space: normal; line-height: 1.3; font-size: calc(0.875rem * var(--fvee-menu-scale, 1)); }

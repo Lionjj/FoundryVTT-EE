@@ -4,7 +4,7 @@ La base della raccolta [FoundryVTT-EE](https://github.com/Lionjj/FoundryVTT-EE).
 
 - **Accessibilità per giocatore:** modalità accessibile (`Alt+A`), ingrandimento 100–250% (`Alt+=` / `Alt+-`), alto contrasto, font leggibile, meno animazioni. Valgono solo sul tuo dispositivo.
 - **Temi di classe** in vetro e natura, più il tema del Master; «Automatico» segue la classe del personaggio.
-- **«Le mie preferenze»:** pulsante **EE** o `Alt+P`. Mostra solo le opzioni dei moduli attivi.
+- **«Le mie preferenze»:** scheda Impostazioni della barra laterale → «Le mie preferenze EE», oppure `Alt+P`. Mostra solo le opzioni dei moduli attivi.
 - **Regole 5e:** azione, azione bonus, reazione e movimento del turno; concentrazione, copertura, durate, Ricarica 5–6, azioni leggendarie e preparate.
 - **Tracker dei turni** a ritratti durante il combattimento.
 - **Telefono:** solo la scheda, a tutto schermo. **Risparmio batteria** e «Mappa essenziale».

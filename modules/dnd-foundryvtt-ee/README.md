@@ -3,14 +3,14 @@
 Interfaccia accessibile e guidata per **D&D 5e** su Foundry VTT **v14** (sistema **dnd5e 5.3.x**), pensata anche per il gioco dal vivo con lo schermo-mappa appoggiato sul tavolo.
 
 - **ID:** `dnd-foundryvtt-ee`
-- **Versione:** 0.95.1 (descrizioni leggibili, senza codici) — storico in [CHANGELOG.md](CHANGELOG.md)
+- **Versione:** 0.96.0 (preferenze nelle Impostazioni, via il pulsante EE) — storico in [CHANGELOG.md](CHANGELOG.md)
 
 Questo modulo non contiene funzioni proprie: **installa e attiva gli altri moduli della raccolta**. Se uno è installato ma spento, all'apertura del mondo il Master vede «Moduli di FoundryVTT-EE da attivare», con «Attiva e ricarica» oppure «Non ora».
 
 ## Moduli
 | Modulo | ID | Cosa fa |
 |---|---|---|
-| **Core** | `fvee-core` | Accessibilità per giocatore, temi di classe, «Le mie preferenze», regole 5e, tracker dei turni, pulsante EE, modalità telefono, risparmio batteria. Lo richiedono tutti gli altri. |
+| **Core** | `fvee-core` | Accessibilità per giocatore, temi di classe, «Le mie preferenze», regole 5e, tracker dei turni, modalità telefono, risparmio batteria. Lo richiedono tutti gli altri. |
 | **Schermo del Master** | `fvee-gm-screen` | Schermo a scomparsa: preparazione, combattimento, gruppo, regole, ricerca, strumenti |
 | **Scheda** | `fvee-sheet` | Scheda del personaggio semplificata, fino al 250% |
 | **Tavolo** | `fvee-table` | Mappa su un secondo schermo sul tavolo, miniature fisiche, zone da svelare |
@@ -21,9 +21,9 @@ Questo modulo non contiene funzioni proprie: **installa e attiva gli altri modul
 ## Guida rapida
 | Cosa | Come si apre |
 |---|---|
-| Le mie preferenze | Pulsante **EE** → «Le mie preferenze», `Alt+P` |
+| Le mie preferenze | Barra a destra, scheda Impostazioni → «Le mie preferenze EE», oppure `Alt+P` |
 | Modalità accessibile · ingrandimento (100–250%) | `Alt+A` · `Alt+=` / `Alt+-` |
-| La mia scheda | Pulsante **EE** → «La mia scheda», `Alt+S`, oppure menu ⋮ della scheda standard → «Vista accessibile» |
+| La mia scheda | Icona «La mia scheda» nella barra a sinistra (gruppo Pedine), `Alt+S`, oppure menu ⋮ della scheda standard → «Vista accessibile» |
 | Schermo del Master | Linguetta «Schermo» in basso, `Alt+M` (solo Master) |
 | Schermo del tavolo | *Configura impostazioni* → «D&D FoundryVTT-EE · Core» → «Configura il tavolo» (Master) |
 | Menu della pedina | Tasto destro sulla pedina |

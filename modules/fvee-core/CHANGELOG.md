@@ -1,5 +1,10 @@
 # Changelog · D&D FoundryVTT-EE · Core
 
+## 1.8.0 — Preferenze nelle Impostazioni
+- **«Le mie preferenze EE»:** primo pulsante di «Impostazioni e Configurazione», per Master e giocatori. Con l'accessibilità attiva è più alto e il testo cresce fino al 150%.
+- Tolti il pulsante EE, il suo menu e la preferenza «Mostra il pulsante EE». Diario e Nota veloce restano nella scheda Diario.
+- Dopo l'aggiornamento riavvia Foundry e aggiorna tutti i moduli insieme.
+
 ## 1.7.1 — Descrizioni leggibili
 - **Capacità dei mostri:** CD, area, danni e bonus d'attacco compaiono con il loro valore. Prima si vedevano codici come «[[lookup @save.dc.value …]]».
 - **Combattimento nello Schermo del Master:** stessa correzione nei riassunti delle azioni.

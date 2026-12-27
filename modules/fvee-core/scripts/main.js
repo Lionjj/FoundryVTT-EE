@@ -15,7 +15,7 @@ import { IdleFps } from "./perf/idle-fps.js";
 import { Economy } from "./rules/economy.js";
 import { checkCompatibility } from "./compat/dnd5e-adapter.js";
 import { QuickSettingsApp } from "./apps/quick-settings.js";
-import { Launcher } from "./ui/launcher.js";
+import "./ui/settings-button.js";   // v0.96.0: «Le mie preferenze EE» nella scheda Impostazioni
 import { LabTools } from "./dev/lab-tools.js";
 import { registerUiHooks } from "./hooks/ui-hooks.js";
 import { Concentration } from "./rules/concentration.js";
@@ -66,7 +66,6 @@ Hooks.once("ready", () => {
   checkCompatibility();
   PowerSaver.init(); // risparmio batteria (solo questo dispositivo; mai sul Tavolo in automatico)
   if (callApi("isTableClient")) return; // sul Tavolo (modulo «fvee-table») niente pulsanti né pannelli del modulo
-  Launcher.render();
   ClientProfile.apply();
   CompactMode.init(); // telefono: scheda a tutto schermo
   MapLean.init(); // v0.78.0: «Mappa essenziale» (solo questo dispositivo)

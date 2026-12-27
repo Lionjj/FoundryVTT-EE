@@ -43,10 +43,6 @@
           "minimal": "Minimo"
         }
       },
-      "showLauncher": {
-        "name": "Mostra il pulsante EE",
-        "hint": "Pulsante rapido in basso a sinistra per aprire le funzioni del modulo."
-      },
       "openAccessibleByDefault": {
         "name": "Apri sempre la scheda accessibile",
         "hint": "Su questo dispositivo, aprendo un personaggio si apre direttamente la scheda accessibile al posto di quella standard."
@@ -228,10 +224,8 @@
       }
     },
     "Launcher": {
-      "Label": "D&D FoundryVTT-EE: preferenze e strumenti",
-      "MySheet": "La mia scheda",
-      "Preferences": "Le mie preferenze",
-      "Menu": "Menu D&D FoundryVTT-EE",
+      "MySheet": "La mia scheda (Alt+S)",
+      "Preferences": "Le mie preferenze EE",
       "Diary": "Diario",
       "QuickNote": "Nota veloce"
     },

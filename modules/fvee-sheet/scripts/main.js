@@ -20,6 +20,16 @@ Hooks.once("init", () => {
   API.openSheet = actor => AccessibleSheet.open(actor ?? AccessibleSheet.defaultActor());
 });
 
+// v0.96.0: «La mia scheda» nel menu a sinistra (gruppo dei token), accanto a «Cerca»; senza personaggio la scheda avvisa e non apre nulla
+Hooks.on("getSceneControlButtons", controls => {
+  const tokens = controls?.tokens;
+  if (!tokens?.tools) return;
+  tokens.tools.fveeSheet = {
+    name: "fveeSheet", order: 89, title: "FVEE.Launcher.MySheet", icon: "fa-solid fa-id-card",
+    button: true, visible: true, onChange: () => API.openSheet?.()
+  };
+});
+
 // v0.90.0: sul telefono i modelli della scheda si chiedono subito, non dopo la chat e i pannelli nascosti
 Hooks.once("setup", () => queueMicrotask(() => {
   if (!CompactMode.starting) return;
